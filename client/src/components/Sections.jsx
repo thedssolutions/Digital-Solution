@@ -1,5 +1,6 @@
 import { marked } from "marked";
 import { RichText, SmartLink } from "@/components/Content";
+import { ShowcaseMarquee, VoicesMarquee } from "@/components/MarqueeRows";
 
 export function BusinessNeeds({ data }) {
   if (!data.enable) return null;
@@ -256,7 +257,7 @@ export function CampaignShowcase({ data }) {
   if (!data?.enable) return null;
 
   return (
-    <section className="section bg-light/30">
+    <section className="section bg-light/30 overflow-hidden">
       <div className="container">
         <div className="section-container">
           <div className="section-intro centralize mb-12">
@@ -264,38 +265,12 @@ export function CampaignShowcase({ data }) {
             <h2 className="title hasHighlight">
               <RichText>{data.title ?? "Live Campaign Showcase"}</RichText>
             </h2>
-            <p className="subtitle">
-              Take a look at the impact of our strategic campaigns across different industries.
-            </p>
-          </div>
-          <div className="section-content grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {data.items.map((item) => (
-              <div
-                key={item.id}
-                className="border-border bg-white overflow-hidden rounded-2xl border shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-primary/30"
-              >
-                <div className="relative overflow-hidden group">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-primary/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                </div>
-                <div className="p-6">
-                  <span className="industry-badge">{item.industry}</span>
-                  <h3 className="text-h5 text-text-dark mb-3 font-bold">
-                    {item.title}
-                  </h3>
-                  <p className="text-text-light text-sm leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            ))}
+            <p className="subtitle">{data.description}</p>
           </div>
         </div>
       </div>
+      {/* full-bleed: 3 rows -> L to R, R to L, L to R */}
+      <ShowcaseMarquee rows={data.rows} />
     </section>
   );
 }
@@ -312,52 +287,13 @@ export function ClientVoices({ data }) {
             <h2 className="title hasHighlight">
               <RichText>{data.title ?? "Loved by Businesses Across India"}</RichText>
             </h2>
-            <p className="subtitle">Real feedback from business owners who transformed their growth with us.</p>
-          </div>
-          <div className="section-content grid gap-8 md:grid-cols-2">
-            {data.testimonials.map((item) => (
-              <article
-                className="testimonial-card border-border bg-white rounded-2xl border p-10 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-primary/30"
-                key={item.name}
-              >
-                <div className="star-rating mb-6">
-                  {[...Array(5)].map((_, i) => (
-                    <svg
-                      key={i}
-                      className="size-6 fill-current text-yellow-400"
-                      viewBox="0 0 20 20"
-                    >
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  ))}
-                </div>
-                <p className="text-text-dark mb-10 text-xl italic leading-relaxed">
-                  “{item.content}”
-                </p>
-                <div className="flex items-center gap-5 border-t border-border pt-8">
-                  <img
-                    className="size-16 rounded-full object-cover border-2 border-primary/10"
-                    src={item.poster || "/images/avatar.png"}
-                    alt={item.name}
-                  />
-                  <div>
-                    <h3 className="text-h5 text-text-dark font-bold leading-tight mb-1">
-                      {item.name}
-                    </h3>
-                    <p className="text-text-light text-base">
-                      {item.designation}
-                    </p>
-                    <span className="text-primary text-xs font-bold uppercase tracking-[0.15em]">
-                      {item.company || "Business Owner"}
-                    </span>
-                  </div>
-                </div>
-              </article>
-            ))}
+            <p className="subtitle">{data.description}</p>
           </div>
         </div>
       </div>
-      
+      {/* full-bleed: 2 rows -> L to R, R to L */}
+      <VoicesMarquee rows={data.rows} />
+
       <div className="pointer-events-none absolute inset-0 -z-10 grid place-items-center opacity-30">
         <div className="from-primary/20 size-225 rounded-full bg-radial to-transparent blur-3xl" />
       </div>

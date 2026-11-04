@@ -14,6 +14,7 @@ import {
 import LeadGenerationForm from "@/components/LeadGenerationForm";
 import PricingPlans from "@/components/PricingPlans";
 import VideoShowcase from "@/components/VideoShowcase";
+import { showcaseData, voicesData } from "@/lib/homeMarqueeData";
 
 export const metadata = {
   title: "Digital Marketing, Websites & SEO",
@@ -50,41 +51,6 @@ export default async function HomePage() {
   const latestPosts = posts
     .sort((a, b) => new Date(b.data.date ?? 0) - new Date(a.data.date ?? 0))
     .slice(0, 3);
-
-  const showcaseData = {
-    enable: true,
-    title: "Live Campaign Showcase",
-    items: [
-      {
-        id: 1,
-        image: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=luxury%20jewellery%20marketing%20campaign%20poster%20elegant%20design&image_size=landscape_16_9",
-        industry: "Jewellery",
-        title: "Sparkling Sales Surge",
-        description: "Increased online enquiries by 150% for a premium jewellery brand.",
-      },
-      {
-        id: 2,
-        image: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=real%20estate%20luxury%20villa%20marketing%20campaign%20digital%20ads&image_size=landscape_16_9",
-        industry: "Real Estate",
-        title: "Dream Homes Delivered",
-        description: "Generated 500+ high-quality leads for a luxury villa project.",
-      },
-      {
-        id: 3,
-        image: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=healthcare%20clinic%20digital%20marketing%20social%20media%20growth&image_size=landscape_16_9",
-        industry: "Healthcare",
-        title: "Patient Care Growth",
-        description: "Boosted appointment bookings by 80% through targeted social ads.",
-      },
-      {
-        id: 4,
-        image: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=ecommerce%20fashion%20brand%20marketing%20campaign%20sale%20banner&image_size=landscape_16_9",
-        industry: "E-commerce",
-        title: "Fashion Forward ROI",
-        description: "Achieved 5x ROAS for an emerging direct-to-consumer fashion label.",
-      },
-    ],
-  };
 
   return (
     <>
@@ -483,7 +449,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <ClientVoices data={testimonials.data} />
+      <ClientVoices data={voicesData} />
       <FAQ data={faq.data} />
       <CallToAction />
     </>

@@ -5,6 +5,8 @@ out/
 .vercel
 .output/
 .json/
+.svg/
+showcase/
 next-env.d.ts
 
 # dependencies
