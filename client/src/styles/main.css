@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+@plugin "tailwind-bootstrap-grid";
+
+/* Auto-generated theme from "theme.json"*/
+@import "./generated-theme.css";
+
+@import "./safe.css";
+@import "./utilities.css";
+
+@layer base {
+  @import "./base.css";
+}
+
+@layer components {
+  @import "./animations.css";
+  @import "./components.css";
+  @import "./navigation.css";
+  @import "./buttons.css";
+}
+
+/* DS Solution brand tokens: blue, cyan and violet from the logo. */
+@theme inline {
+  --color-primary: var(--ds-primary);
+  --color-primary-light: var(--ds-violet);
+  --color-secondary: var(--ds-cyan);
+  --color-body: var(--ds-bg);
+  --color-light: var(--ds-surface);
+  --color-border: var(--ds-border);
+  --color-text: var(--ds-text);
+  --color-text-dark: var(--ds-strong);
+  --color-text-light: var(--ds-muted);
+}
+:root {
+  color-scheme: light;
+  --ds-primary: #1769f5;
+  --ds-violet: #6254d8;
+  --ds-cyan: #12b8d4;
+  --ds-bg: #f6f8ff;
+  --ds-surface: #ffffff;
+  --ds-border: #dde4f2;
+  --ds-text: #34415c;
+  --ds-strong: #101b33;
+  --ds-muted: #64718a;
+}
+:root.dark {
+  color-scheme: dark;
+  --ds-primary: #4d8bff;
+  --ds-violet: #967bff;
+  --ds-cyan: #31d0e2;
+  --ds-bg: #0a1020;
+  --ds-surface: #121c32;
+  --ds-border: #25324b;
+  --ds-text: #d6dff0;
+  --ds-strong: #ffffff;
+  --ds-muted: #a5b2c9;
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text-dark);
+  background: color-mix(in srgb, var(--color-light) 86%, transparent);
+  cursor: pointer;
+  transition:
+    transform 0.25s,
+    background 0.25s;
+}
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+.theme-toggle:hover {
+  transform: rotate(-12deg) scale(1.06);
+  background: color-mix(in srgb, var(--color-primary) 14%, var(--color-light));
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.service-rotator {
+  display: inline-block;
+  color: var(--color-primary);
+  text-shadow: 0 8px 32px
+    color-mix(in srgb, var(--color-primary) 22%, transparent);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+.service-rotator.is-changing {
+  opacity: 0;
+  transform: translateY(0.25em);
+}
+
+/* Keep foreground contrast readable while the light palette is active. */
+:root:not(.dark) .text-white {
+  color: var(--ds-strong) !important;
+}
+:root:not(.dark) .btn-primary,
+:root:not(.dark) .btn-primary .text-white {
+  color: #fff !important;
+}
+:root:not(.dark) [class~="bg-dark"] .text-white {
+  color: #fff !important;
+}
