@@ -46,68 +46,78 @@ export default function ContactForm() {
   }
 
   return (
-    <div className="rounded-2xl bg-white/5 p-8 md:p-10">
-      <form
-        id="contact-form"
-        onSubmit={handleSubmit}
-        className="flex flex-col gap-10"
-      >
-        <div className="flex flex-col gap-5">
+    <form
+      id="contact-form"
+      onSubmit={handleSubmit}
+      className="flex flex-col gap-[22px]"
+    >
+      <div className="flex flex-col gap-[17px]">
+        <label className="text-text-dark flex flex-col gap-2 text-[0.88rem] font-semibold">
+          <span>Your name</span>
           <input
             type="text"
             name="name"
-            placeholder="Name"
+            placeholder="e.g. Alex Morgan"
             autoComplete="name"
             required
-            className="border-border text-text-dark placeholder:text-text-dark focus:border-primary w-full rounded-full border bg-white/5 px-8 py-5 backdrop-blur-[44px] transition-colors focus:outline-none"
+            className="border-border bg-body text-text-dark placeholder:text-text-light focus:border-primary focus:ring-primary/15 min-h-[51px] w-full rounded-xl border px-[15px] py-3 text-[0.96rem] font-normal transition-[border-color,box-shadow,background] duration-200 placeholder:opacity-80 focus:ring-3 focus:outline-none"
           />
+        </label>
+        <label className="text-text-dark flex flex-col gap-2 text-[0.88rem] font-semibold">
+          <span>Work email</span>
           <input
             type="email"
             name="email"
-            placeholder="Email Address"
+            placeholder="you@company.com"
             autoComplete="email"
             required
-            className="border-border text-text-dark placeholder:text-text-dark focus:border-primary w-full rounded-full border bg-white/5 px-8 py-5 backdrop-blur-[44px] transition-colors focus:outline-none"
+            className="border-border bg-body text-text-dark placeholder:text-text-light focus:border-primary focus:ring-primary/15 min-h-[51px] w-full rounded-xl border px-[15px] py-3 text-[0.96rem] font-normal transition-[border-color,box-shadow,background] duration-200 placeholder:opacity-80 focus:ring-3 focus:outline-none"
           />
+        </label>
+        <label className="text-text-dark flex flex-col gap-2 text-[0.88rem] font-semibold">
+          <span>Phone number</span>
           <input
             type="tel"
             name="phone"
-            placeholder="Phone number"
+            placeholder="+91 00000 00000"
             autoComplete="tel"
             required
-            className="border-border text-text-dark placeholder:text-text-dark focus:border-primary w-full rounded-full border bg-white/5 px-8 py-5 backdrop-blur-[44px] transition-colors focus:outline-none"
+            className="border-border bg-body text-text-dark placeholder:text-text-light focus:border-primary focus:ring-primary/15 min-h-[51px] w-full rounded-xl border px-[15px] py-3 text-[0.96rem] font-normal transition-[border-color,box-shadow,background] duration-200 placeholder:opacity-80 focus:ring-3 focus:outline-none"
           />
+        </label>
+        <label className="text-text-dark flex flex-col gap-2 text-[0.88rem] font-semibold">
+          <span>How can we help?</span>
           <textarea
             name="message"
-            placeholder="Write your message..."
+            placeholder="Tell us a little about your goals or project..."
             rows={4}
             required
-            className="border-border text-text-dark placeholder:text-text-dark focus:border-primary w-full resize-none rounded-[20px] border bg-white/5 px-8 py-5 backdrop-blur-[44px] transition-colors focus:outline-none"
+            className="border-border bg-body text-text-dark placeholder:text-text-light focus:border-primary focus:ring-primary/15 min-h-[130px] w-full resize-y rounded-xl border px-[15px] py-3 text-[0.96rem] leading-[1.6] font-normal transition-[border-color,box-shadow,background] duration-200 placeholder:opacity-80 focus:ring-3 focus:outline-none"
           />
-        </div>
-        <div className="flex flex-col gap-6">
-          {status.message && (
-            <p
-              role="status"
-              className={`rounded-2xl border px-6 py-4 text-base ${
-                status.type === "success"
-                  ? "border-green-500/30 bg-green-500/10 text-green-700 dark:text-green-400"
-                  : "border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400"
-              }`}
-            >
-              {status.message}
-            </p>
-          )}
-          <button
-            type="submit"
-            id="contact-submit"
-            className="btn btn-primary w-full py-4 text-lg font-medium transition-opacity disabled:cursor-not-allowed disabled:opacity-60"
-            disabled={sending}
+        </label>
+      </div>
+      <div className="flex flex-col gap-3.5">
+        {status.message && (
+          <p
+            role="status"
+            className={`m-0 rounded-xl border px-[15px] py-[13px] text-[0.92rem] leading-6 ${
+              status.type === "success"
+                ? "border-green-500/35 bg-green-500/10 text-green-700 dark:text-green-300"
+                : "border-red-500/35 bg-red-500/10 text-red-700 dark:text-red-300"
+            }`}
           >
-            {sending ? "Sending…" : "Send Message"}
-          </button>
-        </div>
-      </form>
-    </div>
+            {status.message}
+          </p>
+        )}
+        <button
+          type="submit"
+          id="contact-submit"
+          className="from-primary to-primary-light focus-visible:outline-primary flex min-h-[54px] w-full items-center justify-center rounded-xl bg-gradient-to-r px-6 py-4 text-base font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-3 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          disabled={sending}
+        >
+          {sending ? "Sending…" : "Send Message"}
+        </button>
+      </div>
+    </form>
   );
 }
