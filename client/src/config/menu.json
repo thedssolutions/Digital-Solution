@@ -5,71 +5,43 @@
       "url": "/"
     },
     {
-      "name": "Services",
-      "url": "/features",
+      "name": "About",
+      "url": "/about",
       "children": [
         {
-          "name": "All Services",
-          "url": "/features"
+          "name": "Our Story",
+          "url": "/about"
         },
         {
-          "name": "SEO Services",
-          "url": "/seo-services"
+          "name": "About Us",
+          "url": "/about-us"
         },
         {
-          "name": "PPC Services",
-          "url": "/ppc-services"
+          "name": "Founder",
+          "url": "/about/founder"
         },
         {
-          "name": "Paid Social Ads",
-          "url": "/paid-social-ads"
+          "name": "Co-Founder",
+          "url": "/about/co-founder"
         },
         {
-          "name": "Creatives",
-          "url": "/creatives"
+          "name": "Our Team",
+          "url": "/about/team"
         },
         {
-          "name": "Social Media Management",
-          "url": "/social-media-management"
-        },
-        {
-          "name": "Website & UI/UX Design",
-          "url": "/website-and-ui-ux-design"
-        },
-        {
-          "name": "Influencer Marketing",
-          "url": "/influencer-marketing"
-        },
-        {
-          "name": "App Development",
-          "url": "/app-development"
+          "name": "Why Choose Us",
+          "url": "/about/why-us"
         }
       ]
     },
-    {
-      "name": "Our Work",
-      "url": "/case-study"
-    },
-    {
-      "name": "Portfolio",
-      "url": "/portfolio"
-    },
-    {
-      "name": "About",
-      "url": "/about"
-    },
-    {
-      "name": "Insights",
-      "url": "/blog"
-    },
-    {
-      "name": "FAQs",
-      "url": "/faqs"
-    },
-    {
-      "name": "Contact",
-      "url": "/contact"
-    }
+    { "name": "Services", "url": "/services" },
+    { "name": "Industries", "url": "/industries" },
+    { "name": "Legal", "url": "/legal" },
+    { "name": "Our Work", "url": "/our-portfolio"},
+    { "name": "Tools", "url": "/tools" },
+    { "name": "Blog", "url": "/blog" },
+    { "name": "SMM", "url": "/smm" },
+    { "name": "Contact", "url": "/contact" }
   ],
   "footer_col_1_title": "Explore",
   "footer_col_2_title": "Services",

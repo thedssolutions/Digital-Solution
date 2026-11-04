@@ -6,6 +6,11 @@ import config from "@/config/config.json";
 import menu from "@/config/menu.json";
 
 function isActive(url, pathname) {
+  if (url === "/") return pathname === "/";
+  return pathname === url || pathname.startsWith(`${url}/`);
+}
+
+function isCurrent(url, pathname) {
   return pathname === url || pathname === `${url}/`;
 }
 
@@ -89,22 +94,27 @@ export default function SiteHeader() {
 
   return (
     <header
-      className={`header z-50 w-full transition-all duration-300 ${config.settings.sticky_header ? "fixed top-0" : ""}`}
+      className={`header z-50 w-full ${config.settings.sticky_header ? "fixed top-0" : ""}`}
       data-menu-open={isMenuOpen}
     >
-      <nav className="navbar relative z-30 container">
-        <div className="order-0">
-          <a href="/" aria-label={config.site.logo_text}>
+      <nav className="navbar relative z-30 container" aria-label="Primary">
+        <div className="order-0 shrink-0">
+          <a
+            className="navbar-brand"
+            href="/"
+            aria-label={config.site.logo_text}
+          >
             <img
               src={config.site.logo}
               width={config.site.logo_width}
               height={config.site.logo_height}
               alt={config.site.logo_text}
+              className="h-10 w-auto"
             />
           </a>
         </div>
 
-        <ul className="navbar-nav bg-light/90 lg:bg-dark/30 order-3 hidden w-full flex-col rounded-2xl px-6 py-6 backdrop-blur-lg lg:order-1 lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-x-2 lg:rounded-full lg:py-0 xl:gap-x-8">
+        <ul className="navbar-nav bg-light/90 lg:bg-dark/30 order-3 hidden w-full flex-col rounded-2xl px-6 py-6 backdrop-blur-lg lg:order-1 lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-x-0 lg:rounded-full lg:px-1 lg:py-0">
           {menu.main.map((item) => {
             const active = item.children?.some((child) =>
               isActive(child.url, pathname),
@@ -118,10 +128,10 @@ export default function SiteHeader() {
                 key={item.name}
               >
                 <a
-                  className={`nav-link block ${active ? "active" : ""}`}
+                  className={`nav-link block ${item.emphasis ? "nav-link-emphasis" : ""} ${active ? "active" : ""}`}
                   href={item.url}
                   aria-current={
-                    isActive(item.url, pathname) ? "page" : undefined
+                    isCurrent(item.url, pathname) ? "page" : undefined
                   }
                 >
                   {item.name}
@@ -136,14 +146,16 @@ export default function SiteHeader() {
                   )}
                 </a>
                 {item.children?.length > 0 && (
-                  <ul className="nav-dropdown-list bg-body invisible absolute top-full left-0 z-50 min-w-55 rounded-xl opacity-0 shadow-xl transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <ul
+                    className={`nav-dropdown-list invisible absolute top-full left-0 z-50 rounded-xl opacity-0 shadow-xl transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 ${item.name === "Services" ? "nav-dropdown-services grid max-h-[75vh] w-[min(90vw,42rem)] grid-cols-2 gap-x-4 overflow-y-auto" : "min-w-55"}`}
+                  >
                     {item.children.map((child) => (
                       <li className="nav-dropdown-item" key={child.url}>
                         <a
                           href={child.url}
                           className={`nav-dropdown-link block ${isActive(child.url, pathname) ? "active" : ""}`}
                           aria-current={
-                            isActive(child.url, pathname) ? "page" : undefined
+                            isCurrent(child.url, pathname) ? "page" : undefined
                           }
                         >
                           {child.name}
@@ -157,11 +169,11 @@ export default function SiteHeader() {
           })}
         </ul>
 
-        <div className="order-1 ml-auto flex items-center gap-3 md:order-1 lg:order-2 lg:ml-0">
+        <div className="order-1 ml-auto flex items-center gap-3 lg:order-2 lg:ml-0">
           <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
           {config.navigation_button.enable && (
             <a
-              className="btn btn-primary hidden lg:inline-block"
+              className="btn btn-primary hidden px-5 py-2 text-sm sm:inline-block"
               href={config.navigation_button.link}
             >
               {config.navigation_button.label}
@@ -172,7 +184,7 @@ export default function SiteHeader() {
         <button
           ref={menuButtonRef}
           type="button"
-          className="bg-dark/10 text-text-dark order-2 ml-2 grid size-11 place-items-center rounded-xl backdrop-blur-lg lg:hidden"
+          className="order-2 ml-2 grid size-11 place-items-center rounded-xl lg:hidden"
           aria-label="Open navigation menu"
           aria-controls="mobile-nav-drawer"
           aria-expanded={isMenuOpen}
@@ -196,7 +208,7 @@ export default function SiteHeader() {
         type="button"
         tabIndex={isMenuOpen ? 0 : -1}
         aria-label="Close navigation menu"
-        className={`bg-dark/60 fixed inset-0 z-[60] transition-opacity duration-300 lg:hidden ${isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`fixed inset-0 z-[60] transition-opacity duration-300 lg:hidden ${isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
         onClick={() => setIsMenuOpen(false)}
       />
       <aside
@@ -206,10 +218,14 @@ export default function SiteHeader() {
         aria-label="Site navigation"
         aria-hidden={!isMenuOpen}
         inert={!isMenuOpen}
-        className={`border-border bg-body text-text-dark fixed inset-y-0 right-0 z-[61] flex h-dvh w-[min(88vw,24rem)] flex-col border-l shadow-2xl transition-transform duration-300 lg:hidden ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`}
+        className={`site-header-drawer fixed inset-y-0 right-0 z-[61] flex h-dvh w-[min(88vw,27rem)] flex-col border-l shadow-2xl transition-transform duration-300 lg:hidden ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="border-border flex items-center justify-between border-b px-6 py-5">
-          <a href="/" aria-label={config.site.logo_text}>
+          <a
+            className="inline-flex rounded-md bg-white px-2 py-1"
+            href="/"
+            aria-label={config.site.logo_text}
+          >
             <img
               src={config.site.logo}
               width={config.site.logo_width}
@@ -221,7 +237,7 @@ export default function SiteHeader() {
           <button
             ref={closeButtonRef}
             type="button"
-            className="bg-light text-text-dark grid size-10 place-items-center rounded-full"
+            className="grid size-10 place-items-center rounded-full"
             aria-label="Close navigation menu"
             onClick={() => setIsMenuOpen(false)}
           >
@@ -244,29 +260,43 @@ export default function SiteHeader() {
               <li className="border-border/70 border-b py-2" key={item.name}>
                 <a
                   href={item.url}
-                  className={`block py-2 text-lg font-semibold ${isActive(item.url, pathname) ? "text-primary" : "text-text-dark"}`}
+                  className={`block py-2 text-lg font-semibold ${item.emphasis ? "mobile-nav-payment" : ""} ${isActive(item.url, pathname) ? "text-primary" : ""}`}
                   aria-current={
-                    isActive(item.url, pathname) ? "page" : undefined
+                    isCurrent(item.url, pathname) ? "page" : undefined
                   }
                 >
                   {item.name}
                 </a>
                 {item.children?.length > 0 && (
-                  <ul className="border-primary/20 space-y-1 border-l-2 py-1 pl-4">
-                    {item.children.map((child) => (
-                      <li key={child.url}>
-                        <a
-                          href={child.url}
-                          className={`block py-2 text-base ${isActive(child.url, pathname) ? "text-primary" : "text-text"}`}
-                          aria-current={
-                            isActive(child.url, pathname) ? "page" : undefined
-                          }
-                        >
-                          {child.name}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                  <details
+                    className="mobile-nav-submenu"
+                    open={item.children.some((child) =>
+                      isActive(child.url, pathname),
+                    )}
+                  >
+                    <summary>Explore {item.name}</summary>
+                    <ul className="border-primary/20 space-y-1 border-l-2 py-1 pl-4">
+                      {item.children.map((child) => (
+                        <li key={child.url}>
+                          <a
+                            href={child.url}
+                            className={
+                              isActive(child.url, pathname)
+                                ? "text-primary"
+                                : ""
+                            }
+                            aria-current={
+                              isCurrent(child.url, pathname)
+                                ? "page"
+                                : undefined
+                            }
+                          >
+                            {child.name}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
                 )}
               </li>
             ))}

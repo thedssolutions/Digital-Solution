@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { getContent } from "@/lib/nextContent";
-import { CallToAction, PageHeader, RichText } from "@/components/Content";
+import { CallToAction, RichText } from "@/components/Content";
 import { FAQ, Testimonials } from "@/components/Sections";
 
 export async function generateMetadata() {
@@ -20,24 +21,48 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PageHeader
-        title={data.page_header.title}
-        subtitle={data.page_header.subtitle}
-      />
+      <section className="section-ph relative mb-0 overflow-hidden pb-24">
+        <div className="relative container">
+          <div className="mx-auto max-w-4xl text-center">
+            <p className="badge mb-6">{data.agency_profile.label}</p>
+            <h1 className="hasHighlight mb-6">
+              <RichText>{data.page_header.title}</RichText>
+            </h1>
+            <p className="text-text-light">{data.page_header.subtitle}</p>
+            <Link className="btn btn-primary mt-7" href="/contact">
+              Talk to our team
+            </Link>
+          </div>
+          <div className="absolute inset-0 -z-10 h-full w-full overflow-hidden">
+            <canvas className="heroSporeCanvas w-full opacity-70" />
+          </div>
+        </div>
+      </section>
       {data.agency_profile && (
         <section className="section pt-0">
           <div className="container">
-            <div className="border-border bg-light/60 rounded-3xl border p-7 md:p-12">
-              <p className="badge">{data.agency_profile.label}</p>
-              <h2 className="title hasHighlight mt-4">
+            <div className="section-intro centralize">
+              <p className="badge">OUR DIFFERENTIATORS</p>
+              <h2 className="title hasHighlight">
                 <RichText>{data.agency_profile.title}</RichText>
               </h2>
-              <p className="mt-5 max-w-4xl">{data.agency_profile.content}</p>
-              <ul className="green-tick-list mt-8 grid gap-x-8 gap-y-3 md:grid-cols-3">
-                {data.agency_profile.values.map((value) => (
-                  <li key={value}>{value}</li>
-                ))}
-              </ul>
+              <p className="subtitle">{data.agency_profile.content}</p>
+            </div>
+            <div className="grid gap-4 md:grid-cols-3">
+              {data.agency_profile.values.map((value, index) => (
+                <article
+                  className="border-border bg-light/60 rounded-2xl border p-6"
+                  key={value}
+                >
+                  <span
+                    className="bg-primary/10 text-primary mb-4 grid size-11 place-items-center rounded-xl text-lg font-bold"
+                    aria-hidden="true"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="text-h5 mb-0">{value}</h3>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -71,18 +96,25 @@ export default async function AboutPage() {
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {data.our_team.members.map((member) => (
                 <article
-                  className="border-border bg-light/60 overflow-hidden rounded-2xl border text-center"
+                  className="border-border bg-light/60 overflow-hidden rounded-2xl border text-center transition hover:-translate-y-1 hover:shadow-lg"
                   key={member.name}
                 >
-                  <img
-                    className="aspect-square w-full object-cover"
-                    src={member.image}
-                    alt={member.name}
-                  />
-                  <div className="p-5">
-                    <h3 className="text-h5 mb-1">{member.name}</h3>
-                    <p>{member.role}</p>
-                  </div>
+                  <Link
+                    href={`/about/${member.role.includes("Co-Founder") ? "co-founder" : "team"}`}
+                  >
+                    <img
+                      className="aspect-square w-full object-cover"
+                      src={member.image}
+                      alt={member.name}
+                    />
+                    <div className="p-5">
+                      <h3 className="text-h5 mb-1">{member.name}</h3>
+                      <p className="mb-3">{member.role}</p>
+                      <span className="text-primary text-sm font-bold">
+                        Meet the team <span aria-hidden="true">→</span>
+                      </span>
+                    </div>
+                  </Link>
                 </article>
               ))}
             </div>
@@ -113,6 +145,67 @@ export default async function AboutPage() {
           </div>
         </section>
       )}
+      <section className="section">
+        <div className="container">
+          <div className="section-intro centralize">
+            <p className="badge">SERVICES & EXECUTION</p>
+            <h2 className="title hasHighlight">Our Core Growth Disciplines</h2>
+            <p className="subtitle">
+              Explore the strategy, creative and technology capabilities we
+              bring together for businesses.
+            </p>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                slug: "seo",
+                icon: "🔍",
+                title: "Search & Visibility",
+                description:
+                  "Build organic reach and connect with people looking for your services.",
+              },
+              {
+                slug: "google-ads",
+                icon: "🎯",
+                title: "Performance Marketing",
+                description:
+                  "Plan measurable campaigns around audience intent and business goals.",
+              },
+              {
+                slug: "social-media-marketing",
+                icon: "📱",
+                title: "Social & Content",
+                description:
+                  "Create a consistent brand presence across social channels.",
+              },
+              {
+                slug: "web-development",
+                icon: "💻",
+                title: "Web & Digital Experience",
+                description:
+                  "Make it easier for visitors to understand your offer and take action.",
+              },
+            ].map((discipline) => (
+              <Link
+                className="group border-border bg-light/60 hover:border-primary/50 flex flex-col rounded-2xl border p-6 transition hover:-translate-y-1 hover:shadow-lg"
+                href={`/services/${discipline.slug}`}
+                key={discipline.slug}
+              >
+                <span className="bg-primary/10 mb-5 grid size-12 place-items-center rounded-xl text-2xl">
+                  {discipline.icon}
+                </span>
+                <h3 className="text-h5 group-hover:text-primary mb-3">
+                  {discipline.title}
+                </h3>
+                <p className="mb-5 flex-1">{discipline.description}</p>
+                <span className="text-primary text-sm font-bold">
+                  Explore service <span aria-hidden="true">→</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
       <Testimonials data={testimonials.data} />
       <FAQ data={faq.data} />
       <CallToAction />

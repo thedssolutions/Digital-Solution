@@ -1,5 +1,6 @@
 import config from "@/config/config.json";
 import { getContentCollection } from "@/lib/nextContent";
+import { aboutPages, services } from "@/lib/websiteContent";
 
 export default async function sitemap() {
   const [posts, jobs, caseStudies, pages] = await Promise.all([
@@ -11,6 +12,15 @@ export default async function sitemap() {
   const routes = [
     "",
     "about",
+    ...aboutPages.map((page) => `about/${page.slug}`),
+    "services",
+    ...services.map((service) => `services/${service.slug}`),
+    "industries",
+    "legal",
+    "tools",
+    "smm",
+    "payment",
+    "digital-marketing",
     "features",
     "integrations",
     "pricing",
