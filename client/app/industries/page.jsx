@@ -1,43 +1,51 @@
 import Link from "next/link";
-import { PageHeader } from "@/components/Content";
-import { industries } from "@/lib/websiteContent";
+import { industries, industryCategories } from "@/lib/industries";
+import IndustriesDirectory from "./IndustriesDirectory";
 
 export const metadata = {
-  title: "Industries",
-  description:
-    "Explore the different business types DS Solution can support with digital marketing, design and development.",
+  title: "Industries We Serve",
+  description: "Explore tailored digital growth plans for 89 industries, with searchable sectors and industry-specific playbooks.",
 };
 
 export default function IndustriesPage() {
   return (
-    <>
-      <PageHeader
-        title="Digital solutions for different industries"
-        subtitle="We adapt the strategy to your audience, buying journey and goals. These are examples of business types our capabilities can support."
-      />
-      <section className="section pt-0">
-        <div className="container">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {industries.map((industry, index) => (
-              <article
-                className="border-border bg-light rounded-2xl border p-6"
-                key={industry}
-              >
-                <span className="text-primary mb-4 block text-sm font-bold">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h2 className="text-h5 mb-0">{industry}</h2>
-              </article>
-            ))}
+    <main className="industries-page">
+      <section className="industries-hero">
+        <div className="container industries-hero-inner">
+          <div className="industries-hero-copy">
+            <span className="industries-kicker"><i aria-hidden="true" /> INDUSTRY-SPECIFIC GROWTH</span>
+            <h1>89 industries.<br /><em>One plan that fits.</em></h1>
+            <p>Every sector has a different customer journey. Explore tailored digital growth ideas built around the way your industry works.</p>
+            <a className="industries-hero-link" href="#industry-directory">Find your industry <span aria-hidden="true">↓</span></a>
           </div>
-          <div className="mt-10 text-center">
-            <p>Have a different kind of business? Let us know what you need.</p>
-            <Link className="btn btn-primary mt-3" href="/contact">
-              Discuss your project
-            </Link>
+          <div className="industries-hero-visual" aria-hidden="true">
+            <div className="industries-orbit orbit-one" /><div className="industries-orbit orbit-two" />
+            <div className="industries-orbit-core"><span>89</span><small>INDUSTRIES</small></div>
+            <span className="industry-float float-one">🏥</span><span className="industry-float float-two">🏫</span>
+            <span className="industry-float float-three">🏗️</span><span className="industry-float float-four">☁️</span>
           </div>
         </div>
+        <div className="container industries-proof-row">
+          <span><b>{industries.length}</b> industry pages</span><i />
+          <span><b>{industryCategories.length}</b> sectors</span><i />
+          <span>Searchable directory</span>
+        </div>
       </section>
-    </>
+
+      <section className="industries-directory-section" id="industry-directory">
+        <div className="container">
+          <div className="industries-section-heading">
+            <div><span className="industries-kicker"><i aria-hidden="true" /> EXPLORE THE DIRECTORY</span><h2>Find your industry</h2><p>Search all sectors or filter by category. Open any card for its tailored growth playbook.</p></div>
+            <Link href="/contact" className="industries-help-link">Need help choosing? <span aria-hidden="true">↗</span></Link>
+          </div>
+          <IndustriesDirectory industries={industries} categories={industryCategories} />
+        </div>
+      </section>
+
+      <section className="container industries-contact">
+        <div><span>YOUR BUSINESS, YOUR NEXT CHAPTER</span><h2>Can&apos;t find the perfect fit?</h2><p>Tell us about your business. We&apos;ll shape the right approach together.</p></div>
+        <Link className="btn btn-primary" href="/contact">Talk to our team <span aria-hidden="true">→</span></Link>
+      </section>
+    </main>
   );
 }

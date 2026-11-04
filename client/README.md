@@ -21,3 +21,13 @@ A responsive DS Solution agency website built with Next.js, React and Tailwind C
 - Add the contact and Stripe environment variables from `.env.example` in Vercel Project Settings.
 
 The contact form and booking integrations require the relevant server environment variables before they can send submissions.
+
+## Services API
+
+The services directory reads `GET /api/services`. By default, this endpoint serves the bundled service list from `src/lib/websiteContent.js`, so the site works before a backend exists. When the backend is ready, set `SERVICES_API_URL` in the server environment (for example, Vercel Project Settings) to its GET endpoint. Add `SERVICES_API_TOKEN` if it requires a bearer token. The proxy accepts either a JSON array or `{ "services": [...] }` / `{ "data": [...] }`.
+
+Each service should include `slug`, `title`, `summary`, `category`, `icon`, and `capabilities` (an array of strings). An optional `price` string is displayed on the card; cards without one show “Custom quote.” The `slug` is used by the service detail URL. If the backend is unavailable or returns an invalid response, the site falls back to the bundled content. The endpoint is also available at `/api/services` for direct access.
+
+## Industries directory
+
+The searchable, filterable industries directory is backed by `src/lib/industries.js` and includes 89 sample sectors. Every sector has a generated `/industries/marketing-for-...` detail route with a sample growth playbook. The detail template labels the sample copy clearly so it can be replaced with verified industry data before launch.

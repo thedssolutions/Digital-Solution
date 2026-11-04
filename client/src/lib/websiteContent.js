@@ -17,6 +17,7 @@ export const services = [
     category: "Social Growth",
     icon: "📱",
     title: "Social Media Marketing",
+    price: "₹5,999–₹11,999/mo",
     summary:
       "Create a consistent social presence that gives your brand a recognisable voice and helps turn attention into conversations.",
     capabilities: [
@@ -69,6 +70,7 @@ export const services = [
     category: "Design & Branding",
     icon: "🎨",
     title: "Graphic Design",
+    price: "₹200 onwards",
     summary:
       "Give campaigns and everyday communications a cohesive visual language that feels recognisable across channels.",
     capabilities: [
@@ -82,6 +84,7 @@ export const services = [
     category: "Viral Content",
     icon: "🎥",
     title: "UGC Reels & Creator Marketing",
+    price: "₹2,100–₹5,100/campaign",
     summary:
       "Plan short-form creator content around clear briefs, authentic product stories and the formats your audience uses.",
     capabilities: [
@@ -95,6 +98,7 @@ export const services = [
     category: "Data & Analytics",
     icon: "📊",
     title: "Dashboard & KPI Systems",
+    price: "₹2,000–₹15,000",
     summary:
       "Bring key campaign and business measures into a practical reporting view that supports better decisions.",
     capabilities: [

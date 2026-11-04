@@ -1,95 +1,92 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
 const categories = [
-  "All",
-  "Social Growth",
-  "Design & Branding",
-  "Viral Content",
-  "Data & Analytics",
-  "Search Engine Rank",
-  "Paid Search",
-  "Social Acquisition",
-  "Web Engineering",
-  "Direct Marketing",
-  "Retention & CRM",
-  "Influencer Growth",
-  "B2B Acquisition",
-  "Ecommerce Growth",
-  "CRO & Funnels",
-  "Local Search",
-  "AI & Automation",
+  "All", "Social Growth", "Design & Branding", "Viral Content",
+  "Data & Analytics", "Search Engine Rank", "Paid Search",
+  "Social Acquisition", "Web Engineering", "Direct Marketing",
+  "Retention & CRM", "Influencer Growth", "B2B Acquisition",
+  "Ecommerce Growth", "CRO & Funnels", "Local Search", "AI & Automation",
 ];
 
-export default function ServicesDirectory({ services }) {
+export default function ServicesDirectory({ services: initialServices }) {
+  const [services, setServices] = useState(initialServices);
   const [activeCategory, setActiveCategory] = useState("All");
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/services")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload) => {
+        const nextServices = Array.isArray(payload)
+          ? payload
+          : payload?.services || payload?.data;
+        if (active && Array.isArray(nextServices)) setServices(nextServices);
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+
   const filteredServices = useMemo(
-    () =>
-      activeCategory === "All"
-        ? services
-        : services.filter((service) => service.category === activeCategory),
+    () => activeCategory === "All"
+      ? services
+      : services.filter((service) => service.category === activeCategory),
     [activeCategory, services],
+  );
+  const availableCategories = useMemo(
+    () => [...new Set([...categories, ...services.map((service) => service.category).filter(Boolean)])],
+    [services],
   );
 
   return (
     <>
-      <div
-        className="mb-8 flex gap-2 overflow-x-auto pb-3 lg:flex-wrap lg:justify-center"
-        role="group"
-        aria-label="Filter services by category"
-      >
-        {categories.map((category) => {
+      <div className="mb-8 flex gap-2 overflow-x-auto pb-3 lg:flex-wrap lg:justify-center" role="group" aria-label="Filter services by category">
+        {availableCategories.map((category) => {
           const isActive = activeCategory === category;
-
           return (
             <button
               aria-pressed={isActive}
-              className={`services-category-filter shrink-0 rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors ${
-                isActive
-                  ? "border-primary bg-primary"
-                  : "border-border bg-light text-text hover:border-primary hover:text-primary"
-              }`}
+              className={`services-category-filter shrink-0 rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors ${isActive ? "services-category-filter-active border-primary bg-primary" : "border-border bg-light text-text hover:border-primary hover:text-primary"}`}
               key={category}
               onClick={() => setActiveCategory(category)}
               type="button"
-            >
-              {category}
-            </button>
+            >{category}</button>
           );
         })}
       </div>
-      <p className="text-text-light mb-5 text-sm" aria-live="polite">
-        Showing {filteredServices.length}{" "}
-        {filteredServices.length === 1 ? "service" : "services"}
-      </p>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <p className="text-text-light mb-0 text-sm" aria-live="polite">
+          Showing {filteredServices.length} {filteredServices.length === 1 ? "service" : "services"}
+        </p>
+        <span className="text-text-light hidden text-xs sm:inline">Built around your goals</span>
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {filteredServices.map((service) => (
           <Link
-            className="group border-border bg-light hover:border-primary/50 flex min-h-64 flex-col rounded-2xl border p-6 transition hover:-translate-y-1 hover:shadow-lg"
+            className="service-card group relative flex min-h-[340px] flex-col overflow-hidden p-5 sm:p-6"
             href={`/services/${service.slug}`}
             key={service.slug}
           >
-            <span
-              className="bg-primary/10 mb-5 grid size-12 place-items-center rounded-xl text-2xl"
-              aria-hidden="true"
-            >
-              {service.icon}
+            <span className="service-card-top">
+              <span className="service-card-category"><i aria-hidden="true" />{service.category}</span>
+              <span className="service-card-orb" aria-hidden="true"><span>{service.icon}</span></span>
             </span>
-            <span className="text-primary mb-2 text-xs font-bold tracking-wide uppercase">
-              {service.category}
-            </span>
-            <h2 className="text-h5 group-hover:text-primary mb-3">
-              {service.title}
-            </h2>
-            <p className="mb-6 flex-1">{service.summary}</p>
-            <span className="text-primary mt-auto text-sm font-bold">
-              Explore service <span aria-hidden="true">→</span>
+            <h2 className="service-card-title">{service.title}</h2>
+            <p className="service-card-summary">{service.summary}</p>
+            <span className="service-card-divider" aria-hidden="true" />
+            <span className="service-card-price">{service.price || "Custom quote"}</span>
+            <span className="service-card-footer">
+              <span className="service-card-button">FULL DETAILS <i aria-hidden="true">→</i></span>
+              <span className="service-card-plus" aria-hidden="true">+</span>
             </span>
           </Link>
         ))}
       </div>
+      {filteredServices.length === 0 && (
+        <p className="border-border bg-light rounded-2xl border p-8 text-center text-text-light">No services in this category yet.</p>
+      )}
     </>
   );
 }
