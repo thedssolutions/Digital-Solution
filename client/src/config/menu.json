@@ -1,39 +1,7 @@
 {
   "main": [
-    {
-      "name": "Home",
-      "url": "/"
-    },
-    {
-      "name": "About",
-      "url": "/about",
-      "children": [
-        {
-          "name": "Our Story",
-          "url": "/about"
-        },
-        {
-          "name": "About Us",
-          "url": "/about-us"
-        },
-        {
-          "name": "Founder",
-          "url": "/about/founder"
-        },
-        {
-          "name": "Co-Founder",
-          "url": "/about/co-founder"
-        },
-        {
-          "name": "Our Team",
-          "url": "/about/team"
-        },
-        {
-          "name": "Why Choose Us",
-          "url": "/about/why-us"
-        }
-      ]
-    },
+    { "name": "Home", "url": "/" },
+    { "name": "About", "url": "/about-us" },
     { "name": "Services", "url": "/services" },
     { "name": "Industries", "url": "/industries" },
     { "name": "Legal", "url": "/legal" },

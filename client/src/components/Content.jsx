@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { marked } from "marked";
 import { getContent } from "@/lib/nextContent";
+import MarkdownBody from "@/components/MarkdownBody";
 
 export function RichText({ children, className }) {
   const html = marked.parseInline(children ?? "");
@@ -8,14 +10,24 @@ export function RichText({ children, className }) {
   );
 }
 
+export function SmartLink({ href, className, children }) {
+  if (typeof href === "string" && href.startsWith("/")) {
+    return (
+      <Link href={href} className={className}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <a href={href} className={className}>
+      {children}
+    </a>
+  );
+}
+
 export function Markdown({ children, className = "" }) {
   const html = marked.parse(children ?? "");
-  return (
-    <div
-      className={`content ${className}`}
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
-  );
+  return <MarkdownBody html={html} className={className} />;
 }
 
 export function PageHeader({ title, subtitle }) {
@@ -58,9 +70,12 @@ export async function CallToAction() {
             </h2>
             <p className="subtitle text-h6-sm lg:col-6">{data.description}</p>
             {data.button?.enable && data.button.link && (
-              <a href={data.button.link} className="btn btn-primary mt-9">
+              <SmartLink
+                href={data.button.link}
+                className="btn btn-primary mt-9"
+              >
                 {data.button.label}
-              </a>
+              </SmartLink>
             )}
           </div>
         </div>

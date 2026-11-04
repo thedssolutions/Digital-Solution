@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { marked } from "marked";
 import { getContent, getContentCollection } from "@/lib/nextContent";
-import { CallToAction, RichText } from "@/components/Content";
+import { CallToAction, RichText, SmartLink } from "@/components/Content";
 import {
   BusinessNeeds,
+  CampaignShowcase,
+  ClientVoices,
   Comparison,
   FAQ,
   Story,
-  Testimonials,
   TrustedBrands,
 } from "@/components/Sections";
 import LeadGenerationForm from "@/components/LeadGenerationForm";
@@ -50,6 +51,41 @@ export default async function HomePage() {
     .sort((a, b) => new Date(b.data.date ?? 0) - new Date(a.data.date ?? 0))
     .slice(0, 3);
 
+  const showcaseData = {
+    enable: true,
+    title: "Live Campaign Showcase",
+    items: [
+      {
+        id: 1,
+        image: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=luxury%20jewellery%20marketing%20campaign%20poster%20elegant%20design&image_size=landscape_16_9",
+        industry: "Jewellery",
+        title: "Sparkling Sales Surge",
+        description: "Increased online enquiries by 150% for a premium jewellery brand.",
+      },
+      {
+        id: 2,
+        image: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=real%20estate%20luxury%20villa%20marketing%20campaign%20digital%20ads&image_size=landscape_16_9",
+        industry: "Real Estate",
+        title: "Dream Homes Delivered",
+        description: "Generated 500+ high-quality leads for a luxury villa project.",
+      },
+      {
+        id: 3,
+        image: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=healthcare%20clinic%20digital%20marketing%20social%20media%20growth&image_size=landscape_16_9",
+        industry: "Healthcare",
+        title: "Patient Care Growth",
+        description: "Boosted appointment bookings by 80% through targeted social ads.",
+      },
+      {
+        id: 4,
+        image: "https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=ecommerce%20fashion%20brand%20marketing%20campaign%20sale%20banner&image_size=landscape_16_9",
+        industry: "E-commerce",
+        title: "Fashion Forward ROI",
+        description: "Achieved 5x ROAS for an emerging direct-to-consumer fashion label.",
+      },
+    ],
+  };
+
   return (
     <>
       <section className="section-ph relative overflow-hidden">
@@ -66,18 +102,18 @@ export default async function HomePage() {
               </h1>
               <p className="mx-auto mb-10 lg:col-6">{home.banner.content}</p>
               <div className="flex flex-wrap items-center justify-center gap-4">
-                <a
+                <SmartLink
                   className="btn btn-primary"
                   href={home.banner.button_primary.link}
                 >
                   {home.banner.button_primary.label}
-                </a>
-                <a
+                </SmartLink>
+                <SmartLink
                   className="btn btn-outline"
                   href={home.banner.button_secondary.link}
                 >
                   {home.banner.button_secondary.label}
-                </a>
+                </SmartLink>
               </div>
             </div>
             <div className="col-12">
@@ -115,9 +151,9 @@ export default async function HomePage() {
                   >
                     <h3 className="text-h5 mb-3">{service.title}</h3>
                     <p className="mb-5">{service.content}</p>
-                    <a className="link" href={service.link}>
+                    <SmartLink className="link" href={service.link}>
                       Explore service →
-                    </a>
+                    </SmartLink>
                   </article>
                 ))}
               </div>
@@ -249,6 +285,7 @@ export default async function HomePage() {
 
       <BusinessNeeds data={businessNeeds.data} />
       <Comparison data={comparison.data} />
+      <CampaignShowcase data={showcaseData} />
 
       {home.testimonial_quote.enable && (
         <section className="section overflow-hidden">
@@ -313,7 +350,7 @@ export default async function HomePage() {
 
       <Story data={ourStory.data} />
 
-      {home.integrations.enable && (
+      {/* {home.integrations.enable && (
         <section className="section">
           <div className="container-sm">
             <div className="section-container">
@@ -339,9 +376,9 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
-      )}
+      )} */}
 
-      {home.lead_generation.enable && (
+      {/* {home.lead_generation.enable && (
         <section className="section">
           <div className="container-sm">
             <div className="section-container pb-20">
@@ -376,7 +413,7 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
-      )}
+      )} */}
 
       {home.pricing.enable && (
         <section className="section-box my-0 bg-transparent" id="pricing">
@@ -446,7 +483,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <Testimonials data={testimonials.data} />
+      <ClientVoices data={testimonials.data} />
       <FAQ data={faq.data} />
       <CallToAction />
     </>

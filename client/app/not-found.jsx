@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function NotFound() {
   return (
     <section className="section-ph relative overflow-hidden text-center">
@@ -14,9 +16,9 @@ export default function NotFound() {
                 name changed, or is temporarily unavailable.
               </p>
             </div>
-            <a href="/" className="btn btn-primary mt-8">
+            <Link href="/" className="btn btn-primary mt-8">
               Back to home
-            </a>
+            </Link>
           </div>
         </div>
       </div>

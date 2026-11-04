@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Script from "next/script";
 import config from "@/config/config.json";
 import menu from "@/config/menu.json";
@@ -47,14 +48,14 @@ function Footer() {
       <div className="container pb-10">
         <div className="flex flex-wrap gap-x-10 gap-y-10 lg:justify-between">
           <div className="text-text mb-20 max-w-95 text-lg">
-            <a className="inline-block rounded-md bg-white px-2 py-1" href="/">
+            <Link className="inline-block rounded-md bg-white px-2 py-1" href="/">
               <img
                 src={config.site.logo}
                 alt={config.site.logo_text}
                 width={190}
                 height={56}
               />
-            </a>
+            </Link>
             <p className="mt-6">{config.params.footer_tagline}</p>
             <p className="mt-5 max-w-xs text-base">
               203 Continental Tower, Sector 74, Industrial Area, Phase 8B,
@@ -82,9 +83,9 @@ function Footer() {
               <ul>
                 {links?.map((link) => (
                   <li className="mb-5" key={`${link.name}-${link.url}`}>
-                    <a href={link.url} className="footer-link">
+                    <Link href={link.url} className="footer-link">
                       {link.name}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

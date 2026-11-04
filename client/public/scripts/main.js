@@ -204,30 +204,10 @@
       }
     }
 
-    // Header reveal/hide on scroll direction
+    // Header scroll background handled in SiteHeader.jsx component
     const header = document.querySelector(".header");
-
     if (header) {
-      let lastScrollY = window.scrollY;
-      const scrollThreshold = 200;
-      window.addEventListener("scroll", () => {
-        if (header.dataset.menuOpen === "true") {
-          header.classList.remove("hide");
-          lastScrollY = window.scrollY;
-          return;
-        }
-
-        if (window.scrollY > scrollThreshold) {
-          if (window.scrollY < lastScrollY) {
-            header.classList.remove("hide");
-          } else {
-            header.classList.add("hide");
-          }
-        } else {
-          header.classList.remove("hide");
-        }
-        lastScrollY = window.scrollY;
-      });
+      header.classList.remove("hide");
     }
   }
 

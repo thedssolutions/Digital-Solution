@@ -36,6 +36,10 @@
 .section-content {
   @apply mb-0;
 }
+/* badge */
+.badge {
+  @apply text-primary border-primary/25 bg-primary/10 inline-block rounded-full border px-4 py-1.5 text-xs font-bold tracking-wider uppercase;
+}
 /* container */
 .container {
   @apply mx-auto xl:max-w-330.5! px-8;

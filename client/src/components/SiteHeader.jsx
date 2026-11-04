@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import config from "@/config/config.json";
@@ -53,11 +54,18 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const menuButtonRef = useRef(null);
   const closeButtonRef = useRef(null);
 
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains("dark"));
+
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   function toggleTheme() {
@@ -94,13 +102,13 @@ export default function SiteHeader() {
 
   return (
     <header
-      className={`header z-50 w-full ${config.settings.sticky_header ? "fixed top-0" : ""}`}
+      className={`header z-50 w-full transition-all duration-300 ${config.settings.sticky_header ? "fixed top-0" : ""} ${isScrolled ? "header-scrolled py-2" : "py-5"}`}
       data-menu-open={isMenuOpen}
     >
       <nav className="navbar relative z-30 container" aria-label="Primary">
         <div className="order-0 shrink-0">
-          <a
-            className="navbar-brand"
+          <Link
+            className="navbar-brand inline-flex rounded-lg bg-white/90 px-3 py-1.5 shadow-sm backdrop-blur-sm transition-all hover:bg-white"
             href="/"
             aria-label={config.site.logo_text}
           >
@@ -109,9 +117,9 @@ export default function SiteHeader() {
               width={config.site.logo_width}
               height={config.site.logo_height}
               alt={config.site.logo_text}
-              className="h-10 w-auto"
+              className="h-9 w-auto object-contain"
             />
-          </a>
+          </Link>
         </div>
 
         <ul className="navbar-nav bg-light/90 lg:bg-dark/30 order-3 hidden w-full flex-col rounded-2xl px-6 py-6 backdrop-blur-lg lg:order-1 lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-x-0 lg:rounded-full lg:px-1 lg:py-0">
@@ -127,7 +135,7 @@ export default function SiteHeader() {
                 className={`nav-item ${item.children?.length ? "nav-dropdown group relative" : ""}`}
                 key={item.name}
               >
-                <a
+                <Link
                   className={`nav-link block ${item.emphasis ? "nav-link-emphasis" : ""} ${active ? "active" : ""}`}
                   href={item.url}
                   aria-current={
@@ -144,14 +152,14 @@ export default function SiteHeader() {
                       <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
                     </svg>
                   )}
-                </a>
+                </Link>
                 {item.children?.length > 0 && (
                   <ul
                     className={`nav-dropdown-list invisible absolute top-full left-0 z-50 rounded-xl opacity-0 shadow-xl transition duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 ${item.name === "Services" ? "nav-dropdown-services grid max-h-[75vh] w-[min(90vw,42rem)] grid-cols-2 gap-x-4 overflow-y-auto" : "min-w-55"}`}
                   >
                     {item.children.map((child) => (
                       <li className="nav-dropdown-item" key={child.url}>
-                        <a
+                        <Link
                           href={child.url}
                           className={`nav-dropdown-link block ${isActive(child.url, pathname) ? "active" : ""}`}
                           aria-current={
@@ -159,7 +167,7 @@ export default function SiteHeader() {
                           }
                         >
                           {child.name}
-                        </a>
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -172,19 +180,19 @@ export default function SiteHeader() {
         <div className="order-1 ml-auto flex items-center gap-3 lg:order-2 lg:ml-0">
           <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
           {config.navigation_button.enable && (
-            <a
+            <Link
               className="btn btn-primary hidden px-5 py-2 text-sm sm:inline-block"
               href={config.navigation_button.link}
             >
               {config.navigation_button.label}
-            </a>
+            </Link>
           )}
         </div>
 
         <button
           ref={menuButtonRef}
           type="button"
-          className="order-2 ml-2 grid size-11 place-items-center rounded-xl lg:hidden"
+          className="border-border bg-light/70 text-text-dark hover:border-primary hover:text-primary order-2 ml-2 grid size-11 place-items-center rounded-xl border transition-colors lg:hidden"
           aria-label="Open navigation menu"
           aria-controls="mobile-nav-drawer"
           aria-expanded={isMenuOpen}
@@ -208,7 +216,7 @@ export default function SiteHeader() {
         type="button"
         tabIndex={isMenuOpen ? 0 : -1}
         aria-label="Close navigation menu"
-        className={`fixed inset-0 z-[60] transition-opacity duration-300 lg:hidden ${isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`bg-dark/60 backdrop-blur-sm fixed inset-0 z-[60] transition-opacity duration-300 lg:hidden ${isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
         onClick={() => setIsMenuOpen(false)}
       />
       <aside
@@ -218,10 +226,10 @@ export default function SiteHeader() {
         aria-label="Site navigation"
         aria-hidden={!isMenuOpen}
         inert={!isMenuOpen}
-        className={`site-header-drawer fixed inset-y-0 right-0 z-[61] flex h-dvh w-[min(88vw,27rem)] flex-col border-l shadow-2xl transition-transform duration-300 lg:hidden ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`}
+        className={`site-header-drawer fixed inset-y-0 right-0 z-[61] flex h-dvh w-[min(92vw,28rem)] flex-col border-l shadow-2xl transition-transform duration-300 lg:hidden ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`}
       >
-        <div className="border-border flex items-center justify-between border-b px-6 py-5">
-          <a
+        <div className="border-border flex items-center justify-between border-b px-4 py-4">
+          <Link
             className="inline-flex rounded-md bg-white px-2 py-1"
             href="/"
             aria-label={config.site.logo_text}
@@ -231,42 +239,52 @@ export default function SiteHeader() {
               width={config.site.logo_width}
               height={config.site.logo_height}
               alt={config.site.logo_text}
-              className="max-h-12 w-auto"
+              className="max-h-10 w-auto"
             />
-          </a>
-          <button
-            ref={closeButtonRef}
-            type="button"
-            className="grid size-10 place-items-center rounded-full"
-            aria-label="Close navigation menu"
-            onClick={() => setIsMenuOpen(false)}
-          >
-            <svg
-              className="size-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              aria-hidden="true"
+          </Link>
+          <div className="flex items-center gap-2">
+            {config.navigation_button.enable && (
+              <Link
+                className="btn btn-primary px-4 py-2 text-xs"
+                href={config.navigation_button.link}
+              >
+                {config.navigation_button.label}
+              </Link>
+            )}
+            <button
+              ref={closeButtonRef}
+              type="button"
+              className="border-border bg-primary/5 text-text-dark hover:border-primary hover:bg-primary hover:text-white grid size-9 place-items-center rounded-full border transition-colors"
+              aria-label="Close navigation menu"
+              onClick={() => setIsMenuOpen(false)}
             >
-              <path d="m18 6-12 12M6 6l12 12" />
-            </svg>
-          </button>
+              <svg
+                className="size-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="m18 6-12 12M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
         </div>
-        <nav className="flex-1 overflow-y-auto px-6 py-5" aria-label="Main">
+        <nav className="flex-1 overflow-y-auto px-6 py-4" aria-label="Main">
           <ul className="space-y-1">
             {menu.main.map((item) => (
               <li className="border-border/70 border-b py-2" key={item.name}>
-                <a
+                <Link
                   href={item.url}
-                  className={`block py-2 text-lg font-semibold ${item.emphasis ? "mobile-nav-payment" : ""} ${isActive(item.url, pathname) ? "text-primary" : ""}`}
+                  className={`block py-2 text-lg font-semibold transition-colors hover:text-primary ${item.emphasis ? "mobile-nav-payment" : isActive(item.url, pathname) ? "text-primary" : "text-text-dark"}`}
                   aria-current={
                     isCurrent(item.url, pathname) ? "page" : undefined
                   }
                 >
                   {item.name}
-                </a>
+                </Link>
                 {item.children?.length > 0 && (
                   <details
                     className="mobile-nav-submenu"
@@ -274,17 +292,15 @@ export default function SiteHeader() {
                       isActive(child.url, pathname),
                     )}
                   >
-                    <summary>Explore {item.name}</summary>
+                    <summary className="text-text-light hover:text-primary transition-colors">
+                      Explore {item.name}
+                    </summary>
                     <ul className="border-primary/20 space-y-1 border-l-2 py-1 pl-4">
                       {item.children.map((child) => (
                         <li key={child.url}>
-                          <a
+                          <Link
                             href={child.url}
-                            className={
-                              isActive(child.url, pathname)
-                                ? "text-primary"
-                                : ""
-                            }
+                            className={`transition-colors hover:text-primary ${isActive(child.url, pathname) ? "text-primary font-semibold" : "text-text-light"}`}
                             aria-current={
                               isCurrent(child.url, pathname)
                                 ? "page"
@@ -292,7 +308,7 @@ export default function SiteHeader() {
                             }
                           >
                             {child.name}
-                          </a>
+                          </Link>
                         </li>
                       ))}
                     </ul>
@@ -301,20 +317,8 @@ export default function SiteHeader() {
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex items-center gap-4">
-            <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
-            <span className="text-text-light text-sm">Switch appearance</span>
-          </div>
-          {config.navigation_button.enable && (
-            <a
-              className="btn btn-primary mt-6 w-full"
-              href={config.navigation_button.link}
-            >
-              {config.navigation_button.label}
-            </a>
-          )}
           <a
-            className="text-text-light mt-5 block text-center text-sm"
+            className="text-text-light mt-8 block text-center text-sm"
             href={`tel:${config.params.footer_phone}`}
           >
             Call us: {config.params.footer_phone}

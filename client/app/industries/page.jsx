@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PageHeader } from "@/components/Content";
 import { industries } from "@/lib/websiteContent";
 
@@ -31,9 +32,9 @@ export default function IndustriesPage() {
           </div>
           <div className="mt-10 text-center">
             <p>Have a different kind of business? Let us know what you need.</p>
-            <a className="btn btn-primary mt-3" href="/contact">
+            <Link className="btn btn-primary mt-3" href="/contact">
               Discuss your project
-            </a>
+            </Link>
           </div>
         </div>
       </section>

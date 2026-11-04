@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getContent, getContentCollection } from "@/lib/nextContent";
 import { CallToAction, Markdown } from "@/components/Content";
@@ -61,12 +62,12 @@ export default async function CareerOpening({ params }) {
                 </div>
               ))}
             </dl>
-            <a
+            <Link
               className="btn btn-primary mt-7 w-full text-center"
               href="/contact"
             >
               Apply now
-            </a>
+            </Link>
           </aside>
         </div>
       </section>

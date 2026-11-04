@@ -162,10 +162,41 @@
 .price-toggler-btn {
   @apply text-white bg-light px-5 py-3 rounded-full font-medium cursor-pointer select-none transition-colors duration-300;
 }
-.price-toggler-btn.active {
-  background: linear-gradient(
-    0deg,
-    var(--color-primary-light) 0%,
-    var(--color-primary) 100%
-  );
+/* Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Testimonial Card Hover */
+.testimonial-card {
+  @apply transition-all duration-300;
+}
+
+.testimonial-card:hover {
+  @apply -translate-y-2 shadow-xl border-primary/30;
+}
+
+/* Star Rating */
+.star-rating {
+  @apply text-yellow-400 flex gap-1 mb-4;
+}
+
+/* Industry Badge */
+.industry-badge {
+  @apply bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 inline-block;
 }

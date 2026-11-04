@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getContent, getContentCollection } from "@/lib/nextContent";
 import { Markdown } from "@/components/Content";
@@ -79,9 +80,9 @@ export default async function BlogArticle({ params }) {
                 >
                   <h3 className="text-h5 mb-3">{entry.data.title}</h3>
                   <p className="mb-5">{entry.data.description}</p>
-                  <a className="link" href={`/blog/${entry.id}`}>
+                  <Link className="link" href={`/blog/${entry.id}`}>
                     Read article →
-                  </a>
+                  </Link>
                 </article>
               ))}
             </div>

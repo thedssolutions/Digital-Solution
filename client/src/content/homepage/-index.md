@@ -172,44 +172,44 @@ growth_process:
     label: "Start Your 14-Day Free Trial"
     link: "/pricing"
 
-integrations:
-  enable: true
-  title: "Connect all your <strong>Applications</strong>"
-  items:
-    - image: "/images/integrations/snapchat.png"
-      alt: "snapchat"
-    - image: "/images/integrations/fastapi.png"
-      alt: "fastapi"
-    - image: "/images/integrations/youtube.png"
-      alt: "youtube"
-    - image: "/images/integrations/airtable.png"
-      alt: "airtable"
-    - image: "/images/integrations/zendesk.png"
-      alt: "zendesk"
-    - image: "/images/integrations/slack.png"
-      alt: "slack"
-    - image: "/images/integrations/mailchimp.png"
-      alt: "mailchimp"
-    - image: "/images/integrations/asana.png"
-      alt: "asana"
+# integrations:
+#   enable: true
+#   title: "Connect all your <strong>Applications</strong>"
+#   items:
+#     - image: "/images/integrations/snapchat.png"
+#       alt: "snapchat"
+#     - image: "/images/integrations/fastapi.png"
+#       alt: "fastapi"
+#     - image: "/images/integrations/youtube.png"
+#       alt: "youtube"
+#     - image: "/images/integrations/airtable.png"
+#       alt: "airtable"
+#     - image: "/images/integrations/zendesk.png"
+#       alt: "zendesk"
+#     - image: "/images/integrations/slack.png"
+#       alt: "slack"
+#     - image: "/images/integrations/mailchimp.png"
+#       alt: "mailchimp"
+#     - image: "/images/integrations/asana.png"
+#       alt: "asana"
 
-lead_generation:
-  enable: true
-  title: "Free Resource for <strong>Local Business Owners</strong>"
-  subtitle: 'The "Leaking Bucket" Audit: 5 Ways You''re Losing Local Leads (And How to Fix Them).'
-  content: |
-    Did you know that most small businesses lose up to 50% of their potential sales simply because of slow follow-up?
+# lead_generation:
+#   enable: true
+#   title: "Free Resource for <strong>Local Business Owners</strong>"
+#   subtitle: 'The "Leaking Bucket" Audit: 5 Ways You''re Losing Local Leads (And How to Fix Them).'
+#   content: |
+#     Did you know that most small businesses lose up to 50% of their potential sales simply because of slow follow-up?
 
-    Download our <strong>FREE</strong> Checklist to identify the "lead leaks" in your current business and learn how to plug them with simple software automation.
-  list:
-    - "<strong>The Follow-Up Audit:</strong> A step-by-step guide to measuring your lead response time."
-    - "<strong>Automation Quick-Wins:</strong> 3 workflows you can set up today to start booking more local appointments."
-    - "<strong>The Tech Stack Check:</strong> Stop paying for 5 different software tools."
-  image: "/images/ebook.png"
-  button:
-    enable: true
-    label: "Get Free Checklist"
-    link: "/contact"
+#     Download our <strong>FREE</strong> Checklist to identify the "lead leaks" in your current business and learn how to plug them with simple software automation.
+#   list:
+#     - "<strong>The Follow-Up Audit:</strong> A step-by-step guide to measuring your lead response time."
+#     - "<strong>Automation Quick-Wins:</strong> 3 workflows you can set up today to start booking more local appointments."
+#     - "<strong>The Tech Stack Check:</strong> Stop paying for 5 different software tools."
+#   image: "/images/ebook.png"
+#   button:
+#     enable: true
+#     label: "Get Free Checklist"
+#     link: "/contact"
 
 pricing:
   enable: true

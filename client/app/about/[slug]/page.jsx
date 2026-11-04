@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/Content";
 import { aboutPages } from "@/lib/websiteContent";
@@ -46,9 +47,9 @@ export default async function AboutDetailPage({ params }) {
               informs the work, while our team brings the right marketing,
               design and development skills to move it forward.
             </p>
-            <a className="btn btn-primary mt-5" href="/contact">
+            <Link className="btn btn-primary mt-5" href="/contact">
               Meet the team
-            </a>
+            </Link>
           </div>
         </div>
       </section>

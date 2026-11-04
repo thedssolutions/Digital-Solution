@@ -19,6 +19,7 @@
   @import "./components.css";
   @import "./navigation.css";
   @import "./buttons.css";
+  @import "./funnel.css";
 }
 
 /* DS Solution brand tokens: blue, cyan and violet from the logo. */

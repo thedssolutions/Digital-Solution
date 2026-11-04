@@ -11,23 +11,10 @@ export const metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <section className="section-ph relative mb-0 overflow-hidden pb-20">
+      <section className="section-ph relative mb-0 overflow-hidden pb-28">
         <div className="relative container">
-          <nav
-            className="text-text-light mb-10 text-sm"
-            aria-label="Breadcrumb"
-          >
-            <ol className="flex items-center gap-2">
-              <li>
-                <Link className="text-primary hover:underline" href="/">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page">Services</li>
-            </ol>
-          </nav>
-          <div className="max-w-3xl">
+        
+          <div className="mx-auto max-w-4xl text-center">
             <h1 className="hasHighlight mb-6">
               Digital Marketing &amp; Growth Services
             </h1>
@@ -40,6 +27,13 @@ export default function ServicesPage() {
             <canvas className="heroSporeCanvas w-full opacity-70" />
           </div>
         </div>
+        <div
+          className="absolute top-0 left-1/2 -z-20 size-160 -translate-x-1/2 -translate-y-1/2 blur-2xl xl:size-300"
+          style={{
+            background:
+              "radial-gradient(circle, var(--color-primary) 0%, color-mix(in srgb, var(--color-primary) 78%, transparent) 20%, transparent 70%)",
+          }}
+        />
       </section>
       <section className="section pt-0">
         <div className="container">

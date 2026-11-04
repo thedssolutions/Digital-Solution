@@ -1,36 +1,49 @@
 import { marked } from "marked";
-import { RichText } from "@/components/Content";
+import { RichText, SmartLink } from "@/components/Content";
 
 export function BusinessNeeds({ data }) {
   if (!data.enable) return null;
 
   return (
-    <section className="section relative isolate">
+    <section className="section relative isolate overflow-hidden bg-body py-24 dark:bg-[#0d0e1a]">
       <div className="container">
         <div className="section-container">
-          <div className="section-intro centralize">
+          <div className="section-intro centralize mb-16">
+            <span className="badge">Success Strategy</span>
             <h2 className="title hasHighlight">
               <RichText>{data.title}</RichText>
             </h2>
+            <p className="subtitle">The fundamental pillars of a successful digital presence.</p>
           </div>
           <div className="section-content">
-            <div className="flex flex-col gap-y-2 px-4">
-              {data.items.map((item) => (
+            <div className="funnel-container">
+              {data.items.map((item, index) => (
                 <article
-                  className="border-border bg-light/60 flex flex-col items-center gap-5 rounded-2xl border p-6 text-center md:flex-row md:text-left"
+                  className={`funnel-item funnel-step-${index + 1}`}
                   key={item.number}
                 >
-                  <img
-                    className="size-24 object-contain"
-                    src={item.image}
-                    alt=""
-                  />
-                  <span className="bg-primary grid size-12 shrink-0 place-items-center rounded-full text-white">
-                    {item.number}
-                  </span>
-                  <div>
-                    <h3 className="text-h5 mb-2">{item.title}</h3>
-                    <p>{item.content}</p>
+                  <div className="funnel-item-bg-number">{item.number}</div>
+                  
+                  {/* Icons Group - Left */}
+                  <div className="funnel-icons-group">
+                    <img
+                      className="h-12 w-auto object-contain brightness-110 filter dark:invert-0"
+                      src={item.image}
+                      alt=""
+                    />
+                  </div>
+
+                  {/* Step Info - Center */}
+                  <div className="funnel-center-group">
+                    <span className="text-primary text-[10px] font-black uppercase tracking-[0.2em] mb-2 opacity-80">
+                      Step {item.number}
+                    </span>
+                    <h3 className="funnel-title">{item.title}</h3>
+                  </div>
+
+                  {/* Content - Right */}
+                  <div className="funnel-right-group">
+                    <p className="funnel-desc">{item.content}</p>
                   </div>
                 </article>
               ))}
@@ -38,8 +51,10 @@ export function BusinessNeeds({ data }) {
           </div>
         </div>
       </div>
-      <div className="absolute inset-0 -z-10 grid size-full place-items-center">
-        <div className="from-primary/30 size-225 rounded-full bg-radial from-0% to-transparent to-70%" />
+      
+      {/* Decorative background elements */}
+      <div className="absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 from-primary/10 size-300 rounded-full bg-radial to-transparent blur-3xl opacity-50 dark:from-primary/20" />
       </div>
     </section>
   );
@@ -156,12 +171,12 @@ export function Story({ data }) {
                     <p className="text-h6 mt-15">{data.closing_content}</p>
                   )}
                   {data.button?.enable && data.button.link && (
-                    <a
+                    <SmartLink
                       href={data.button.link}
                       className="btn btn-primary mt-12 py-4"
                     >
                       {data.button.label}
-                    </a>
+                    </SmartLink>
                   )}
                 </div>
               </div>
@@ -237,6 +252,119 @@ export function Testimonials({ data }) {
   );
 }
 
+export function CampaignShowcase({ data }) {
+  if (!data?.enable) return null;
+
+  return (
+    <section className="section bg-light/30">
+      <div className="container">
+        <div className="section-container">
+          <div className="section-intro centralize mb-12">
+            <span className="badge mb-4">Our Showcase</span>
+            <h2 className="title hasHighlight">
+              <RichText>{data.title ?? "Live Campaign Showcase"}</RichText>
+            </h2>
+            <p className="subtitle">
+              Take a look at the impact of our strategic campaigns across different industries.
+            </p>
+          </div>
+          <div className="section-content grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {data.items.map((item) => (
+              <div
+                key={item.id}
+                className="border-border bg-white overflow-hidden rounded-2xl border shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-primary/30"
+              >
+                <div className="relative overflow-hidden group">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-primary/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                </div>
+                <div className="p-6">
+                  <span className="industry-badge">{item.industry}</span>
+                  <h3 className="text-h5 text-text-dark mb-3 font-bold">
+                    {item.title}
+                  </h3>
+                  <p className="text-text-light text-sm leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ClientVoices({ data }) {
+  if (!data?.enable) return null;
+
+  return (
+    <section className="section relative overflow-hidden bg-light/30">
+      <div className="container">
+        <div className="section-container">
+          <div className="section-intro centralize mb-12">
+            <span className="badge mb-4">Client Voices</span>
+            <h2 className="title hasHighlight">
+              <RichText>{data.title ?? "Loved by Businesses Across India"}</RichText>
+            </h2>
+            <p className="subtitle">Real feedback from business owners who transformed their growth with us.</p>
+          </div>
+          <div className="section-content grid gap-8 md:grid-cols-2">
+            {data.testimonials.map((item) => (
+              <article
+                className="testimonial-card border-border bg-white rounded-2xl border p-10 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-primary/30"
+                key={item.name}
+              >
+                <div className="star-rating mb-6">
+                  {[...Array(5)].map((_, i) => (
+                    <svg
+                      key={i}
+                      className="size-6 fill-current text-yellow-400"
+                      viewBox="0 0 20 20"
+                    >
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                  ))}
+                </div>
+                <p className="text-text-dark mb-10 text-xl italic leading-relaxed">
+                  “{item.content}”
+                </p>
+                <div className="flex items-center gap-5 border-t border-border pt-8">
+                  <img
+                    className="size-16 rounded-full object-cover border-2 border-primary/10"
+                    src={item.poster || "/images/avatar.png"}
+                    alt={item.name}
+                  />
+                  <div>
+                    <h3 className="text-h5 text-text-dark font-bold leading-tight mb-1">
+                      {item.name}
+                    </h3>
+                    <p className="text-text-light text-base">
+                      {item.designation}
+                    </p>
+                    <span className="text-primary text-xs font-bold uppercase tracking-[0.15em]">
+                      {item.company || "Business Owner"}
+                    </span>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+      
+      <div className="pointer-events-none absolute inset-0 -z-10 grid place-items-center opacity-30">
+        <div className="from-primary/20 size-225 rounded-full bg-radial to-transparent blur-3xl" />
+      </div>
+    </section>
+  );
+}
+
 export function FAQ({ data }) {
   if (!data.enable) return null;
 
@@ -251,9 +379,12 @@ export function FAQ({ data }) {
               </h2>
               <p className="subtitle lg:ml-0">{data.description}</p>
               {data.button?.enable && data.button.link && (
-                <a href={data.button.link} className="btn btn-outline mt-9">
+                <SmartLink
+                  href={data.button.link}
+                  className="btn btn-outline mt-9"
+                >
                   {data.button.label}
-                </a>
+                </SmartLink>
               )}
             </div>
           </div>
