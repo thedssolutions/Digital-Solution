@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import config from "@/config/config.json";
-import { industries, industryDemoNote } from "@/lib/industries";
+import { industries } from "@/lib/industries";
+import { services } from "@/lib/websiteContent";
+
+const featuredServices = services.slice(0, 6);
 
 export function generateStaticParams() {
   return industries.map(({ slug }) => ({ slug }));
@@ -24,61 +27,99 @@ export default async function IndustryDetailPage({ params }) {
 
   const phone = config.params.footer_phone;
   const phoneDigits = phone.replace(/\D/g, "");
-  const phoneLink = phone.replace(/[^+\d]/g, "");
   const message = encodeURIComponent(`Hi, I run a ${industry.title.toLowerCase()} business and would like to discuss a growth plan.`);
+  const opportunityCards = [
+    { title: "Industry challenge", content: industry.challenge },
+    ...industry.channels.map((channel, index) => ({
+      title: `Growth focus 0${index + 1}`,
+      content: channel,
+    })),
+  ];
 
   return (
-    <main className="industry-detail-page">
+    <main className="industry-detail-page industry-reference-page">
       <div className="container">
         <nav className="industry-detail-breadcrumb" aria-label="Breadcrumb">
-          <Link href="/">Home</Link><span>/</span><Link href="/industries">Industries</Link><span>/</span><strong aria-current="page">{industry.title}</strong>
+          <Link href="/industries">Industries</Link>
+          <span aria-hidden="true">›</span>
+          <strong aria-current="page">{industry.title} Hub</strong>
         </nav>
-        <Link className="industry-detail-back" href="/industries"><span aria-hidden="true">←</span> Back to all industries</Link>
-
-        <section className="industry-detail-hero">
-          <div className="industry-detail-main">
-            <span className="industry-detail-category"><i aria-hidden="true" />{industry.category}</span>
-            <div className="industry-detail-title-row"><span aria-hidden="true">{industry.icon}</span><h1>Digital marketing for {industry.title}</h1></div>
-            <p>{industry.summary} We connect the right channels and messages into one clear path from discovery to enquiry.</p>
-            <div className="industry-detail-actions">
-              <a href={`https://wa.me/${phoneDigits}?text=${message}`} target="_blank" rel="noopener noreferrer" className="industry-whatsapp"><span aria-hidden="true">◉</span> Chat on WhatsApp <i aria-hidden="true">↗</i></a>
-              <a href={`tel:${phoneLink}`} className="industry-call"><span aria-hidden="true">☎</span> Book a Call <i aria-hidden="true">→</i></a>
+        <section className="industry-reference-hero">
+          <span className="industry-reference-icon" aria-hidden="true">{industry.icon}</span>
+          <div className="industry-reference-hero-copy">
+            <div className="industry-reference-badges">
+              <span>{industry.category}</span>
+              <span>Industry-specific strategy</span>
+              <span>Growth focused</span>
             </div>
-          </div>
-          <div className="industry-detail-side">
-            <span className="industry-detail-side-icon" aria-hidden="true">{industry.icon}</span>
-            <span className="industry-side-label">INDUSTRY PLAYBOOK</span>
-            <strong>{industry.title}</strong>
-            <span className="industry-side-foot">A focused approach for your sector <i aria-hidden="true">↗</i></span>
+            <h1>Digital Marketing for {industry.title}</h1>
+            <p>{industry.summary}</p>
+            <a
+              className="industry-reference-whatsapp"
+              href={`https://wa.me/${phoneDigits}?text=${message}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Discuss a growth plan on WhatsApp <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </section>
 
-        <aside className="industry-demo-note"><span aria-hidden="true">ⓘ</span>{industryDemoNote}</aside>
-
-        <section className="industry-detail-challenge">
-          <div className="industry-section-title"><span>THE OPPORTUNITY</span><h2>Built around how {industry.title.toLowerCase()} grow</h2></div>
-          <p>{industry.challenge}</p>
+        <section className="industry-reference-overview">
+          <h2>Industry Overview — {industry.title}</h2>
+          <p>{industry.challenge} {industry.summary}</p>
         </section>
 
-        <section className="industry-playbook-section">
-          <div className="industry-section-title"><span>A PRACTICAL STARTING POINT</span><h2>What a growth plan could focus on</h2><p>Choose the right mix after understanding your market, audience and current activity.</p></div>
-          <div className="industry-channel-grid">
-            {industry.channels.map((channel, index) => (
-              <article key={channel}><span>0{index + 1}</span><i aria-hidden="true">↗</i><h3>{channel}</h3><p>Set up to support the way {industry.title.toLowerCase()} customers discover, compare and take action.</p></article>
+        <section className="industry-reference-insights">
+          <h2>Growth opportunities for {industry.title}</h2>
+          <div className="industry-reference-insight-grid">
+            {opportunityCards.map((card, index) => (
+              <article key={card.title}>
+                <span>0{index + 1}</span>
+                <h3>{card.title}</h3>
+                <p>{card.content}</p>
+              </article>
             ))}
           </div>
         </section>
 
-        <section className="industry-sample-plan">
-          <div className="industry-sample-heading"><span className="industry-sample-badge">SAMPLE PLAN</span><h2>A campaign shaped for {industry.title.toLowerCase()}</h2><p>{industry.samplePlan}</p></div>
-          <div className="industry-sample-steps"><span>DISCOVER</span><i aria-hidden="true" /><span>CONNECT</span><i aria-hidden="true" /><span>GROW</span></div>
+        <section className="industry-reference-services">
+          <div className="industry-reference-section-heading">
+            <span>OUR SERVICES</span>
+            <h2>Tailored Growth Engines for {industry.title}</h2>
+            <p>Build a practical plan around the channels and services that fit your business.</p>
+          </div>
+          <div className="industry-reference-service-grid">
+            {featuredServices.map((service) => (
+              <Link
+                className="industry-reference-service-card"
+                href={`/services/${service.slug}`}
+                key={service.slug}
+              >
+                <span className="industry-reference-service-icon" aria-hidden="true">{service.icon}</span>
+                <h3>{service.title}</h3>
+                <p>{service.summary}</p>
+                <span className="industry-reference-service-link">
+                  Explore service <span aria-hidden="true">↗</span>
+                </span>
+              </Link>
+            ))}
+          </div>
         </section>
 
-        <section className="industry-detail-contact">
-          <div><span>LET&apos;S MAP YOUR NEXT STEP</span><h2>Ready to grow your {industry.title.toLowerCase()} business?</h2><p>Tell us where you want to go. We&apos;ll help make a practical plan to get there.</p></div>
-          <a href={`https://wa.me/${phoneDigits}?text=${message}`} target="_blank" rel="noopener noreferrer" className="industry-whatsapp">Chat with our team <i aria-hidden="true">↗</i></a>
-        </section>
-        <div className="industry-detail-more"><Link href="/industries">← Explore all 89 industries</Link><Link href="/services">View services →</Link></div>
+        <a
+          className="industry-reference-bottom-cta"
+          href={`https://wa.me/${phoneDigits}?text=${message}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Request a Digital Marketing Proposal for {industry.title} on WhatsApp
+          <span aria-hidden="true">↗</span>
+        </a>
+        <div className="industry-reference-more">
+          <Link href="/industries">← Explore all industries</Link>
+          <Link href="/services">View all services →</Link>
+        </div>
       </div>
     </main>
   );
