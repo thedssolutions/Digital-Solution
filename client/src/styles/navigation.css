@@ -58,6 +58,18 @@
   @apply text-text-dark hover:text-primary relative block cursor-pointer p-3 font-normal transition lg:px-2 lg:py-3;
 }
 
+.header a:focus:not(:focus-visible),
+.header button:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+.header a:focus-visible,
+.header button:focus-visible {
+  outline: 2px solid var(--ds-cyan);
+  outline-offset: 3px;
+}
+
 .nav-link::after {
   content: "";
   @apply bg-primary absolute bottom-1 left-2 h-0.5 w-0 origin-left transition-all duration-300;

@@ -6,7 +6,6 @@
     { "name": "Industries", "url": "/industries" },
     { "name": "Legal", "url": "/legal" },
     { "name": "Our Work", "url": "/our-portfolio"},
-    { "name": "Tools", "url": "/tools" },
     { "name": "Blog", "url": "/blog" },
     { "name": "SMM", "url": "/smm" },
     { "name": "Contact", "url": "/contact" }
