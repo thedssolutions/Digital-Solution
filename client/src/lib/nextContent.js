@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { cache } from "react";
 import { parse } from "yaml";
 
 const contentRoot = path.join(process.cwd(), "src", "content");
@@ -33,7 +34,7 @@ function parseDocument(source, id) {
   };
 }
 
-export async function getContent(collection, id) {
+export const getContent = cache(async function getContent(collection, id) {
   const base = path.resolve(contentRoot, collection);
   const markdownFile = path.resolve(base, `${id}.md`);
   const mdxFile = path.resolve(base, `${id}.mdx`);
@@ -54,7 +55,7 @@ export async function getContent(collection, id) {
       };
     }
   }
-}
+});
 
 export async function getContentCollection(collection) {
   try {
