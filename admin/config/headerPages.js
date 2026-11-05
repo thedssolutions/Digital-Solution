@@ -1,6 +1,6 @@
 export const headerPages = [
   { label: "Home", path: "/", icon: "⌂", section: "home", routePath: "/" },
-  { label: "About", path: "/about-us", icon: "◉", section: "about" },
+  { label: "About", path: "/about-us", icon: "◉", section: "aboutPage", routePath: "/about-us" },
   { label: "Services", path: "/services", icon: "◇", section: "all", routePath: "/services", catalog: "servicesContent" },
   { label: "Industries", path: "/industries", icon: "▥", section: "all", routePath: "/industries", catalog: "industriesContent" },
   { label: "Legal", path: "/legal", icon: "§", section: "legal" },

@@ -8,6 +8,7 @@ const blankPage = (path, label) => ({ path, label, published: true, title: "", d
 const inputClass = "w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-indigo-500";
 const sections = {
   all: { title: "Website", defaults: ["/new-page", "New page"], matches: () => true },
+  aboutPage: { title: "About", defaults: ["/about-us", "About us"], matches: (path) => path === "/about-us" },
   home: { title: "Home", defaults: ["/", "Home page"], matches: (path) => path === "/" },
   about: { title: "About", defaults: ["/about-us", "About us"], matches: (path) => ["/about", "/about-us"].some((prefix) => path === prefix || path.startsWith(`${prefix}/`)) },
   industry: { title: "Industry", defaults: ["/industries/new-industry", "New industry"], matches: (path) => path === "/industries" || path.startsWith("/industries/") },
