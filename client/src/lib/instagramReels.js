@@ -45,6 +45,8 @@ export const reels = [
 ];
 
 export function getShortcode(url = "") {
-  const match = url.match(/instagram\.com\/(?:[\w.]+\/)?(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/);
+  const match = url.match(
+    /instagram\.com\/(?:[\w.]+\/)?(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/,
+  );
   return match ? match[1] : "";
 }

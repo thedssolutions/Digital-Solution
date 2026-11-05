@@ -27,7 +27,9 @@ export default async function IndustryDetailPage({ params }) {
 
   const phone = config.params.footer_phone;
   const phoneDigits = phone.replace(/\D/g, "");
-  const message = encodeURIComponent(`Hi, I run a ${industry.title.toLowerCase()} business and would like to discuss a growth plan.`);
+  const message = encodeURIComponent(
+    `Hi, I run a ${industry.title.toLowerCase()} business and would like to discuss a growth plan.`,
+  );
   const opportunityCards = [
     { title: "Industry challenge", content: industry.challenge },
     ...industry.channels.map((channel, index) => ({
@@ -45,7 +47,9 @@ export default async function IndustryDetailPage({ params }) {
           <strong aria-current="page">{industry.title} Hub</strong>
         </nav>
         <section className="industry-reference-hero">
-          <span className="industry-reference-icon" aria-hidden="true">{industry.icon}</span>
+          <span className="industry-reference-icon" aria-hidden="true">
+            {industry.icon}
+          </span>
           <div className="industry-reference-hero-copy">
             <div className="industry-reference-badges">
               <span>{industry.category}</span>
@@ -60,14 +64,17 @@ export default async function IndustryDetailPage({ params }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Discuss a growth plan on WhatsApp <span aria-hidden="true">↗</span>
+              Discuss a growth plan on WhatsApp{" "}
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </section>
 
         <section className="industry-reference-overview">
           <h2>Industry Overview — {industry.title}</h2>
-          <p>{industry.challenge} {industry.summary}</p>
+          <p>
+            {industry.challenge} {industry.summary}
+          </p>
         </section>
 
         <section className="industry-reference-insights">
@@ -87,7 +94,10 @@ export default async function IndustryDetailPage({ params }) {
           <div className="industry-reference-section-heading">
             <span>OUR SERVICES</span>
             <h2>Tailored Growth Engines for {industry.title}</h2>
-            <p>Build a practical plan around the channels and services that fit your business.</p>
+            <p>
+              Build a practical plan around the channels and services that fit
+              your business.
+            </p>
           </div>
           <div className="industry-reference-service-grid">
             {featuredServices.map((service) => (
@@ -96,7 +106,12 @@ export default async function IndustryDetailPage({ params }) {
                 href={`/services/${service.slug}`}
                 key={service.slug}
               >
-                <span className="industry-reference-service-icon" aria-hidden="true">{service.icon}</span>
+                <span
+                  className="industry-reference-service-icon"
+                  aria-hidden="true"
+                >
+                  {service.icon}
+                </span>
                 <h3>{service.title}</h3>
                 <p>{service.summary}</p>
                 <span className="industry-reference-service-link">

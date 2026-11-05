@@ -4,7 +4,8 @@ import { legalPolicies } from "@/lib/legalContent";
 
 export const metadata = {
   title: "Legal Support for Businesses",
-  description: "Explore business legal support across intellectual property, business setup, contracts, compliance and advisory.",
+  description:
+    "Explore business legal support across intellectual property, business setup, contracts, compliance and advisory.",
 };
 
 export default function LegalPage() {
@@ -13,14 +14,50 @@ export default function LegalPage() {
       <LegalDirectory />
       <section className="legal-policy-section section">
         <div className="container">
-          <div className="legal-policy-heading"><div><span className="legal-section-kicker">SITE POLICIES</span><h2>Our policies, in one place.</h2><p>Read the terms and policies that apply when you use our website and services.</p></div><Link href="/contact">Questions? Contact us <span aria-hidden="true">↗</span></Link></div>
+          <div className="legal-policy-heading">
+            <div>
+              <span className="legal-section-kicker">SITE POLICIES</span>
+              <h2>Our policies, in one place.</h2>
+              <p>
+                Read the terms and policies that apply when you use our website
+                and services.
+              </p>
+            </div>
+            <Link href="/contact">
+              Questions? Contact us <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
           <div className="legal-policy-grid">
-            {legalPolicies.map((policy) => <article className="legal-policy-card" key={policy.href}><span aria-hidden="true">{policy.icon}</span><h3>{policy.title}</h3><p>{policy.description}</p><Link href={policy.href}>Read policy <i aria-hidden="true">→</i></Link></article>)}
+            {legalPolicies.map((policy) => (
+              <article className="legal-policy-card" key={policy.href}>
+                <span aria-hidden="true">{policy.icon}</span>
+                <h3>{policy.title}</h3>
+                <p>{policy.description}</p>
+                <Link href={policy.href}>
+                  Read policy <i aria-hidden="true">→</i>
+                </Link>
+              </article>
+            ))}
           </div>
         </div>
       </section>
-      <section className="container legal-contact-wrap" id="legal-contact">
-        <div className="legal-contact-banner"><div><span>LET&apos;S TALK THROUGH YOUR NEXT STEP</span><h2>Have a legal question for your business?</h2><p>Tell us what you&apos;re working through. We&apos;ll help direct you to the right conversation.</p></div><Link href="/contact" className="legal-contact-button">Contact our team <span aria-hidden="true">↗</span></Link><div className="legal-contact-mark" aria-hidden="true">§</div></div>
+      <section className="legal-contact-wrap container" id="legal-contact">
+        <div className="legal-contact-banner">
+          <div>
+            <span>LET&apos;S TALK THROUGH YOUR NEXT STEP</span>
+            <h2>Have a legal question for your business?</h2>
+            <p>
+              Tell us what you&apos;re working through. We&apos;ll help direct
+              you to the right conversation.
+            </p>
+          </div>
+          <Link href="/contact" className="legal-contact-button">
+            Contact our team <span aria-hidden="true">↗</span>
+          </Link>
+          <div className="legal-contact-mark" aria-hidden="true">
+            §
+          </div>
+        </div>
       </section>
     </main>
   );

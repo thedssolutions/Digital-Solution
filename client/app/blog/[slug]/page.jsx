@@ -123,7 +123,9 @@ export default async function BlogArticle({ params }) {
                 <span className="blog-author-name">{post.data.author}</span>
                 {post.data.date && (
                   <>
-                    <span className="blog-meta-separator" aria-hidden="true">·</span>
+                    <span className="blog-meta-separator" aria-hidden="true">
+                      ·
+                    </span>
                     <time dateTime={new Date(post.data.date).toISOString()}>
                       {formatDate(post.data.date)}
                     </time>
@@ -131,7 +133,9 @@ export default async function BlogArticle({ params }) {
                 )}
                 {post.data.read_time && (
                   <>
-                    <span className="blog-meta-separator" aria-hidden="true">·</span>
+                    <span className="blog-meta-separator" aria-hidden="true">
+                      ·
+                    </span>
                     <span>{post.data.read_time}</span>
                   </>
                 )}
@@ -194,7 +198,9 @@ export default async function BlogArticle({ params }) {
                 <article className="blog-related-card" key={entry.id}>
                   <div className="blog-related-image" aria-hidden="true">
                     <img
-                      src={entry.data.image ?? "/images/blog/featured-cover.png"}
+                      src={
+                        entry.data.image ?? "/images/blog/featured-cover.png"
+                      }
                       alt=""
                     />
                   </div>

@@ -1,4 +1,5 @@
-import {jsx as _jsx} from "react/jsx-runtime";import React, { } from "react";
+import { jsx as _jsx } from "react/jsx-runtime";
+import React from "react";
 
 import * as FaIcons from "react-icons/fa6";
 // import * as AiIcons from "react-icons/ai";
@@ -9,13 +10,6 @@ import * as FaIcons from "react-icons/fa6";
 // import * as TbIcons from "react-icons/tb";
 // import * as TfiIcons from "react-icons/tfi";
 
-
-
-
-
-
-
-
 const iconLibraries = {
   fa: FaIcons,
 };
@@ -25,10 +19,10 @@ const DynamicIcon = ({ icon, ...props }) => {
   const Icon = IconLibrary ? IconLibrary[icon] : undefined;
 
   if (!Icon) {
-    return _jsx('span', { className: "text-sm", children: "Icon not found"  });
+    return _jsx("span", { className: "text-sm", children: "Icon not found" });
   }
 
-  return _jsx(Icon, { ...props,} );
+  return _jsx(Icon, { ...props });
 };
 
 const getIconLibrary = (icon) => {

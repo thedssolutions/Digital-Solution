@@ -6,7 +6,7 @@ export function BusinessNeeds({ data }) {
   if (!data.enable) return null;
 
   return (
-    <section className="section relative isolate overflow-hidden bg-body py-24 dark:bg-[#0d0e1a]">
+    <section className="section bg-body relative isolate overflow-hidden py-24 dark:bg-[#0d0e1a]">
       <div className="container">
         <div className="section-container">
           <div className="section-intro centralize mb-16">
@@ -14,7 +14,9 @@ export function BusinessNeeds({ data }) {
             <h2 className="title hasHighlight">
               <RichText>{data.title}</RichText>
             </h2>
-            <p className="subtitle">The fundamental pillars of a successful digital presence.</p>
+            <p className="subtitle">
+              The fundamental pillars of a successful digital presence.
+            </p>
           </div>
           <div className="section-content">
             <div className="funnel-container">
@@ -24,7 +26,7 @@ export function BusinessNeeds({ data }) {
                   key={item.number}
                 >
                   <div className="funnel-item-bg-number">{item.number}</div>
-                  
+
                   {/* Icons Group - Left */}
                   <div className="funnel-icons-group">
                     <img
@@ -36,7 +38,7 @@ export function BusinessNeeds({ data }) {
 
                   {/* Step Info - Center */}
                   <div className="funnel-center-group">
-                    <span className="text-primary text-[10px] font-black uppercase tracking-[0.2em] mb-2 opacity-80">
+                    <span className="text-primary mb-2 text-[10px] font-black tracking-[0.2em] uppercase opacity-80">
                       Step {item.number}
                     </span>
                     <h3 className="funnel-title">{item.title}</h3>
@@ -52,10 +54,10 @@ export function BusinessNeeds({ data }) {
           </div>
         </div>
       </div>
-      
+
       {/* Decorative background elements */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 from-primary/10 size-300 rounded-full bg-radial to-transparent blur-3xl opacity-50 dark:from-primary/20" />
+        <div className="from-primary/10 dark:from-primary/20 absolute top-1/2 left-1/2 size-300 -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial to-transparent opacity-50 blur-3xl" />
       </div>
     </section>
   );
@@ -279,13 +281,15 @@ export function ClientVoices({ data }) {
   if (!data?.enable) return null;
 
   return (
-    <section className="section relative overflow-hidden bg-light/30">
+    <section className="section bg-light/30 relative overflow-hidden">
       <div className="container">
         <div className="section-container">
           <div className="section-intro centralize mb-12">
             <span className="badge mb-4">Client Voices</span>
             <h2 className="title hasHighlight">
-              <RichText>{data.title ?? "Loved by Businesses Across India"}</RichText>
+              <RichText>
+                {data.title ?? "Loved by Businesses Across India"}
+              </RichText>
             </h2>
             <p className="subtitle">{data.description}</p>
           </div>

@@ -3,7 +3,8 @@ import controller from "../controllers/industriesController.js";
 import { requireAdmin } from "../middleware/auth.js";
 
 const router = Router();
-const wrap = (handler) => (req, res, next) => Promise.resolve(handler(req, res, next)).catch(next);
+const wrap = (handler) => (req, res, next) =>
+  Promise.resolve(handler(req, res, next)).catch(next);
 router.get("/", wrap(controller.list));
 router.get("/admin", requireAdmin, wrap(controller.list));
 router.post("/", requireAdmin, wrap(controller.save));

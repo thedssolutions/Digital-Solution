@@ -6,8 +6,11 @@ export async function requireAdmin(req, res, next) {
   if (!token) return res.status(401).json({ error: "Sign in to continue." });
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET);
-    const user = await AdminUser.findById(payload.sub).select("name email role active").lean();
-    if (!user?.active) return res.status(401).json({ error: "This admin account is inactive." });
+    const user = await AdminUser.findById(payload.sub)
+      .select("name email role active")
+      .lean();
+    if (!user?.active)
+      return res.status(401).json({ error: "This admin account is inactive." });
     req.admin = user;
     return next();
   } catch {

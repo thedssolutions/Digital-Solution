@@ -19,9 +19,13 @@ function limited(ip) {
 }
 
 export async function POST(request) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (limited(ip)) {
-    return Response.json({ reply: "Too many messages. Please try again in a minute." }, { status: 429 });
+    return Response.json(
+      { reply: "Too many messages. Please try again in a minute." },
+      { status: 429 },
+    );
   }
 
   const apiKey = process.env.ANTHROPIC_API_KEY;
@@ -40,11 +44,20 @@ export async function POST(request) {
 
   // sanitise: last 10 messages, valid roles, capped length, must start with user
   let messages = (Array.isArray(body.messages) ? body.messages : [])
-    .filter((m) => (m?.role === "user" || m?.role === "assistant") && typeof m.content === "string" && m.content.trim())
+    .filter(
+      (m) =>
+        (m?.role === "user" || m?.role === "assistant") &&
+        typeof m.content === "string" &&
+        m.content.trim(),
+    )
     .slice(-10)
     .map((m) => ({ role: m.role, content: m.content.slice(0, 500) }));
   while (messages.length && messages[0].role !== "user") messages.shift();
-  if (!messages.length) return Response.json({ reply: "Please type your question." }, { status: 400 });
+  if (!messages.length)
+    return Response.json(
+      { reply: "Please type your question." },
+      { status: 400 },
+    );
 
   try {
     const res = await fetch("https://api.anthropic.com/v1/messages", {
@@ -54,12 +67,23 @@ export async function POST(request) {
         "x-api-key": apiKey,
         "anthropic-version": "2023-06-01",
       },
-      body: JSON.stringify({ model: MODEL, max_tokens: 400, system: SYSTEM, messages }),
+      body: JSON.stringify({
+        model: MODEL,
+        max_tokens: 400,
+        system: SYSTEM,
+        messages,
+      }),
     });
     if (!res.ok) throw new Error(`Anthropic API ${res.status}`);
     const data = await res.json();
-    const reply = data.content?.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
-    return Response.json({ reply: reply || "Sorry, I couldn't get an answer." });
+    const reply = data.content
+      ?.filter((b) => b.type === "text")
+      .map((b) => b.text)
+      .join("\n")
+      .trim();
+    return Response.json({
+      reply: reply || "Sorry, I couldn't get an answer.",
+    });
   } catch (error) {
     console.error("chat error:", error);
     return Response.json({

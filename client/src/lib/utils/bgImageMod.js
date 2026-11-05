@@ -1,9 +1,6 @@
 import { getImage } from "astro:assets";
 
-const bgImageMod = async (
-  src,
-  format,
-) => {
+const bgImageMod = async (src, format) => {
   src = `/public${src}`;
   const images = import.meta.glob("/public/images/**/*.{jpeg,jpg,png,gif}");
 
@@ -19,7 +16,7 @@ const bgImageMod = async (
   // Function to get the image info like width, height, format, etc.
   const getImagePath = async (image) => {
     try {
-      const imageData = (await images[image]()) ;
+      const imageData = await images[image]();
       return imageData;
     } catch (error) {
       return `Image not found - ${src}. Make sure the image is in the /public/images folder.`;

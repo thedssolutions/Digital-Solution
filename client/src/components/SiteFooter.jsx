@@ -16,7 +16,8 @@ const socialIcons = {
   youtube: FaYoutube,
 };
 
-const WHATSAPP_URL = "https://wa.me/918872150361?text=Hi%2C%20I%20am%20interested%20in%20your%20services";
+const WHATSAPP_URL =
+  "https://wa.me/918872150361?text=Hi%2C%20I%20am%20interested%20in%20your%20services";
 
 const headingClass =
   "text-text-dark mb-5 text-sm font-bold tracking-wider uppercase";
@@ -69,7 +70,7 @@ export default function SiteFooter() {
         }}
       />
 
-      <div className="container relative z-10 pt-16 pb-10">
+      <div className="relative z-10 container pt-16 pb-10">
         {/* ── Top grid: brand / navigation / services / contact ── */}
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand */}
@@ -87,8 +88,8 @@ export default function SiteFooter() {
             </Link>
             <p className="text-text mt-5 max-w-sm text-[15px] leading-relaxed">
               {config.params.footer_tagline} Founder-led digital marketing
-              agency serving 89+ industries — SEO, Google &amp; Meta ads,
-              social media, web design and graphic design.
+              agency serving 89+ industries — SEO, Google &amp; Meta ads, social
+              media, web design and graphic design.
             </p>
             <ul className="social-icons mt-6">
               {social.main.map((item) => {

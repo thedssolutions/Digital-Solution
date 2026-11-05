@@ -1,24 +1,40 @@
 .funnel-container {
-  @apply flex flex-col items-center gap-2 w-full max-w-6xl mx-auto py-10;
+  @apply mx-auto flex w-full max-w-6xl flex-col items-center gap-2 py-10;
 }
 
 .funnel-item {
-  @apply relative flex items-center justify-between p-8 min-h-[120px] transition-all duration-500 overflow-hidden isolate gap-6;
+  @apply relative isolate flex min-h-[120px] items-center justify-between gap-6 overflow-hidden p-8 transition-all duration-500;
   background: color-mix(in srgb, var(--ds-surface) 95%, var(--ds-primary) 5%);
   border: 1px solid var(--ds-border);
   border-radius: 12px;
 }
 
 /* Funnel Shape Steps */
-.funnel-step-1 { width: 100%; clip-path: polygon(2% 0%, 98% 0%, 96% 100%, 4% 100%); }
-.funnel-step-2 { width: 92%; clip-path: polygon(2% 0%, 98% 0%, 96% 100%, 4% 100%); }
-.funnel-step-3 { width: 84%; clip-path: polygon(2% 0%, 98% 0%, 96% 100%, 4% 100%); }
-.funnel-step-4 { width: 76%; clip-path: polygon(2% 0%, 98% 0%, 96% 100%, 4% 100%); }
-.funnel-step-5 { width: 68%; clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); border-radius: 12px; }
+.funnel-step-1 {
+  width: 100%;
+  clip-path: polygon(2% 0%, 98% 0%, 96% 100%, 4% 100%);
+}
+.funnel-step-2 {
+  width: 92%;
+  clip-path: polygon(2% 0%, 98% 0%, 96% 100%, 4% 100%);
+}
+.funnel-step-3 {
+  width: 84%;
+  clip-path: polygon(2% 0%, 98% 0%, 96% 100%, 4% 100%);
+}
+.funnel-step-4 {
+  width: 76%;
+  clip-path: polygon(2% 0%, 98% 0%, 96% 100%, 4% 100%);
+}
+.funnel-step-5 {
+  width: 68%;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  border-radius: 12px;
+}
 
 /* Theme adaptations */
 .funnel-item {
-  @apply bg-white border-border;
+  @apply border-border bg-white;
 }
 
 .dark .funnel-item {
@@ -27,7 +43,7 @@
 }
 
 .funnel-item:hover {
-  @apply border-primary/40 shadow-lg -translate-y-1;
+  @apply border-primary/40 -translate-y-1 shadow-lg;
   background: color-mix(in srgb, var(--ds-surface) 95%, var(--ds-primary) 5%);
 }
 
@@ -39,7 +55,7 @@
 
 /* Background Number styling */
 .funnel-item-bg-number {
-  @apply absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[10rem] font-black opacity-[0.03] select-none -z-10 pointer-events-none;
+  @apply pointer-events-none absolute top-1/2 left-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 text-[10rem] font-black opacity-[0.03] select-none;
   -webkit-text-stroke: 1px var(--ds-strong);
   color: transparent;
 }
@@ -51,23 +67,23 @@
 
 /* Layout Components */
 .funnel-icons-group {
-  @apply flex items-center justify-center w-40 shrink-0;
+  @apply flex w-40 shrink-0 items-center justify-center;
 }
 
 .funnel-center-group {
-  @apply flex flex-col items-center justify-center text-center w-48 shrink-0;
+  @apply flex w-48 shrink-0 flex-col items-center justify-center text-center;
 }
 
 .funnel-right-group {
-  @apply flex flex-col justify-center text-left max-w-sm w-full;
+  @apply flex w-full max-w-sm flex-col justify-center text-left;
 }
 
 .funnel-title {
-  @apply text-h5 font-bold tracking-widest text-text-dark uppercase;
+  @apply text-h5 text-text-dark font-bold tracking-widest uppercase;
 }
 
 .funnel-desc {
-  @apply text-sm text-text-light leading-relaxed;
+  @apply text-text-light text-sm leading-relaxed;
 }
 
 .dark .funnel-title {
@@ -79,18 +95,23 @@
 }
 
 @media (max-width: 1024px) {
-  .funnel-step-1, .funnel-step-2, .funnel-step-3, .funnel-step-4, .funnel-step-5 {
+  .funnel-step-1,
+  .funnel-step-2,
+  .funnel-step-3,
+  .funnel-step-4,
+  .funnel-step-5 {
     width: 100%;
     clip-path: none;
     @apply px-4;
   }
   .funnel-item {
-    @apply flex-col text-center gap-6 py-10 px-6;
+    @apply flex-col gap-6 px-6 py-10 text-center;
   }
   .funnel-right-group {
-    @apply text-center max-w-full;
+    @apply max-w-full text-center;
   }
-  .funnel-icons-group, .funnel-center-group {
+  .funnel-icons-group,
+  .funnel-center-group {
     @apply w-full;
   }
 }

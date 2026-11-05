@@ -24,7 +24,11 @@ export default function LocationsPage() {
             <h2 className="text-h4 mb-5">Domestic Locations</h2>
             <div className="flex flex-wrap gap-2">
               {domesticLocations.map((l) => (
-                <Link key={l.slug} href={`/digital-marketing/${l.slug}`} className={pill}>
+                <Link
+                  key={l.slug}
+                  href={`/digital-marketing/${l.slug}`}
+                  className={pill}
+                >
                   {l.name}
                 </Link>
               ))}
@@ -34,7 +38,11 @@ export default function LocationsPage() {
             <h2 className="text-h4 mb-5">International Locations</h2>
             <div className="flex flex-wrap gap-2">
               {internationalLocations.map((l) => (
-                <Link key={l.slug} href={`/digital-marketing/${l.slug}`} className={pill}>
+                <Link
+                  key={l.slug}
+                  href={`/digital-marketing/${l.slug}`}
+                  className={pill}
+                >
                   🌐 {l.name}
                 </Link>
               ))}

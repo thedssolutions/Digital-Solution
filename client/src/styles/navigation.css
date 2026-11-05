@@ -19,7 +19,7 @@
 }
 
 .navbar-nav > .nav-item > .nav-link {
-  @apply text-white whitespace-nowrap;
+  @apply whitespace-nowrap text-white;
 }
 
 .dark .navbar-nav > .nav-item > .nav-link {
@@ -149,7 +149,7 @@
 
 .site-header-drawer a[aria-current="page"]::before {
   content: "";
-  @apply bg-primary absolute -left-4 top-1/2 h-4 w-1 -translate-y-1/2 rounded-full;
+  @apply bg-primary absolute top-1/2 -left-4 h-4 w-1 -translate-y-1/2 rounded-full;
 }
 
 .site-header-drawer .mobile-nav-payment {

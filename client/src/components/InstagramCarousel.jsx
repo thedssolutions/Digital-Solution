@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FaChevronLeft, FaChevronRight, FaInstagram, FaPlay, FaVolumeMute, FaVolumeUp } from "react-icons/fa";
+import {
+  FaChevronLeft,
+  FaChevronRight,
+  FaInstagram,
+  FaPlay,
+  FaVolumeMute,
+  FaVolumeUp,
+} from "react-icons/fa";
 import { instagram } from "@/lib/instagramReels";
 
 const IMAGE_MS = 5000;
@@ -33,7 +40,10 @@ export default function InstagramCarousel({ items }) {
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.25 });
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.25 },
+    );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
@@ -74,25 +84,36 @@ export default function InstagramCarousel({ items }) {
   };
 
   return (
-    <section ref={sectionRef} aria-label="From our Instagram" className="section pb-0">
+    <section
+      ref={sectionRef}
+      aria-label="From our Instagram"
+      className="section pb-0"
+    >
       <div className="container">
         <div className="border-border bg-light relative overflow-hidden rounded-[2rem] border px-4 py-12 sm:px-8 sm:py-16">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 -right-16 size-80 rounded-full opacity-60 blur-3xl"
-            style={{ background: "color-mix(in srgb, var(--color-primary) 25%, transparent)" }}
+            style={{
+              background:
+                "color-mix(in srgb, var(--color-primary) 25%, transparent)",
+            }}
           />
 
           <div className="relative mx-auto max-w-2xl text-center">
             <span className="bg-primary/10 text-primary inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-bold tracking-[0.18em] uppercase">
-              <i className="bg-primary size-1.5 rounded-full" aria-hidden="true" />
+              <i
+                className="bg-primary size-1.5 rounded-full"
+                aria-hidden="true"
+              />
               From our Instagram
             </span>
             <h2 className="text-text-dark mt-5 mb-3 text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl">
               A little more life in every scroll.
             </h2>
             <p className="text-text-light mx-auto mb-6 max-w-lg text-sm">
-              Short stories, fresh ideas and a closer look at the work behind the brand.
+              Short stories, fresh ideas and a closer look at the work behind
+              the brand.
             </p>
             <a
               href={instagram.url}
@@ -100,7 +121,8 @@ export default function InstagramCarousel({ items }) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 rounded-full bg-[#0b1530] px-5 py-2.5 text-xs font-semibold text-white shadow-lg transition hover:-translate-y-0.5"
             >
-              <FaInstagram className="size-4 text-[#e1306c]" /> Follow us on Instagram
+              <FaInstagram className="size-4 text-[#e1306c]" /> Follow us on
+              Instagram
             </a>
           </div>
 
@@ -132,15 +154,27 @@ export default function InstagramCarousel({ items }) {
                     transform: isActive
                       ? "translateX(-50%) scale(1)"
                       : `translateX(calc(-50% + ${d} * var(--reel-gap))) rotate(${d * 7}deg) scale(0.82)`,
-                    filter: isActive ? "none" : "saturate(0.9) brightness(0.95)",
+                    filter: isActive
+                      ? "none"
+                      : "saturate(0.9) brightness(0.95)",
                   }}
                 >
                   <div
                     className={`absolute inset-0 bg-gradient-to-br ${item.gradient} ${
-                      isActive ? "animate-[reel-zoom_8s_ease-in-out_infinite_alternate] motion-reduce:animate-none" : ""
+                      isActive
+                        ? "animate-[reel-zoom_8s_ease-in-out_infinite_alternate] motion-reduce:animate-none"
+                        : ""
                     }`}
                   >
-                    {item.image && <img src={item.image} alt="" className="size-full object-cover" loading="lazy" referrerPolicy="no-referrer" />}
+                    {item.image && (
+                      <img
+                        src={item.image}
+                        alt=""
+                        className="size-full object-cover"
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                      />
+                    )}
                     {isActive && item.video && !showEmbed && (
                       <video
                         ref={videoRef}
@@ -153,15 +187,26 @@ export default function InstagramCarousel({ items }) {
                         loop={total === 1}
                         preload="auto"
                         onEnded={next}
-                        onTimeUpdate={(e) => setProgress((e.currentTarget.currentTime / (e.currentTarget.duration || 1)) * 100)}
+                        onTimeUpdate={(e) =>
+                          setProgress(
+                            (e.currentTarget.currentTime /
+                              (e.currentTarget.duration || 1)) *
+                              100,
+                          )
+                        }
                       />
                     )}
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
 
                   <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/40 px-2.5 py-1 text-[9px] font-bold tracking-widest text-white uppercase backdrop-blur">
-                    <i className="size-1.5 rounded-full bg-rose-500" aria-hidden="true" />
-                    {isActive ? "Now playing" : `Reel ${String(i + 1).padStart(2, "0")}`}
+                    <i
+                      className="size-1.5 rounded-full bg-rose-500"
+                      aria-hidden="true"
+                    />
+                    {isActive
+                      ? "Now playing"
+                      : `Reel ${String(i + 1).padStart(2, "0")}`}
                   </span>
 
                   {/* sound toggle for the playing video */}
@@ -172,26 +217,49 @@ export default function InstagramCarousel({ items }) {
                       aria-label={muted ? "Turn sound on" : "Mute"}
                       className="absolute top-3 right-3 z-10 grid size-8 place-items-center rounded-full bg-black/45 text-white backdrop-blur"
                     >
-                      {muted ? <FaVolumeMute className="size-3.5" /> : <FaVolumeUp className="size-3.5" />}
+                      {muted ? (
+                        <FaVolumeMute className="size-3.5" />
+                      ) : (
+                        <FaVolumeUp className="size-3.5" />
+                      )}
                     </button>
                   )}
 
                   {/* play button only for items that have no playable file */}
-                  {isActive && !item.video && !showEmbed && (item.embedCode || item.permalink) && (
-                    item.embedCode ? (
-                      <button type="button" aria-label={`Play ${item.title}`} onClick={() => setEmbedOpen(true)} className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/60 bg-white/25 text-white backdrop-blur transition hover:scale-110">
+                  {isActive &&
+                    !item.video &&
+                    !showEmbed &&
+                    (item.embedCode || item.permalink) &&
+                    (item.embedCode ? (
+                      <button
+                        type="button"
+                        aria-label={`Play ${item.title}`}
+                        onClick={() => setEmbedOpen(true)}
+                        className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/60 bg-white/25 text-white backdrop-blur transition hover:scale-110"
+                      >
                         <FaPlay className="ml-1 size-5" />
                       </button>
                     ) : (
-                      <a href={item.permalink} target="_blank" rel="noopener noreferrer" aria-label={`Open ${item.title} on Instagram`} className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/60 bg-white/25 text-white backdrop-blur transition hover:scale-110">
+                      <a
+                        href={item.permalink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${item.title} on Instagram`}
+                        className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/60 bg-white/25 text-white backdrop-blur transition hover:scale-110"
+                      >
                         <FaPlay className="ml-1 size-5" />
                       </a>
-                    )
-                  )}
+                    ))}
 
                   <div className="absolute right-0 bottom-0 left-0 p-4 pb-5">
-                    <h3 className="mb-1 line-clamp-2 text-base leading-tight font-extrabold text-white sm:text-lg">{item.title}</h3>
-                    {item.caption && <p className="mb-0 line-clamp-1 text-[10px] text-white/80">{item.caption}</p>}
+                    <h3 className="mb-1 line-clamp-2 text-base leading-tight font-extrabold text-white sm:text-lg">
+                      {item.title}
+                    </h3>
+                    {item.caption && (
+                      <p className="mb-0 line-clamp-1 text-[10px] text-white/80">
+                        {item.caption}
+                      </p>
+                    )}
                   </div>
 
                   {isActive && (
@@ -203,7 +271,9 @@ export default function InstagramCarousel({ items }) {
                           item.video
                             ? { width: `${progress}%` }
                             : total > 1 && !paused && !embedOpen && inView
-                              ? { animation: `reel-progress ${IMAGE_MS}ms linear forwards` }
+                              ? {
+                                  animation: `reel-progress ${IMAGE_MS}ms linear forwards`,
+                                }
                               : { width: "0%" }
                         }
                       />
@@ -220,7 +290,14 @@ export default function InstagramCarousel({ items }) {
                         allowFullScreen
                         scrolling="no"
                       />
-                      <button type="button" aria-label="Close player" onClick={() => setEmbedOpen(false)} className="absolute top-2 right-2 grid size-7 place-items-center rounded-full bg-black/60 text-base text-white">×</button>
+                      <button
+                        type="button"
+                        aria-label="Close player"
+                        onClick={() => setEmbedOpen(false)}
+                        className="absolute top-2 right-2 grid size-7 place-items-center rounded-full bg-black/60 text-base text-white"
+                      >
+                        ×
+                      </button>
                     </div>
                   )}
                 </article>
@@ -229,10 +306,20 @@ export default function InstagramCarousel({ items }) {
 
             {total > 1 && (
               <>
-                <button type="button" onClick={prev} aria-label="Previous reel" className="border-border bg-body text-primary absolute top-1/2 left-[calc(50%-9.7rem)] z-30 grid size-9 -translate-y-1/2 place-items-center rounded-full border shadow-md transition hover:scale-110 sm:left-[calc(50%-10.7rem)]">
+                <button
+                  type="button"
+                  onClick={prev}
+                  aria-label="Previous reel"
+                  className="border-border bg-body text-primary absolute top-1/2 left-[calc(50%-9.7rem)] z-30 grid size-9 -translate-y-1/2 place-items-center rounded-full border shadow-md transition hover:scale-110 sm:left-[calc(50%-10.7rem)]"
+                >
                   <FaChevronLeft className="size-3" />
                 </button>
-                <button type="button" onClick={next} aria-label="Next reel" className="border-border bg-body text-primary absolute top-1/2 right-[calc(50%-9.7rem)] z-30 grid size-9 -translate-y-1/2 place-items-center rounded-full border shadow-md transition hover:scale-110 sm:right-[calc(50%-10.7rem)]">
+                <button
+                  type="button"
+                  onClick={next}
+                  aria-label="Next reel"
+                  className="border-border bg-body text-primary absolute top-1/2 right-[calc(50%-9.7rem)] z-30 grid size-9 -translate-y-1/2 place-items-center rounded-full border shadow-md transition hover:scale-110 sm:right-[calc(50%-10.7rem)]"
+                >
                   <FaChevronRight className="size-3" />
                 </button>
               </>
@@ -243,12 +330,22 @@ export default function InstagramCarousel({ items }) {
             (total <= 8 ? (
               <div className="mt-2 flex items-center justify-center gap-2">
                 {items.map((item, i) => (
-                  <button key={item.id} type="button" onClick={() => go(i)} aria-label={`Go to reel ${i + 1}`} aria-current={i === active} className={`h-1.5 rounded-full transition-all ${i === active ? "bg-primary w-5" : "bg-border w-1.5"}`} />
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => go(i)}
+                    aria-label={`Go to reel ${i + 1}`}
+                    aria-current={i === active}
+                    className={`h-1.5 rounded-full transition-all ${i === active ? "bg-primary w-5" : "bg-border w-1.5"}`}
+                  />
                 ))}
               </div>
             ) : (
               <p className="text-text mt-2 mb-0 text-center text-xs font-bold tabular-nums">
-                {String(active + 1).padStart(2, "0")} <span className="text-text-light font-normal">/ {String(total).padStart(2, "0")}</span>
+                {String(active + 1).padStart(2, "0")}{" "}
+                <span className="text-text-light font-normal">
+                  / {String(total).padStart(2, "0")}
+                </span>
               </p>
             ))}
           <p className="text-text-light mt-6 mb-0 text-center text-[10px] font-semibold tracking-[0.2em] uppercase">

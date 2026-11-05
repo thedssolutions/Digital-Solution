@@ -216,7 +216,7 @@ export default function SiteHeader() {
         type="button"
         tabIndex={isMenuOpen ? 0 : -1}
         aria-label="Close navigation menu"
-        className={`bg-dark/60 backdrop-blur-sm fixed inset-0 z-[60] transition-opacity duration-300 lg:hidden ${isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`bg-dark/60 fixed inset-0 z-[60] backdrop-blur-sm transition-opacity duration-300 lg:hidden ${isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
         onClick={() => setIsMenuOpen(false)}
       />
       <aside
@@ -254,7 +254,7 @@ export default function SiteHeader() {
             <button
               ref={closeButtonRef}
               type="button"
-              className="border-border bg-primary/5 text-text-dark hover:border-primary hover:bg-primary hover:text-white grid size-9 place-items-center rounded-full border transition-colors"
+              className="border-border bg-primary/5 text-text-dark hover:border-primary hover:bg-primary grid size-9 place-items-center rounded-full border transition-colors hover:text-white"
               aria-label="Close navigation menu"
               onClick={() => setIsMenuOpen(false)}
             >
@@ -278,7 +278,7 @@ export default function SiteHeader() {
               <li className="border-border/70 border-b py-2" key={item.name}>
                 <Link
                   href={item.url}
-                  className={`block py-2 text-lg font-semibold transition-colors hover:text-primary ${item.emphasis ? "mobile-nav-payment" : isActive(item.url, pathname) ? "text-primary" : "text-text-dark"}`}
+                  className={`hover:text-primary block py-2 text-lg font-semibold transition-colors ${item.emphasis ? "mobile-nav-payment" : isActive(item.url, pathname) ? "text-primary" : "text-text-dark"}`}
                   aria-current={
                     isCurrent(item.url, pathname) ? "page" : undefined
                   }
@@ -300,7 +300,7 @@ export default function SiteHeader() {
                         <li key={child.url}>
                           <Link
                             href={child.url}
-                            className={`transition-colors hover:text-primary ${isActive(child.url, pathname) ? "text-primary font-semibold" : "text-text-light"}`}
+                            className={`hover:text-primary transition-colors ${isActive(child.url, pathname) ? "text-primary font-semibold" : "text-text-light"}`}
                             aria-current={
                               isCurrent(child.url, pathname)
                                 ? "page"

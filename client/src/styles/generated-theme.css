@@ -6,28 +6,28 @@
 
 @theme {
   /* === Colors === */
-  --color-primary: #1769F5;
-  --color-primary-light: #6254D8;
-  --color-secondary: #12B8D4;
-  --color-body: #F6F8FF;
-  --color-border: #DDE4F2;
-  --color-light: #FFFFFF;
-  --color-dark: #09162F;
-  --color-text: #34415C;
-  --color-text-dark: #101B33;
-  --color-text-light: #64718A;
+  --color-primary: #1769f5;
+  --color-primary-light: #6254d8;
+  --color-secondary: #12b8d4;
+  --color-body: #f6f8ff;
+  --color-border: #dde4f2;
+  --color-light: #ffffff;
+  --color-dark: #09162f;
+  --color-text: #34415c;
+  --color-text-dark: #101b33;
+  --color-text-light: #64718a;
 
   /* === Darkmode Colors === */
-  --color-darkmode-primary: #4D8BFF;
-  --color-darkmode-primary-light: #967BFF;
-  --color-darkmode-secondary: #31D0E2;
-  --color-darkmode-body: #0A1020;
-  --color-darkmode-border: #25324B;
-  --color-darkmode-light: #121C32;
-  --color-darkmode-dark: #070C18;
-  --color-darkmode-text: #D6DFF0;
-  --color-darkmode-text-dark: #FFFFFF;
-  --color-darkmode-text-light: #A5B2C9;
+  --color-darkmode-primary: #4d8bff;
+  --color-darkmode-primary-light: #967bff;
+  --color-darkmode-secondary: #31d0e2;
+  --color-darkmode-body: #0a1020;
+  --color-darkmode-border: #25324b;
+  --color-darkmode-light: #121c32;
+  --color-darkmode-dark: #070c18;
+  --color-darkmode-text: #d6dff0;
+  --color-darkmode-text-dark: #ffffff;
+  --color-darkmode-text-light: #a5b2c9;
 
   /* === Font Families === */
   --font-primary: Inter Tight, sans-serif;

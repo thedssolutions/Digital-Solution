@@ -11,7 +11,10 @@ function MarqueeRow({ index, speed, children }) {
   const direction = index % 2 === 0 ? "ltr" : "rtl";
   return (
     <div className="marquee-row" data-direction={direction}>
-      <div className="marquee-track" style={{ "--marquee-duration": `${speed}s` }}>
+      <div
+        className="marquee-track"
+        style={{ "--marquee-duration": `${speed}s` }}
+      >
         {/* two identical halves => seamless -50% loop */}
         <div className="marquee-half">{children}</div>
         <div className="marquee-half" aria-hidden="true">
@@ -50,9 +53,16 @@ export function ShowcaseMarquee({ rows }) {
                 onClick={() => setActive(item)}
                 aria-label={`Enlarge ${item.title}`}
               >
-                <img src={item.image} alt={item.title} loading="lazy" draggable="false" />
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  draggable="false"
+                />
                 <span className="showcase-card-caption">
-                  <span className="showcase-card-industry">{item.industry}</span>
+                  <span className="showcase-card-industry">
+                    {item.industry}
+                  </span>
                   <span className="showcase-card-title">{item.title}</span>
                 </span>
               </button>

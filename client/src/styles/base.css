@@ -3,7 +3,7 @@ html {
 }
 
 body {
-  @apply bg-body text-base  font-primary font-normal leading-relaxed text-text antialiased;
+  @apply bg-body font-primary text-text text-base leading-relaxed font-normal antialiased;
 }
 
 h1,
@@ -12,7 +12,7 @@ h3,
 h4,
 h5,
 h6 {
-  @apply font-secondary font-bold leading-tight text-text-dark;
+  @apply font-secondary text-text-dark leading-tight font-bold;
 }
 
 h1,
@@ -47,7 +47,7 @@ h6,
 
 b,
 strong {
-  @apply font-semibold text-text-dark;
+  @apply text-text-dark font-semibold;
 }
 
 code {

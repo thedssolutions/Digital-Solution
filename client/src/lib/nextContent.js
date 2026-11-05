@@ -5,7 +5,9 @@ import { parse } from "yaml";
 const contentRoot = path.join(process.cwd(), "src", "content");
 
 function parseDocument(source, id) {
-  const match = source.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)([\s\S]*)$/);
+  const match = source.match(
+    /^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)([\s\S]*)$/,
+  );
   if (!match) {
     throw new Error(`Missing YAML frontmatter in content entry "${id}"`);
   }
@@ -42,7 +44,9 @@ export async function getContent(collection, id) {
     try {
       return parseDocument(await readFile(mdxFile, "utf8"), id);
     } catch (innerError) {
-      console.warn(`Content not found: ${collection}/${id}. Returning dummy data.`);
+      console.warn(
+        `Content not found: ${collection}/${id}. Returning dummy data.`,
+      );
       return {
         id,
         data: { title: "Dummy Title", description: "Dummy Description" },

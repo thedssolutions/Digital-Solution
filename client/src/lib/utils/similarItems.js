@@ -1,12 +1,5 @@
-
-
-
-
 // Returns blog posts related to the current post by categories and tags
-const similarItems = (
-  currentItem,
-  allItems,
-) => {
+const similarItems = (currentItem, allItems) => {
   let categories = [];
   let tags = [];
 
