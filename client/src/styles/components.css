@@ -1952,3 +1952,13 @@ ul.green-tick-list {
     padding: 16px;
   }
 }
+
+/* Instagram reels carousel */
+@keyframes reel-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+@keyframes reel-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}

@@ -5,6 +5,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import FloatingSocials from "@/components/FloatingSocials";
 import ChatWidget from "@/components/ChatWidget";
+import InstagramReels from "@/components/InstagramReels";
 import "@/styles/main.css";
 
 const fontFamilies = Object.entries(theme.fonts.font_family)
@@ -75,6 +76,7 @@ export default function RootLayout({ children }) {
         >
           {children}
         </main>
+        <InstagramReels />
         <SiteFooter />
         <FloatingSocials />
         <ChatWidget />
