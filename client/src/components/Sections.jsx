@@ -5,28 +5,42 @@ import { ShowcaseMarquee, VoicesMarquee } from "@/components/MarqueeRows";
 export function BusinessNeeds({ data }) {
   if (!data.enable) return null;
 
+  const funnelStepClasses = [
+    "w-full [clip-path:polygon(2%_0%,98%_0%,96%_100%,4%_100%)]",
+    "w-[92%] [clip-path:polygon(2%_0%,98%_0%,96%_100%,4%_100%)]",
+    "w-[84%] [clip-path:polygon(2%_0%,98%_0%,96%_100%,4%_100%)]",
+    "w-[76%] [clip-path:polygon(2%_0%,98%_0%,96%_100%,4%_100%)]",
+    "w-[68%]",
+  ];
+
   return (
-    <section className="section relative isolate overflow-hidden bg-body py-24 dark:bg-[#0d0e1a]">
-      <div className="container">
-        <div className="section-container">
-          <div className="section-intro centralize mb-16">
-            <span className="badge">Success Strategy</span>
-            <h2 className="title hasHighlight">
+    <section className="bg-body relative isolate overflow-hidden py-24 dark:bg-[#0d0e1a]">
+      <div className="mx-auto px-8 xl:max-w-330.5!">
+        <div className="flex flex-col gap-10 lg:gap-16">
+          <div className="mb-16 flex flex-col items-center gap-y-5 text-center">
+            <span className="border-primary/25 bg-primary/10 text-primary mb-4 inline-block rounded-full border px-4 py-1.5 text-xs font-bold tracking-wider uppercase">
+              Success Strategy
+            </span>
+            <h2 className="text-h3 lg:text-h2 [&_strong]:text-primary mx-auto mb-2 lg:col-10">
               <RichText>{data.title}</RichText>
             </h2>
-            <p className="subtitle">The fundamental pillars of a successful digital presence.</p>
+            <p className="text-text mx-auto text-lg lg:col-7">
+              The fundamental pillars of a successful digital presence.
+            </p>
           </div>
-          <div className="section-content">
-            <div className="funnel-container">
+          <div className="mb-0">
+            <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-2 py-10">
               {data.items.map((item, index) => (
                 <article
-                  className={`funnel-item funnel-step-${index + 1}`}
+                  className={`border-border hover:border-primary/40 hover:bg-primary/5 dark:hover:border-primary relative isolate flex min-h-[120px] items-center justify-between gap-6 overflow-hidden rounded-xl border bg-white p-8 transition-all duration-500 hover:-translate-y-1 hover:shadow-lg max-[1024px]:w-full max-[1024px]:flex-col max-[1024px]:gap-6 max-[1024px]:px-6 max-[1024px]:py-10 max-[1024px]:text-center max-[1024px]:[clip-path:none] dark:border-white/5 dark:bg-[#121421] dark:hover:bg-[#1a1d2e] dark:hover:shadow-[0_0_30px_rgba(23,105,245,0.2)] ${funnelStepClasses[index] ?? ""}`}
                   key={item.number}
                 >
-                  <div className="funnel-item-bg-number">{item.number}</div>
-                  
+                  <div className="pointer-events-none absolute top-1/2 left-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 text-[10rem] font-black text-transparent opacity-[0.03] select-none [-webkit-text-stroke:1px_var(--ds-strong)] dark:opacity-5 dark:[-webkit-text-stroke:1px_rgba(255,255,255,0.2)]">
+                    {item.number}
+                  </div>
+
                   {/* Icons Group - Left */}
-                  <div className="funnel-icons-group">
+                  <div className="flex w-40 shrink-0 items-center justify-center max-[1024px]:w-full">
                     <img
                       className="h-12 w-auto object-contain brightness-110 filter dark:invert-0"
                       src={item.image}
@@ -35,16 +49,20 @@ export function BusinessNeeds({ data }) {
                   </div>
 
                   {/* Step Info - Center */}
-                  <div className="funnel-center-group">
-                    <span className="text-primary text-[10px] font-black uppercase tracking-[0.2em] mb-2 opacity-80">
+                  <div className="flex w-48 shrink-0 flex-col items-center justify-center text-center max-[1024px]:w-full">
+                    <span className="text-primary mb-2 text-[10px] font-black tracking-[0.2em] uppercase opacity-80">
                       Step {item.number}
                     </span>
-                    <h3 className="funnel-title">{item.title}</h3>
+                    <h3 className="text-h5 text-text-dark font-bold tracking-widest uppercase dark:text-white">
+                      {item.title}
+                    </h3>
                   </div>
 
                   {/* Content - Right */}
-                  <div className="funnel-right-group">
-                    <p className="funnel-desc">{item.content}</p>
+                  <div className="flex w-full max-w-sm flex-col justify-center text-left max-[1024px]:max-w-full max-[1024px]:text-center">
+                    <p className="text-text-light text-sm leading-relaxed dark:text-white/60">
+                      {item.content}
+                    </p>
                   </div>
                 </article>
               ))}
@@ -52,10 +70,10 @@ export function BusinessNeeds({ data }) {
           </div>
         </div>
       </div>
-      
+
       {/* Decorative background elements */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 from-primary/10 size-300 rounded-full bg-radial to-transparent blur-3xl opacity-50 dark:from-primary/20" />
+        <div className="from-primary/10 dark:from-primary/20 absolute top-1/2 left-1/2 size-300 -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial to-transparent opacity-50 blur-3xl" />
       </div>
     </section>
   );
@@ -65,15 +83,15 @@ export function Comparison({ data }) {
   if (!data.enable) return null;
 
   return (
-    <section className="section relative isolate overflow-x-hidden">
-      <div className="container">
-        <div className="section-container">
-          <div className="section-intro centralize">
-            <h2 className="title hasHighlight">
+    <section className="relative isolate overflow-x-hidden py-16 xl:py-19">
+      <div className="mx-auto px-8 xl:max-w-330.5!">
+        <div className="flex flex-col gap-10 lg:gap-16">
+          <div className="flex flex-col items-center gap-y-5 text-center">
+            <h2 className="text-h3 lg:text-h2 [&_strong]:text-primary mx-auto mb-2 lg:col-10">
               <RichText>{data.title}</RichText>
             </h2>
           </div>
-          <div className="section-content">
+          <div className="mb-0">
             <div className="flex flex-col gap-y-5 px-4">
               {data.items.map((item) => (
                 <div
@@ -125,15 +143,15 @@ export function Story({ data }) {
   if (!data.enable) return null;
 
   return (
-    <section className="section relative overflow-hidden">
-      <div className="container">
-        <div className="section-container">
-          <div className="section-intro centralize">
-            <h2 className="title hasHighlight mx-auto lg:col-8">
+    <section className="relative overflow-hidden py-16 xl:py-19">
+      <div className="mx-auto px-8 xl:max-w-330.5!">
+        <div className="flex flex-col gap-10 lg:gap-16">
+          <div className="flex flex-col items-center gap-y-5 text-center">
+            <h2 className="text-h3 lg:text-h2 [&_strong]:text-primary mx-auto mb-2 lg:col-8 lg:col-10">
               <RichText>{data.title}</RichText>
             </h2>
           </div>
-          <div className="section-content">
+          <div className="mb-0">
             <hr className="h-px border-0 bg-linear-to-r from-transparent from-3% via-white/40 to-transparent to-97%" />
             <div className="relative mx-auto max-w-220">
               <div className="border-text/10 border-x p-6 py-20 xl:px-15">
@@ -156,7 +174,7 @@ export function Story({ data }) {
                       <div className="text-h6 text-text-dark mb-7 text-center font-semibold">
                         {data.letter_points_title ?? "Here's how we do it:"}
                       </div>
-                      <div className="vertical-bg-line relative flex flex-col gap-y-7">
+                      <div className="before:bg-primary/20 relative isolate flex flex-col gap-y-7 before:absolute before:top-0 before:left-1/2 before:-z-10 before:h-full before:w-px before:-translate-x-1/2 before:content-['']">
                         {data.letter_points.map((point) => (
                           <div
                             className="border-border from-border to-body text-text-dark relative z-10 flex w-full items-center justify-center gap-x-2 rounded-full border bg-linear-to-tl px-8 py-2.5 font-semibold"
@@ -174,7 +192,7 @@ export function Story({ data }) {
                   {data.button?.enable && data.button.link && (
                     <SmartLink
                       href={data.button.link}
-                      className="btn btn-primary mt-12 py-4"
+                      className="mt-12 inline-block cursor-pointer rounded-full bg-[linear-gradient(0deg,var(--color-primary-light)_0%,var(--color-primary)_100%)] px-8 py-4 font-normal text-[color:white] capitalize transition select-none hover:shadow-[0_0_20px_var(--color-primary-light)] hover:brightness-125 hover:transition-all hover:duration-300"
                     >
                       {data.button.label}
                     </SmartLink>
@@ -197,8 +215,8 @@ export function TrustedBrands({ data }) {
   if (!data.enable) return null;
 
   return (
-    <section className="section-sm pt-16 xl:pt-20">
-      <div className="container">
+    <section className="py-10 pt-16 xl:py-16 xl:pt-20">
+      <div className="mx-auto px-8 xl:max-w-330.5!">
         <p className="text-text-light mb-10 text-center">
           <RichText>{data.title}</RichText>
         </p>
@@ -217,11 +235,11 @@ export function Testimonials({ data }) {
   if (!data.enable) return null;
 
   return (
-    <section className="section relative">
-      <div className="container">
-        <div className="section-container">
-          <div className="section-intro centralize">
-            <h2 className="title hasHighlight">
+    <section className="relative py-16 xl:py-19">
+      <div className="mx-auto px-8 xl:max-w-330.5!">
+        <div className="flex flex-col gap-10 lg:gap-16">
+          <div className="flex flex-col items-center gap-y-5 text-center">
+            <h2 className="text-h3 lg:text-h2 [&_strong]:text-primary mx-auto mb-2 lg:col-10">
               <RichText>{data.title}</RichText>
             </h2>
           </div>
@@ -257,15 +275,19 @@ export function CampaignShowcase({ data }) {
   if (!data?.enable) return null;
 
   return (
-    <section className="section bg-light/30 overflow-hidden">
-      <div className="container">
-        <div className="section-container">
-          <div className="section-intro centralize mb-12">
-            <span className="badge mb-4">Our Showcase</span>
-            <h2 className="title hasHighlight">
+    <section className="bg-light/30 relative overflow-hidden py-16 xl:py-19">
+      <div className="mx-auto px-8 xl:max-w-330.5!">
+        <div className="flex flex-col gap-10 lg:gap-16">
+          <div className="mb-12 flex flex-col items-center gap-y-5 text-center">
+            <span className="border-primary/25 bg-primary/10 text-primary mb-4 inline-block rounded-full border px-4 py-1.5 text-xs font-bold tracking-wider uppercase">
+              Our Showcase
+            </span>
+            <h2 className="text-h3 lg:text-h2 [&_strong]:text-primary mx-auto mb-2 lg:col-10">
               <RichText>{data.title ?? "Live Campaign Showcase"}</RichText>
             </h2>
-            <p className="subtitle">{data.description}</p>
+            <p className="text-text mx-auto text-lg lg:col-7">
+              {data.description}
+            </p>
           </div>
         </div>
       </div>
@@ -279,15 +301,21 @@ export function ClientVoices({ data }) {
   if (!data?.enable) return null;
 
   return (
-    <section className="section relative overflow-hidden bg-light/30">
-      <div className="container">
-        <div className="section-container">
-          <div className="section-intro centralize mb-12">
-            <span className="badge mb-4">Client Voices</span>
-            <h2 className="title hasHighlight">
-              <RichText>{data.title ?? "Loved by Businesses Across India"}</RichText>
+    <section className="bg-light/30 relative overflow-hidden py-16 xl:py-19">
+      <div className="mx-auto px-8 xl:max-w-330.5!">
+        <div className="flex flex-col gap-10 lg:gap-16">
+          <div className="mb-12 flex flex-col items-center gap-y-5 text-center">
+            <span className="border-primary/25 bg-primary/10 text-primary mb-4 inline-block rounded-full border px-4 py-1.5 text-xs font-bold tracking-wider uppercase">
+              Client Voices
+            </span>
+            <h2 className="text-h3 lg:text-h2 [&_strong]:text-primary mx-auto mb-2 lg:col-10">
+              <RichText>
+                {data.title ?? "Loved by Businesses Across India"}
+              </RichText>
             </h2>
-            <p className="subtitle">{data.description}</p>
+            <p className="text-text mx-auto text-lg lg:col-7">
+              {data.description}
+            </p>
           </div>
         </div>
       </div>
@@ -305,26 +333,28 @@ export function FAQ({ data }) {
   if (!data.enable) return null;
 
   return (
-    <section className="section">
-      <div className="container">
-        <div className="section-container grid lg:grid-cols-2">
-          <div className="section-intro max-lg:text-center">
+    <section className="relative py-16 xl:py-19">
+      <div className="mx-auto px-8 xl:max-w-330.5!">
+        <div className="grid flex-col gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="max-lg:text-center">
             <div className="sticky top-(--header-height)">
-              <h2 className="title lg:ml-0">
+              <h2 className="text-h3 lg:text-h2 [&_strong]:text-primary mx-auto mb-2 lg:col-10 lg:ml-0">
                 <RichText>{data.title}</RichText>
               </h2>
-              <p className="subtitle lg:ml-0">{data.description}</p>
+              <p className="text-text mx-auto text-lg lg:col-7 lg:ml-0">
+                {data.description}
+              </p>
               {data.button?.enable && data.button.link && (
                 <SmartLink
                   href={data.button.link}
-                  className="btn btn-outline mt-9"
+                  className="border-text text-text-light hover:border-primary hover:bg-primary mt-9 inline-block cursor-pointer rounded-full border-[1.5px] bg-transparent px-8 py-3 font-normal capitalize transition-all duration-300 select-none hover:text-white hover:shadow-[0_0_15px_var(--color-primary)]"
                 >
                   {data.button.label}
                 </SmartLink>
               )}
             </div>
           </div>
-          <div className="section-content">
+          <div className="mb-0">
             <div className="space-y-4">
               {data.items.map((item) => (
                 <details

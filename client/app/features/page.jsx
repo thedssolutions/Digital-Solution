@@ -28,8 +28,8 @@ export default async function FeaturesPage() {
   return (
     <>
       <PageHeader title={data.banner.title} subtitle={data.banner.content} />
-      <section className="section pt-0">
-        <div className="container">
+      <section className="relative py-16 pt-0 xl:py-19 xl:pt-0">
+        <div className="mx-auto px-8 xl:max-w-330.5!">
           {data.banner.image && (
             <img
               className="border-border mx-auto max-h-120 rounded-2xl border object-contain"
@@ -41,10 +41,10 @@ export default async function FeaturesPage() {
       </section>
       <TrustedBrands data={brands.data} />
       {data.smart_platform?.enable !== false && data.smart_platform?.cards && (
-        <section className="section">
-          <div className="container">
-            <div className="section-intro centralize">
-              <h2 className="title hasHighlight">
+        <section className="relative py-16 xl:py-19">
+          <div className="mx-auto px-8 xl:max-w-330.5!">
+            <div className="flex flex-col items-center gap-y-5 text-center">
+              <h2 className="[&_strong]:text-primary text-h3 lg:text-h2 mx-auto mb-2 lg:w-10/12">
                 <RichText>{data.smart_platform.title}</RichText>
               </h2>
             </div>
@@ -68,15 +68,15 @@ export default async function FeaturesPage() {
         </section>
       )}
       {data.service_features?.enable && (
-        <section className="section">
-          <div className="container">
+        <section className="relative py-16 xl:py-19">
+          <div className="mx-auto px-8 xl:max-w-330.5!">
             {data.service_features.items.map((feature) => (
               <div
                 className="mb-12 grid items-center gap-8 lg:grid-cols-2"
                 key={feature.title}
               >
                 <div className={feature.reverse ? "lg:order-2" : ""}>
-                  <h2 className="hasHighlight mb-6">
+                  <h2 className="[&_strong]:text-primary mb-6">
                     <RichText>{feature.title}</RichText>
                   </h2>
                   <div className="grid gap-4 sm:grid-cols-2">

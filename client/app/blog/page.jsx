@@ -29,11 +29,11 @@ export default async function BlogPage() {
     <>
       <PageHeader title={page.page_header?.title ?? page.title} />
       {featured && (page.featured_post?.enable ?? true) && (
-        <section className="section pt-0">
-          <div className="container">
+        <section className="relative py-0 pb-16 xl:pb-[4.75rem]">
+          <div className="mx-auto w-full max-w-[1320px] px-4">
             <div className="grid gap-4 lg:grid-cols-[1fr_1.03fr]">
               <Link
-                className="overflow-hidden rounded-2xl border border-white/10"
+                className="overflow-hidden rounded-2xl border border-border"
                 href={`/blog/${featured.id}`}
               >
                 <img
@@ -43,7 +43,7 @@ export default async function BlogPage() {
                 />
               </Link>
               <div className="border-border bg-light/60 flex flex-col justify-center rounded-2xl border p-8">
-                <p className="text-primary mb-4">
+                <p className="mb-4 text-text-dark dark:text-primary">
                   {featured.data.tag ?? "Popular"}
                 </p>
                 <h2 className="text-h3 mb-4">
@@ -52,20 +52,20 @@ export default async function BlogPage() {
                   </Link>
                 </h2>
                 <p className="mb-6">{featured.data.description}</p>
-                <p className="text-text-light text-sm">
+                <p className="text-sm text-text-light">
                   {featured.data.author} · {formatDate(featured.data.date)} ·{" "}
                   {featured.data.read_time}
                 </p>
               </div>
             </div>
-            <hr className="mt-16 h-px border-0 bg-linear-to-r from-transparent via-white/15 to-transparent" />
+            <hr className="mt-16 h-px border-0 bg-linear-to-r from-transparent via-border to-transparent" />
           </div>
         </section>
       )}
       {page.latest_posts?.enable !== false && (
-        <section className="section pt-10 lg:pt-14">
-          <div className="container">
-            <h2 className="text-h2 mb-8 text-center">
+        <section className="relative pb-16 pt-10 lg:pt-14 xl:pb-[4.75rem]">
+          <div className="mx-auto w-full max-w-[1320px] px-4">
+            <h2 className="mb-8 text-center text-h2">
               {page.latest_posts?.title ?? "Latest Content From Us"}
             </h2>
             <BlogSearch posts={posts} featuredPostId={featured?.id} />

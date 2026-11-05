@@ -11,13 +11,10 @@ export const metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <section className="section-ph relative mb-0 overflow-hidden pb-28">
-        <div className="relative container">
-        
+      <section className="relative mb-0 overflow-hidden pt-30 pb-28 lg:pt-40 lg:pb-37 xl:pt-50">
+        <div className="relative mx-auto px-8 xl:max-w-[1322px]">
           <div className="mx-auto max-w-4xl text-center">
-            <h1 className="hasHighlight mb-6">
-              Digital Marketing &amp; Growth Services
-            </h1>
+            <h1 className="mb-6">Digital Marketing &amp; Growth Services</h1>
             <p className="text-text-light">
               Explore our marketing, design and technology services. Choose a
               category to find the support that fits your goals.
@@ -35,8 +32,8 @@ export default function ServicesPage() {
           }}
         />
       </section>
-      <section className="section pt-0">
-        <div className="container">
+      <section className="relative py-0">
+        <div className="mx-auto px-8 xl:max-w-[1322px]">
           <ServicesDirectory services={services} />
           <div className="bg-light border-border mt-12 flex flex-col items-start justify-between gap-6 rounded-3xl border p-8 md:flex-row md:items-center">
             <div>
@@ -46,7 +43,10 @@ export default function ServicesPage() {
                 suitable next step.
               </p>
             </div>
-            <Link className="btn btn-primary shrink-0" href="/contact">
+            <Link
+              className="inline-block shrink-0 cursor-pointer rounded-full bg-[linear-gradient(0deg,var(--color-primary-light)_0%,var(--color-primary)_100%)] px-8 py-3 font-normal text-[#fff] capitalize transition-all duration-300 select-none hover:shadow-[0_0_20px_var(--color-primary-light)] hover:brightness-125"
+              href="/contact"
+            >
               Talk to our team
             </Link>
           </div>

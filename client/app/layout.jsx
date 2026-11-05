@@ -44,11 +44,14 @@ function Footer() {
   ];
 
   return (
-    <footer className="section relative overflow-hidden pb-0">
-      <div className="container pb-10">
+    <footer className="relative overflow-hidden pt-16 pb-0 xl:pt-19">
+      <div className="mx-auto w-full max-w-[1322px] px-4 pb-10 sm:px-8">
         <div className="flex flex-wrap gap-x-10 gap-y-10 lg:justify-between">
-          <div className="text-text mb-20 max-w-95 text-lg">
-            <Link className="inline-block rounded-md bg-white px-2 py-1" href="/">
+          <div className="text-text mb-10 max-w-95 text-lg lg:mb-20">
+            <Link
+              className="inline-block rounded-md bg-white px-2 py-1"
+              href="/"
+            >
               <img
                 src={config.site.logo}
                 alt={config.site.logo_text}
@@ -65,13 +68,13 @@ function Footer() {
               Office hours: 9:00 AM–6:00 PM · Sunday off
             </p>
             <a
-              className="link mt-6 inline-block underline"
+              className="text-primary mt-6 inline-block underline underline-offset-4"
               href={`mailto:${config.params.footer_email}`}
             >
               {config.params.footer_email}
             </a>
             <a
-              className="link mt-4 block"
+              className="text-primary mt-4 block underline-offset-4 hover:underline"
               href={`tel:${config.params.footer_phone}`}
             >
               {config.params.footer_phone}
@@ -79,11 +82,16 @@ function Footer() {
           </div>
           {columns.map(([title, links]) => (
             <div key={title}>
-              <h3 className="footer-label">{title}</h3>
-              <ul>
+              <h3 className="text-text-dark mb-6 text-sm font-bold tracking-wider uppercase">
+                {title}
+              </h3>
+              <ul className="space-y-5">
                 {links?.map((link) => (
-                  <li className="mb-5" key={`${link.name}-${link.url}`}>
-                    <Link href={link.url} className="footer-link">
+                  <li key={`${link.name}-${link.url}`}>
+                    <Link
+                      href={link.url}
+                      className="text-text-light hover:text-primary transition-colors"
+                    >
                       {link.name}
                     </Link>
                   </li>
@@ -94,7 +102,7 @@ function Footer() {
         </div>
       </div>
       <hr className="h-px border-0 bg-linear-to-r from-transparent from-25% via-white/50 to-transparent to-75%" />
-      <div className="container py-7">
+      <div className="mx-auto w-full max-w-[1322px] px-4 py-7 sm:px-8">
         <div className="flex w-full flex-col justify-between gap-y-6 lg:flex-row lg:items-center">
           <p
             className="text-text text-base"
@@ -102,7 +110,7 @@ function Footer() {
               __html: marked.parseInline(config.params.copyright),
             }}
           />
-          <ul className="social-icons lg:ml-auto">
+          <ul className="flex space-x-4 lg:ml-auto">
             {social.main.map((item) => {
               const Icon = socialIcons[item.name];
               return (
@@ -112,6 +120,7 @@ function Footer() {
                     aria-label={item.name}
                     target="_blank"
                     rel="noopener noreferrer nofollow"
+                    className="bg-dark/5 text-text-dark hover:bg-primary/15 flex size-11 items-center justify-center rounded-full text-lg transition-colors"
                   >
                     {Icon ? <Icon className="inline-block" /> : item.name}
                   </a>

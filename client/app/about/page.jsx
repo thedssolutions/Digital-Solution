@@ -21,15 +21,20 @@ export default async function AboutPage() {
 
   return (
     <>
-      <section className="section-ph relative mb-0 overflow-hidden pb-24">
-        <div className="relative container">
+      <section className="relative mb-0 overflow-hidden py-24 pt-30 lg:pt-40 lg:pb-37 xl:pt-50">
+        <div className="relative mx-auto w-full px-8 xl:max-w-[1322px]">
           <div className="mx-auto max-w-4xl text-center">
-            <p className="badge mb-6">{data.agency_profile.label}</p>
-            <h1 className="hasHighlight mb-6">
+            <p className="border-primary/25 bg-primary/10 text-primary mb-6 inline-block rounded-full border px-4 py-1.5 text-xs font-bold tracking-wider uppercase">
+              {data.agency_profile.label}
+            </p>
+            <h1 className="[&_strong]:text-primary mb-6">
               <RichText>{data.page_header.title}</RichText>
             </h1>
             <p className="text-text-light">{data.page_header.subtitle}</p>
-            <Link className="btn btn-primary mt-7" href="/contact">
+            <Link
+              className="from-primary-light to-primary mt-7 inline-block cursor-pointer rounded-full bg-linear-to-t px-8 py-3 font-normal text-[white] capitalize transition select-none hover:shadow-[0_0_20px_var(--color-primary-light)] hover:brightness-125"
+              href="/contact"
+            >
               Talk to our team
             </Link>
           </div>
@@ -39,14 +44,18 @@ export default async function AboutPage() {
         </div>
       </section>
       {data.agency_profile && (
-        <section className="section pt-0">
-          <div className="container">
-            <div className="section-intro centralize">
-              <p className="badge">OUR DIFFERENTIATORS</p>
-              <h2 className="title hasHighlight">
+        <section className="relative pt-0 pb-16 xl:pb-19">
+          <div className="mx-auto w-full px-8 xl:max-w-[1322px]">
+            <div className="flex flex-col items-center gap-y-5 text-center">
+              <p className="border-primary/25 bg-primary/10 text-primary mb-4 inline-block rounded-full border px-4 py-1.5 text-xs font-bold tracking-wider uppercase">
+                OUR DIFFERENTIATORS
+              </p>
+              <h2 className="text-h3 lg:text-h2 [&_strong]:text-primary mx-auto mb-2 lg:col-10">
                 <RichText>{data.agency_profile.title}</RichText>
               </h2>
-              <p className="subtitle">{data.agency_profile.content}</p>
+              <p className="text-text mx-auto text-lg lg:col-7">
+                {data.agency_profile.content}
+              </p>
             </div>
             <div className="grid gap-4 md:grid-cols-3">
               {data.agency_profile.values.map((value, index) => (
@@ -68,8 +77,8 @@ export default async function AboutPage() {
         </section>
       )}
       {data.stats.enable && (
-        <section className="section pt-0">
-          <div className="container grid grid-cols-2 gap-5 lg:grid-cols-4">
+        <section className="relative pt-0 pb-16 xl:pb-19">
+          <div className="mx-auto grid w-full grid-cols-2 gap-5 px-8 lg:grid-cols-4 xl:max-w-[1322px]">
             {data.stats.items.map((stat) => (
               <div
                 className="border-border bg-light/60 rounded-2xl border p-7 text-center"
@@ -85,11 +94,13 @@ export default async function AboutPage() {
         </section>
       )}
       {data.our_team.enable && (
-        <section className="section">
-          <div className="container">
-            <div className="section-intro centralize">
-              <p className="badge">{data.our_team.badge}</p>
-              <h2 className="title hasHighlight">
+        <section className="relative py-16 xl:py-19">
+          <div className="mx-auto w-full px-8 xl:max-w-[1322px]">
+            <div className="flex flex-col items-center gap-y-5 text-center">
+              <p className="border-primary/25 bg-primary/10 text-primary mb-4 inline-block rounded-full border px-4 py-1.5 text-xs font-bold tracking-wider uppercase">
+                {data.our_team.badge}
+              </p>
+              <h2 className="text-h3 lg:text-h2 [&_strong]:text-primary mx-auto mb-2 lg:col-10">
                 <RichText>{data.our_team.title}</RichText>
               </h2>
             </div>
@@ -122,14 +133,18 @@ export default async function AboutPage() {
         </section>
       )}
       {data.core_values.enable && (
-        <section className="section">
-          <div className="container">
-            <div className="section-intro centralize">
-              <p className="badge">{data.core_values.badge}</p>
-              <h2 className="title hasHighlight">
+        <section className="relative py-16 xl:py-19">
+          <div className="mx-auto w-full px-8 xl:max-w-[1322px]">
+            <div className="flex flex-col items-center gap-y-5 text-center">
+              <p className="border-primary/25 bg-primary/10 text-primary mb-4 inline-block rounded-full border px-4 py-1.5 text-xs font-bold tracking-wider uppercase">
+                {data.core_values.badge}
+              </p>
+              <h2 className="text-h3 lg:text-h2 [&_strong]:text-primary mx-auto mb-2 lg:col-10">
                 <RichText>{data.core_values.title}</RichText>
               </h2>
-              <p className="subtitle">{data.core_values.subtitle}</p>
+              <p className="text-text mx-auto text-lg lg:col-7">
+                {data.core_values.subtitle}
+              </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {data.core_values.items.map((item) => (
@@ -145,12 +160,16 @@ export default async function AboutPage() {
           </div>
         </section>
       )}
-      <section className="section">
-        <div className="container">
-          <div className="section-intro centralize">
-            <p className="badge">SERVICES & EXECUTION</p>
-            <h2 className="title hasHighlight">Our Core Growth Disciplines</h2>
-            <p className="subtitle">
+      <section className="relative py-16 xl:py-19">
+        <div className="mx-auto w-full px-8 xl:max-w-[1322px]">
+          <div className="flex flex-col items-center gap-y-5 text-center">
+            <p className="border-primary/25 bg-primary/10 text-primary mb-4 inline-block rounded-full border px-4 py-1.5 text-xs font-bold tracking-wider uppercase">
+              SERVICES & EXECUTION
+            </p>
+            <h2 className="text-h3 lg:text-h2 [&_strong]:text-primary mx-auto mb-2 lg:col-10">
+              Our Core Growth Disciplines
+            </h2>
+            <p className="text-text mx-auto text-lg lg:col-7">
               Explore the strategy, creative and technology capabilities we
               bring together for businesses.
             </p>

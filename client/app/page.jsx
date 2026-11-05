@@ -23,7 +23,11 @@ export const metadata = {
 };
 
 function Heading({ children }) {
-  return <h2 className="title hasHighlight">{children}</h2>;
+  return (
+    <h2 className="text-h3 lg:text-h2 [&_strong]:text-primary mx-auto mb-2 lg:w-10/12">
+      {children}
+    </h2>
+  );
 }
 
 export default async function HomePage() {
@@ -54,35 +58,35 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="section-ph relative overflow-hidden">
-        <div className="relative container">
+      <section className="relative overflow-hidden py-30 lg:pt-40 lg:pb-37 xl:pt-50">
+        <div className="relative mx-auto px-8 xl:max-w-330.5!">
           <div className="absolute top-0 left-0 w-full">
             <div className="h-100 w-full -translate-y-10 overflow-hidden">
               <canvas className="heroSporeCanvas w-full" />
             </div>
           </div>
-          <div className="row justify-center">
-            <div className="relative mb-20 text-center">
-              <h1 className="hasHighlight mx-auto mb-8 lg:col-9">
+          <div className="flex flex-wrap justify-center">
+            <div className="relative mb-20 w-full text-center">
+              <h1 className="[&_strong]:text-primary mx-auto mb-8 lg:w-9/12">
                 <RichText>{home.banner.title}</RichText>
               </h1>
-              <p className="mx-auto mb-10 lg:col-6">{home.banner.content}</p>
+              <p className="mx-auto mb-10 lg:w-6/12">{home.banner.content}</p>
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <SmartLink
-                  className="btn btn-primary"
+                  className="inline-block cursor-pointer rounded-full bg-[linear-gradient(0deg,var(--color-primary-light)_0%,var(--color-primary)_100%)] px-8 py-3 font-normal !text-white capitalize transition select-none hover:shadow-[0_0_20px_var(--color-primary-light)] hover:brightness-125 hover:transition-all hover:duration-300 hover:ease-[ease]"
                   href={home.banner.button_primary.link}
                 >
                   {home.banner.button_primary.label}
                 </SmartLink>
                 <SmartLink
-                  className="btn btn-outline"
+                  className="border-text text-text-light hover:border-primary hover:bg-primary inline-block cursor-pointer rounded-full border-[1.5px] bg-transparent px-8 py-3 font-normal capitalize transition-all duration-300 select-none hover:text-white hover:shadow-[0_0_15px_var(--color-primary)]"
                   href={home.banner.button_secondary.link}
                 >
                   {home.banner.button_secondary.label}
                 </SmartLink>
               </div>
             </div>
-            <div className="col-12">
+            <div className="w-full">
               <div className="flex w-full justify-center perspective-near xl:perspective-dramatic">
                 <VideoShowcase />
               </div>
@@ -100,14 +104,16 @@ export default async function HomePage() {
       <hr className="h-px border-0 bg-linear-to-r from-transparent from-10% via-white/50 to-transparent to-90%" />
 
       {home.agency_services?.enable && (
-        <section className="section">
-          <div className="container">
-            <div className="section-container">
-              <div className="section-intro centralize">
+        <section className="relative py-16 xl:py-19">
+          <div className="mx-auto px-8 xl:max-w-330.5!">
+            <div className="flex flex-col gap-10 lg:gap-16">
+              <div className="flex flex-col items-center gap-y-5 text-center">
                 <Heading>
                   <RichText>{home.agency_services.title}</RichText>
                 </Heading>
-                <p className="subtitle">{home.agency_services.content}</p>
+                <p className="text-text mx-auto text-lg lg:w-7/12">
+                  {home.agency_services.content}
+                </p>
               </div>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {home.agency_services.items.map((service) => (
@@ -117,9 +123,7 @@ export default async function HomePage() {
                   >
                     <h3 className="text-h5 mb-3">{service.title}</h3>
                     <p className="mb-5">{service.content}</p>
-                    <SmartLink className="link" href={service.link}>
-                      Explore service →
-                    </SmartLink>
+                    <SmartLink href={service.link}>Explore service →</SmartLink>
                   </article>
                 ))}
               </div>
@@ -139,14 +143,16 @@ export default async function HomePage() {
       )}
 
       {home.why_choose?.enable && (
-        <section className="section pt-0">
-          <div className="container">
-            <div className="section-container">
-              <div className="section-intro centralize">
+        <section className="relative py-16 pt-0 xl:py-19">
+          <div className="mx-auto px-8 xl:max-w-330.5!">
+            <div className="flex flex-col gap-10 lg:gap-16">
+              <div className="flex flex-col items-center gap-y-5 text-center">
                 <Heading>
                   <RichText>{home.why_choose.title}</RichText>
                 </Heading>
-                <p className="subtitle">{home.why_choose.content}</p>
+                <p className="text-text mx-auto text-lg lg:w-7/12">
+                  {home.why_choose.content}
+                </p>
               </div>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {home.why_choose.items.map((item) => (
@@ -164,16 +170,18 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section className="section pt-30 xl:pt-37">
-        <div className="container">
-          <div className="section-container">
-            <div className="section-intro centralize">
+      <section className="relative py-16 pt-30 xl:py-19 xl:pt-37">
+        <div className="mx-auto px-8 xl:max-w-330.5!">
+          <div className="flex flex-col gap-10 lg:gap-16">
+            <div className="flex flex-col items-center gap-y-5 text-center">
               <Heading>
                 <RichText>{home.main_features.title}</RichText>
               </Heading>
-              <p className="subtitle">{home.main_features.content}</p>
+              <p className="text-text mx-auto text-lg lg:w-7/12">
+                {home.main_features.content}
+              </p>
             </div>
-            <div className="section-content grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mb-0 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
               {home.main_features.items.map((item) => (
                 <div
                   className="border-border bg-body flex items-center justify-center gap-x-2 rounded-full border px-4 py-2.5 text-center"
@@ -191,14 +199,16 @@ export default async function HomePage() {
       </section>
 
       {home.value_props.enable && (
-        <section className="section relative overflow-hidden">
-          <div className="container">
-            <div className="section-container">
-              <div className="section-intro centralize">
+        <section className="relative overflow-hidden py-16 xl:py-19">
+          <div className="mx-auto px-8 xl:max-w-330.5!">
+            <div className="flex flex-col gap-10 lg:gap-16">
+              <div className="flex flex-col items-center gap-y-5 text-center">
                 <Heading>
                   <RichText>{home.value_props.title}</RichText>
                 </Heading>
-                <p className="subtitle">{home.value_props.content}</p>
+                <p className="text-text mx-auto text-lg lg:w-7/12">
+                  {home.value_props.content}
+                </p>
               </div>
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {home.value_props.items.map((item) => (
@@ -222,14 +232,16 @@ export default async function HomePage() {
       )}
 
       {home.our_features.enable && (
-        <section className="section">
-          <div className="container">
-            <div className="section-container">
-              <div className="section-intro centralize">
+        <section className="relative py-16 xl:py-19">
+          <div className="mx-auto px-8 xl:max-w-330.5!">
+            <div className="flex flex-col gap-10 lg:gap-16">
+              <div className="flex flex-col items-center gap-y-5 text-center">
                 <Heading>
                   <RichText>{home.our_features.title}</RichText>
                 </Heading>
-                <p className="subtitle">{home.our_features.content}</p>
+                <p className="text-text mx-auto text-lg lg:w-7/12">
+                  {home.our_features.content}
+                </p>
               </div>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {home.our_features.items.map((item) => (
@@ -254,15 +266,15 @@ export default async function HomePage() {
       <CampaignShowcase data={showcaseData} />
 
       {home.testimonial_quote.enable && (
-        <section className="section overflow-hidden">
-          <div className="container">
-            <div className="section-container">
-              <div className="section-intro centralize">
+        <section className="relative overflow-hidden py-16 xl:py-19">
+          <div className="mx-auto px-8 xl:max-w-330.5!">
+            <div className="flex flex-col gap-10 lg:gap-16">
+              <div className="flex flex-col items-center gap-y-5 text-center">
                 <Heading>
                   <RichText>{home.testimonial_quote.title}</RichText>
                 </Heading>
               </div>
-              <div className="section-content">
+              <div className="mb-0">
                 <hr className="h-px border-0 bg-linear-to-r from-transparent from-5% via-white/40 to-transparent to-95%" />
                 <blockquote className="border-text/20 text-h6 text-text-dark relative mx-auto max-w-220 border-x p-6 text-center xl:p-10 xl:px-15">
                   “{home.testimonial_quote.quote}”
@@ -276,9 +288,9 @@ export default async function HomePage() {
 
       <TrustedBrands data={brands.data} />
       {home.single_testimonial.enable && (
-        <section className="section relative max-lg:overflow-hidden">
-          <div className="container">
-            <div className="section-container grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+        <section className="relative py-16 max-lg:overflow-hidden xl:py-19">
+          <div className="mx-auto px-8 xl:max-w-330.5!">
+            <div className="grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr]">
               <div className="flex flex-col gap-5">
                 {home.single_testimonial.stats.map((stat) => (
                   <div
@@ -317,10 +329,10 @@ export default async function HomePage() {
       <Story data={ourStory.data} />
 
       {/* {home.integrations.enable && (
-        <section className="section">
-          <div className="container-sm">
-            <div className="section-container">
-              <div className="section-intro centralize">
+        <section className="relative py-16 xl:py-19">
+          <div className="mx-auto px-8 xl:max-w-5xl!">
+            <div className="flex flex-col gap-10 lg:gap-16">
+              <div className="flex flex-col items-center gap-y-5 text-center">
                 <Heading>
                   <RichText>{home.integrations.title}</RichText>
                 </Heading>
@@ -345,15 +357,15 @@ export default async function HomePage() {
       )} */}
 
       {/* {home.lead_generation.enable && (
-        <section className="section">
-          <div className="container-sm">
-            <div className="section-container pb-20">
-              <div className="section-intro centralize">
-                <h2 className="title hasHighlight">
+        <section className="relative py-16 xl:py-19">
+          <div className="mx-auto px-8 xl:max-w-5xl!">
+            <div className="flex flex-col gap-10 pb-20 lg:gap-16">
+              <div className="flex flex-col items-center gap-y-5 text-center">
+                <h2 className="mx-auto mb-2 text-h3 lg:w-10/12 lg:text-h2 [&_strong]:text-primary">
                   <RichText>{home.lead_generation.title}</RichText>
                 </h2>
               </div>
-              <div className="section-content flex flex-col-reverse gap-y-10 lg:flex-row lg:gap-x-20">
+              <div className="mb-0 flex flex-col-reverse gap-y-10 lg:flex-row lg:gap-x-20">
                 <div className="lg:w-6/12">
                   <h3 className="text-h5-sm mb-7 font-bold">
                     {home.lead_generation.subtitle}
@@ -382,17 +394,20 @@ export default async function HomePage() {
       )} */}
 
       {home.pricing.enable && (
-        <section className="section-box my-0 bg-transparent" id="pricing">
-          <div className="container">
-            <div className="section-container">
-              <div className="section-intro centralize">
-                <h2 className="title hasHighlight">
+        <section
+          className="relative my-0 rounded-[36px] bg-transparent py-16 lg:rounded-[80px] xl:py-38"
+          id="pricing"
+        >
+          <div className="mx-auto px-8 xl:max-w-330.5!">
+            <div className="flex flex-col gap-10 lg:gap-16">
+              <div className="flex flex-col items-center gap-y-5 text-center">
+                <h2 className="text-h3 lg:text-h2 [&_strong]:text-primary mx-auto mb-2 lg:w-10/12">
                   <RichText>{home.pricing.title}</RichText>
                 </h2>
                 <p>{home.pricing.content}</p>
               </div>
-              <div className="section-content">
-                <div className="pricing-container">
+              <div className="mb-0">
+                <div>
                   <PricingPlans
                     plans={pricing.data.plans}
                     labels={pricing.data.toggler}
@@ -405,11 +420,11 @@ export default async function HomePage() {
       )}
 
       {latestPosts.length > 0 && (
-        <section className="section">
-          <div className="container">
-            <div className="section-intro centralize">
+        <section className="relative py-16 xl:py-19">
+          <div className="mx-auto px-8 xl:max-w-330.5!">
+            <div className="flex flex-col items-center gap-y-5 text-center">
               <Heading>Latest insights and updates</Heading>
-              <p className="subtitle">
+              <p className="text-text mx-auto text-lg lg:w-7/12">
                 Ideas and practical guidance from the Digital Solution team.
               </p>
             </div>
@@ -433,15 +448,16 @@ export default async function HomePage() {
                       </Link>
                     </h3>
                     <p className="mb-5">{post.data.description}</p>
-                    <Link className="link" href={`/blog/${post.id}`}>
-                      Read article →
-                    </Link>
+                    <Link href={`/blog/${post.id}`}>Read article →</Link>
                   </div>
                 </article>
               ))}
             </div>
             <div className="mt-8 text-center">
-              <Link className="btn btn-outline" href="/blog">
+              <Link
+                className="border-text text-text-light hover:border-primary hover:bg-primary inline-block cursor-pointer rounded-full border-[1.5px] bg-transparent px-8 py-3 font-normal capitalize transition-all duration-300 select-none hover:text-white hover:shadow-[0_0_15px_var(--color-primary)]"
+                href="/blog"
+              >
                 View all insights
               </Link>
             </div>

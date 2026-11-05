@@ -34,8 +34,8 @@ export default async function CareerOpening({ params }) {
 
   return (
     <>
-      <section className="section-ph">
-        <div className="container">
+      <section className="relative py-30 lg:pt-40 lg:pb-37 xl:pt-50">
+        <div className="mx-auto w-full px-8 xl:max-w-[1322px]">
           <div className="mx-auto max-w-4xl text-center">
             {job.data.banner_image && (
               <img
@@ -44,14 +44,16 @@ export default async function CareerOpening({ params }) {
                 alt=""
               />
             )}
-            <h1 className="hasHighlight mb-5">{job.data.title}</h1>
+            <h1 className="[&_strong]:text-primary mb-5">{job.data.title}</h1>
             <p>{job.data.description}</p>
           </div>
         </div>
       </section>
-      <section className="section pt-0">
-        <div className="container grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <Markdown>{job.body}</Markdown>
+      <section className="relative pt-0 pb-16 xl:pb-19">
+        <div className="mx-auto grid w-full gap-10 px-8 lg:grid-cols-[minmax(0,1fr)_20rem] xl:max-w-[1322px]">
+          <Markdown className="prose-headings:text-text-dark">
+            {job.body}
+          </Markdown>
           <aside className="border-border bg-light/60 h-fit rounded-2xl border p-6">
             <h2 className="text-h5 mb-5">Role details</h2>
             <dl className="space-y-4">
@@ -63,7 +65,7 @@ export default async function CareerOpening({ params }) {
               ))}
             </dl>
             <Link
-              className="btn btn-primary mt-7 w-full text-center"
+              className="from-primary-light to-primary mt-7 inline-block w-full cursor-pointer rounded-full bg-linear-to-t px-8 py-3 text-center font-normal text-[white] capitalize transition select-none hover:shadow-[0_0_20px_var(--color-primary-light)] hover:brightness-125"
               href="/contact"
             >
               Apply now

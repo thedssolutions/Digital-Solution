@@ -61,7 +61,7 @@ export default function LeadGenerationForm({ image }) {
             name="name"
             autoComplete="name"
             placeholder="Name"
-            className="form-input mb-5 w-full"
+            className="mb-5 w-full rounded-full border border-border bg-light px-7 py-5 text-text-light placeholder:text-text-dark focus:border-primary focus:ring-0"
             required
             disabled={sending}
           />
@@ -70,14 +70,14 @@ export default function LeadGenerationForm({ image }) {
             name="email"
             autoComplete="email"
             placeholder="Email Address"
-            className="form-input mb-5 w-full"
+            className="mb-5 w-full rounded-full border border-border bg-light px-7 py-5 text-text-light placeholder:text-text-dark focus:border-primary focus:ring-0"
             required
             disabled={sending}
           />
           <button
             type="submit"
             id="lead-submit"
-            className="btn btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full cursor-pointer rounded-full bg-gradient-to-b from-primary-light to-primary px-8 py-3 font-medium text-[#fff] capitalize transition hover:brightness-125 hover:shadow-[0_0_20px_var(--color-primary-light)] disabled:cursor-not-allowed disabled:opacity-60"
             disabled={sending}
           >
             {sending ? "Submitting…" : "Get Free Checklist"}
