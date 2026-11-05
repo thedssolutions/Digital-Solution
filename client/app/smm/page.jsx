@@ -1,6 +1,7 @@
 import Link from "next/link";
 import config from "@/config/config.json";
 import { CampaignShowcase } from "@/components/Sections";
+import HeroBackdrop from "@/components/HeroBackdrop";
 import { showcaseData } from "@/lib/homeMarqueeData";
 
 export const metadata = {
@@ -58,6 +59,7 @@ export default function SmmPage() {
   return (
     <main className="smm-page">
       <section className="smm-hero">
+        <HeroBackdrop />
         <div className="container smm-hero-inner">
           <div className="smm-hero-copy">
             <span className="smm-kicker"><i aria-hidden="true" /> SOCIAL MEDIA GROWTH</span>

@@ -1,5 +1,6 @@
 import { getContent } from "@/lib/nextContent";
 import { showcaseData } from "@/lib/homeMarqueeData";
+import HeroBackdrop from "@/components/HeroBackdrop";
 
 export async function generateMetadata() {
   const { data } = await getContent("case-study", "-index");
@@ -44,8 +45,10 @@ export default async function PortfolioPage() {
   const projects = showcaseData.rows.flat().slice(0, projectDetails.length);
 
   return (
-    <main className="min-h-screen bg-[var(--ds-bg)] text-[var(--ds-text)]">
-      <div className="mx-auto max-w-7xl px-4 pb-16 pt-24 sm:px-6 sm:pt-28 lg:px-8">
+    <main className="min-h-screen text-[var(--ds-text)]">
+      <section className="relative isolate overflow-hidden">
+        <HeroBackdrop />
+        <div className="mx-auto max-w-7xl px-4 pb-4 pt-24 sm:px-6 sm:pt-28 lg:px-8">
         <nav aria-label="Breadcrumb" className="mb-10 flex items-center justify-center gap-2 text-sm font-medium text-text-light">
           <a href="/" className="text-primary transition hover:underline">Home</a>
           <span aria-hidden="true">/</span>
@@ -63,7 +66,10 @@ export default async function PortfolioPage() {
             Real campaigns designed, published, and automated for top-tier Indian brands. Explore our aesthetic layout catalogs below.
           </p>
         </header>
+        </div>
+      </section>
 
+      <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <section aria-label="Portfolio results" className="mb-9 grid grid-cols-2 gap-3 sm:mb-12 sm:gap-5 lg:grid-cols-4">
           {galleryStats.map((stat) => (
             <article key={stat.label} className={`flex min-h-32 flex-col items-center justify-center rounded-2xl border px-3 py-5 text-center shadow-sm sm:min-h-40 sm:rounded-3xl ${stat.color}`}>

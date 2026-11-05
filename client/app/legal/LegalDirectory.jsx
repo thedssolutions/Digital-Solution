@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import HeroBackdrop from "@/components/HeroBackdrop";
 import { legalCategories, legalServices, legalTopics } from "@/lib/legalContent";
 
 export default function LegalDirectory() {
@@ -20,6 +21,7 @@ export default function LegalDirectory() {
   return (
     <>
       <section className="legal-hero">
+        <HeroBackdrop />
         <div className="container legal-hero-inner">
           <div className="legal-hero-copy">
             <span className="legal-kicker"><i aria-hidden="true" /> BUSINESS LEGAL SUPPORT</span>

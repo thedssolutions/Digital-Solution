@@ -15,6 +15,7 @@ import industryRoutes from "./routes/industries.js";
 import { migrateLegacyContent } from "./migrateLegacyContent.js";
 import markdownContentRoutes from "./routes/markdownContent.js";
 import footerRoutes from "./routes/footer.js";
+import pageSectionRoutes from "./routes/pageSections.js";
 
 const app = express();
 const origins = (process.env.ALLOWED_ORIGINS ?? "http://localhost:3000,http://localhost:3001").split(",").map((value) => value.trim());
@@ -29,6 +30,7 @@ app.use("/api/services", serviceRoutes);
 app.use("/api/industries", industryRoutes);
 app.use("/api/content", markdownContentRoutes);
 app.use("/api/footer", footerRoutes);
+app.use("/api/page-sections", pageSectionRoutes);
 app.use("/api/blog", blogRoutes);
 app.use("/api/portfolio", portfolioRoutes);
 app.use("/api/testimonials", testimonialRoutes);

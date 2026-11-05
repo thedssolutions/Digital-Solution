@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { industries, industryCategories } from "@/lib/industries";
 import IndustriesDirectory from "./IndustriesDirectory";
+import HeroBackdrop from "@/components/HeroBackdrop";
 
 export const metadata = {
   title: "Industries We Serve",
@@ -11,6 +12,7 @@ export default function IndustriesPage() {
   return (
     <main className="industries-page">
       <section className="industries-hero">
+        <HeroBackdrop />
         <div className="container industries-hero-inner">
           <div className="industries-hero-copy">
             <span className="industries-kicker"><i aria-hidden="true" /> INDUSTRY-SPECIFIC GROWTH</span>

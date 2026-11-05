@@ -1,12 +1,10 @@
-import Link from "next/link";
 import Script from "next/script";
 import config from "@/config/config.json";
-import menu from "@/config/menu.json";
-import social from "@/config/social.json";
 import theme from "@/config/theme.json";
-import { FaInstagram, FaYoutube } from "react-icons/fa";
-import { marked } from "marked";
 import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import FloatingSocials from "@/components/FloatingSocials";
+import ChatWidget from "@/components/ChatWidget";
 import "@/styles/main.css";
 
 const fontFamilies = Object.entries(theme.fonts.font_family)
@@ -31,106 +29,6 @@ export const metadata = {
     images: [config.metadata.meta_image],
   },
 };
-
-function Footer() {
-  const socialIcons = {
-    instagram: FaInstagram,
-    youtube: FaYoutube,
-  };
-  const columns = [
-    [menu.footer_col_1_title, menu.footer_primary],
-    [menu.footer_col_2_title, menu.footer_resource],
-    [menu.footer_col_3_title, menu.footer_legal],
-  ];
-
-  return (
-    <footer className="section relative overflow-hidden pb-0">
-      <div className="container pb-10">
-        <div className="flex flex-wrap gap-x-10 gap-y-10 lg:justify-between">
-          <div className="text-text mb-20 max-w-95 text-lg">
-            <Link className="inline-block rounded-md bg-white px-2 py-1" href="/">
-              <img
-                src={config.site.logo}
-                alt={config.site.logo_text}
-                width={190}
-                height={56}
-              />
-            </Link>
-            <p className="mt-6">{config.params.footer_tagline}</p>
-            <p className="mt-5 max-w-xs text-base">
-              203 Continental Tower, Sector 74, Industrial Area, Phase 8B,
-              Mohali, Punjab 160055
-            </p>
-            <p className="mt-3 text-sm">
-              Office hours: 9:00 AM–6:00 PM · Sunday off
-            </p>
-            <a
-              className="link mt-6 inline-block underline"
-              href={`mailto:${config.params.footer_email}`}
-            >
-              {config.params.footer_email}
-            </a>
-            <a
-              className="link mt-4 block"
-              href={`tel:${config.params.footer_phone}`}
-            >
-              {config.params.footer_phone}
-            </a>
-          </div>
-          {columns.map(([title, links]) => (
-            <div key={title}>
-              <h3 className="footer-label">{title}</h3>
-              <ul>
-                {links?.map((link) => (
-                  <li className="mb-5" key={`${link.name}-${link.url}`}>
-                    <Link href={link.url} className="footer-link">
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-      <hr className="h-px border-0 bg-linear-to-r from-transparent from-25% via-white/50 to-transparent to-75%" />
-      <div className="container py-7">
-        <div className="flex w-full flex-col justify-between gap-y-6 lg:flex-row lg:items-center">
-          <p
-            className="text-text text-base"
-            dangerouslySetInnerHTML={{
-              __html: marked.parseInline(config.params.copyright),
-            }}
-          />
-          <ul className="social-icons lg:ml-auto">
-            {social.main.map((item) => {
-              const Icon = socialIcons[item.name];
-              return (
-                <li key={item.name}>
-                  <a
-                    href={item.link}
-                    aria-label={item.name}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                  >
-                    {Icon ? <Icon className="inline-block" /> : item.name}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </div>
-      <div
-        className="absolute bottom-0 left-1/2 -z-10 size-280 -translate-x-1/2 translate-y-1/2 blur-2xl"
-        style={{
-          background:
-            "radial-gradient(circle, color-mix(in srgb, var(--color-primary) 30%, transparent) 0%, transparent 80%)",
-        }}
-      />
-    </footer>
-  );
-}
 
 export default function RootLayout({ children }) {
   const googleFont = fontFamilies
@@ -177,7 +75,9 @@ export default function RootLayout({ children }) {
         >
           {children}
         </main>
-        <Footer />
+        <SiteFooter />
+        <FloatingSocials />
+        <ChatWidget />
         <Script src="/scripts/main.js" strategy="afterInteractive" />
         <Script
           src="/scripts/animations.js"
