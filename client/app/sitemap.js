@@ -12,9 +12,9 @@ export default async function sitemap() {
   const routes = [
     "",
     "about",
-    ...aboutPages.map((page) => `about/${page.slug}`),
+    // ...aboutPages.map((page) => `about/${page.slug}`),
     "services",
-    ...services.map((service) => `services/${service.slug}`),
+    // ...services.map((service) => `services/${service.slug}`),
     "industries",
     "legal",
     "tools",

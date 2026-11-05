@@ -11,6 +11,8 @@ import blogRoutes from "./routes/blog.js";
 import portfolioRoutes from "./routes/portfolio.js";
 import testimonialRoutes from "./routes/testimonials.js";
 import AdminUser from "./models/AdminUser.js";
+import industryRoutes from "./routes/industries.js";
+import { migrateLegacyContent } from "./migrateLegacyContent.js";
 
 const app = express();
 const origins = (process.env.ALLOWED_ORIGINS ?? "http://localhost:3000,http://localhost:3001").split(",").map((value) => value.trim());
@@ -22,6 +24,7 @@ app.get("/api/health", (_req, res) => res.json({ ok: true, database: mongoose.co
 app.use("/api/auth", authRoutes);
 app.use("/api/pages", pageRoutes);
 app.use("/api/services", serviceRoutes);
+app.use("/api/industries", industryRoutes);
 app.use("/api/blog", blogRoutes);
 app.use("/api/portfolio", portfolioRoutes);
 app.use("/api/testimonials", testimonialRoutes);
@@ -42,4 +45,5 @@ if ((await AdminUser.countDocuments()) === 0 && process.env.ADMIN_EMAIL && proce
   });
   console.log("Initial owner account created with a one-way password hash.");
 }
+await migrateLegacyContent();
 app.listen(port, () => console.log(`CMS API listening on port ${port}`));
