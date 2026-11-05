@@ -27,8 +27,8 @@ export default function DigitalMarketingPage() {
         title="Digital marketing, connected to your goals"
         subtitle="Bring the right channels together around your audience, offer and business priorities."
       />
-      <section className="relative py-16 pt-0 xl:py-19 xl:pt-0">
-        <div className="mx-auto px-8 xl:max-w-330.5!">
+      <section className="section pt-0">
+        <div className="container">
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {marketingServices.map((service) => (
               <article
@@ -38,7 +38,7 @@ export default function DigitalMarketingPage() {
                 <h2 className="text-h5 mb-3">{service.title}</h2>
                 <p className="mb-5">{service.summary}</p>
                 <Link
-                  className="text-primary font-semibold hover:underline"
+                  className="link font-semibold"
                   href={`/services/${service.slug}`}
                 >
                   Learn more
@@ -47,10 +47,7 @@ export default function DigitalMarketingPage() {
             ))}
           </div>
           <div className="mt-10 text-center">
-            <Link
-              className="from-primary-light to-primary inline-block cursor-pointer rounded-full bg-linear-to-t px-8 py-3 font-normal text-[#fff] capitalize transition-all duration-300 select-none hover:shadow-[0_0_20px_var(--color-primary-light)] hover:brightness-125"
-              href="/contact"
-            >
+            <Link className="btn btn-primary" href="/contact">
               Plan your marketing
             </Link>
           </div>

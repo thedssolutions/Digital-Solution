@@ -96,7 +96,7 @@ function CheckoutDialog({ plan, yearly, onClose }) {
               required
               value={name}
               onChange={(event) => setName(event.target.value)}
-              className="border-border text-text-dark placeholder:text-text-light focus:border-primary focus:ring-primary/50 mt-1 w-full rounded-lg border bg-transparent px-4 py-3 focus:ring-2"
+              className="form-input border-border text-text-dark placeholder:text-text-light focus:border-primary focus:ring-primary/50 mt-1 w-full rounded-lg bg-transparent focus:ring"
               placeholder="John Doe"
               disabled={loading}
             />
@@ -109,7 +109,7 @@ function CheckoutDialog({ plan, yearly, onClose }) {
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="border-border text-text-dark placeholder:text-text-light focus:border-primary focus:ring-primary/50 mt-1 w-full rounded-lg border bg-transparent px-4 py-3 focus:ring-2"
+              className="form-input border-border text-text-dark placeholder:text-text-light focus:border-primary focus:ring-primary/50 mt-1 w-full rounded-lg bg-transparent focus:ring"
               placeholder="john@example.com"
               disabled={loading}
             />
@@ -122,7 +122,7 @@ function CheckoutDialog({ plan, yearly, onClose }) {
           <button
             type="submit"
             disabled={loading}
-            className="from-primary-light to-primary text-dark mt-6 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-linear-to-t px-8 py-3 font-normal capitalize transition-all duration-300 select-none hover:shadow-[0_0_20px_var(--color-primary-light)] hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-70"
+            className="btn btn-primary mt-6 flex w-full items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-70"
           >
             {loading ? "Processing…" : "Proceed to Payment"}
           </button>
@@ -138,37 +138,37 @@ export default function PricingPlans({ plans, labels }) {
 
   return (
     <>
-      <div
-        className="border-border bg-light mx-auto mb-10 flex w-fit items-center justify-center rounded-full border p-1.5"
-        role="group"
-        aria-label="Billing period"
-      >
-        <button
-          type="button"
-          onClick={() => setYearly(false)}
-          aria-pressed={!yearly}
-          className={`focus-visible:ring-primary rounded-full px-5 py-3 font-medium transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-offset-2 ${yearly ? "text-text-light hover:text-text-dark" : "bg-primary/10 text-primary shadow-sm"}`}
+      <div className="price-togger">
+        <input
+          type="checkbox"
+          data-pricing-toggle
+          id="pricing-toggle"
+          className="hidden"
+          checked={yearly}
+          onChange={(event) => setYearly(event.target.checked)}
+        />
+        <label
+          htmlFor="pricing-toggle"
+          className={`price-toggler-btn ${yearly ? "" : "active"}`}
         >
           {labels?.monthly_label ?? "Monthly"}
-        </button>
-        <button
-          type="button"
-          onClick={() => setYearly(true)}
-          aria-pressed={yearly}
-          className={`focus-visible:ring-primary rounded-full px-5 py-3 font-medium transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-offset-2 ${yearly ? "bg-primary/10 text-primary shadow-sm" : "text-text-light hover:text-text-dark"}`}
+        </label>
+        <label
+          htmlFor="pricing-toggle"
+          className={`price-toggler-btn ${yearly ? "active" : ""}`}
         >
           {labels?.yearly_label ?? "Yearly"}
-        </button>
+        </label>
       </div>
       <div className="relative z-10 grid gap-7 md:grid-cols-2 xl:grid-cols-3">
         {plans.map((plan) => (
           <article
-            className={`border-border relative rounded-3xl border px-7 py-10 text-left shadow-sm ${plan.is_featured ? "bg-primary/[0.04] dark:bg-primary/[0.08]" : "bg-light"}`}
+            className={`relative rounded-3xl px-7 py-10 text-left ${plan.is_featured ? "bg-light/50 overflow-hidden" : "bg-light/80"}`}
             key={plan.title}
           >
             {plan.is_featured && (
               <>
-                <div className="border-primary/20 bg-primary/10 text-primary absolute top-10 right-5 rounded-lg border px-3 py-1.5 text-xs font-semibold">
+                <div className="bg-primary/50 absolute top-10 right-5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white">
                   {plan.offer_text ?? "Most Popular"}
                 </div>
                 <div className="absolute right-0 bottom-0 -z-10 grid size-160 translate-x-1/2 translate-y-1/2 place-items-center">
@@ -176,14 +176,30 @@ export default function PricingPlans({ plans, labels }) {
                 </div>
               </>
             )}
-            <div
-              className="text-text-dark mb-10 flex min-h-12 items-baseline gap-1 leading-none font-semibold"
-              aria-live="polite"
-            >
-              <span className="text-h3">
-                ${yearly ? plan.yearly_price : plan.price}
+            <div className="price-tag relative mb-10 leading-none">
+              <span className="text-h3 text-text-dark font-semibold opacity-0">
+                I
               </span>
-              <span className="text-text text-sm font-normal">/ Per Month</span>
+              <span
+                className={`price-tag text-h3 text-text-dark absolute top-0 left-0 font-semibold ${yearly ? "inactive" : "active"}`}
+                data-price-tag-monthly
+                aria-hidden={yearly}
+              >
+                ${plan.price}
+                <span className="text-text ml-1 text-sm transition-all duration-300">
+                  / Per Month
+                </span>
+              </span>
+              <span
+                className={`price-tag text-h3 text-text-dark absolute top-0 left-0 font-semibold ${yearly ? "active" : "inactive"}`}
+                data-price-tag-yearly
+                aria-hidden={!yearly}
+              >
+                ${plan.yearly_price}
+                <span className="text-text ml-0.5 text-sm transition-all duration-300">
+                  / Per Month
+                </span>
+              </span>
             </div>
             <h2 className="text-h6 text-text-dark mb-5">{plan.title}</h2>
             <p className="text-text-dark">{plan.description}</p>
@@ -191,7 +207,7 @@ export default function PricingPlans({ plans, labels }) {
               <button
                 type="button"
                 onClick={() => setSelectedPlan(plan)}
-                className="from-primary-light to-primary text-dark my-10 block w-full cursor-pointer rounded-full bg-linear-to-t px-8 py-3 text-center font-normal capitalize transition-all duration-300 select-none hover:shadow-[0_0_20px_var(--color-primary-light)] hover:brightness-125"
+                className="btn btn-primary my-10 block w-full cursor-pointer text-center"
               >
                 {plan.button.label}
               </button>

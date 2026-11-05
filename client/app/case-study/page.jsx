@@ -28,8 +28,8 @@ export default async function CaseStudiesPage() {
         title={data.page_header.title}
         subtitle={data.page_header.content}
       />
-      <section className="relative py-16 pt-0 xl:py-19 xl:pt-0">
-        <div className="mx-auto grid gap-6 px-8 md:grid-cols-2 xl:max-w-330.5!">
+      <section className="section pt-0">
+        <div className="container grid gap-6 md:grid-cols-2">
           {studies.map((study) => (
             <article
               className="border-border bg-light/60 overflow-hidden rounded-2xl border"
@@ -57,10 +57,7 @@ export default async function CaseStudiesPage() {
                     </p>
                   ))}
                 </div>
-                <Link
-                  className="text-primary hover:underline"
-                  href={`/case-study/${study.id}`}
-                >
+                <Link className="link" href={`/case-study/${study.id}`}>
                   Read case study →
                 </Link>
               </div>

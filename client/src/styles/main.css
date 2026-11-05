@@ -17,6 +17,7 @@
 @layer components {
   @import "./animations.css";
   @import "./components.css";
+  @import "./navigation.css";
   @import "./buttons.css";
   @import "./funnel.css";
 }
@@ -57,6 +58,28 @@
   --ds-strong: #ffffff;
   --ds-muted: #a5b2c9;
 }
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text-dark);
+  background: color-mix(in srgb, var(--color-light) 86%, transparent);
+  cursor: pointer;
+  transition:
+    transform 0.25s,
+    background 0.25s;
+}
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+.theme-toggle:hover {
+  transform: rotate(-12deg) scale(1.06);
+  background: color-mix(in srgb, var(--color-primary) 14%, var(--color-light));
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -68,6 +91,19 @@
   }
 }
 
+.service-rotator {
+  display: inline-block;
+  color: var(--color-primary);
+  text-shadow: 0 8px 32px
+    color-mix(in srgb, var(--color-primary) 22%, transparent);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+.service-rotator.is-changing {
+  opacity: 0;
+  transform: translateY(0.25em);
+}
 
 /* Keep foreground contrast readable while the light palette is active. */
 :root:not(.dark) .text-white {

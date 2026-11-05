@@ -204,6 +204,11 @@
       }
     }
 
+    // Header scroll background handled in SiteHeader.jsx component
+    const header = document.querySelector(".header");
+    if (header) {
+      header.classList.remove("hide");
+    }
   }
 
   // Run immediately — scripts are at end of body, DOM is ready
@@ -215,17 +220,17 @@
 })();
 
 (() => {
-  const el = document.querySelector("[data-rotate]");
+  const el = document.querySelector(".service-rotator");
   if (!el) return;
   const values = (el.dataset.rotate || "").split("|").filter(Boolean);
   if (values.length < 2) return;
   let i = 0;
   window.setInterval(() => {
-    el.classList.add("translate-y-1", "opacity-0");
+    el.classList.add("is-changing");
     window.setTimeout(() => {
       i = (i + 1) % values.length;
       el.textContent = values[i];
-      el.classList.remove("translate-y-1", "opacity-0");
+      el.classList.remove("is-changing");
     }, 220);
   }, 2400);
 })();

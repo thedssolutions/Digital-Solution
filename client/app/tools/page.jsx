@@ -14,8 +14,8 @@ export default function ToolsPage() {
         title="Simple tools for everyday marketing"
         subtitle="Try these lightweight browser-based utilities to plan, check and measure your campaigns."
       />
-      <section className="relative py-16 pt-0 xl:py-19 xl:pt-0">
-        <div className="mx-auto px-8 xl:max-w-330.5!">
+      <section className="section pt-0">
+        <div className="container">
           <ToolsClient />
           <p className="text-text-light mt-8 text-center text-sm">
             Your entries are processed in this page and are not submitted to DS

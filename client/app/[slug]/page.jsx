@@ -31,10 +31,10 @@ export default async function ContentPage({ params }) {
   return (
     <>
       <PageHeader title={page.data.title} subtitle={page.data.description} />
-      <section className="relative py-16 pt-0 xl:py-19 xl:pt-0">
-        <div className="mx-auto w-full max-w-[1322px] px-4 sm:px-8">
-          <div className="flex justify-center">
-            <div className="w-full lg:w-10/12">
+      <section className="section pt-0">
+        <div className="container">
+          <div className="row justify-center">
+            <div className="lg:col-10">
               <Markdown>{page.body}</Markdown>
             </div>
           </div>

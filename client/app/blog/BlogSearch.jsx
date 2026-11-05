@@ -54,7 +54,7 @@ export default function BlogSearch({ posts, featuredPostId }) {
           <path d="m16 16 4 4" />
         </svg>
         <input
-          className="text-text-dark placeholder:text-text-light min-w-0 flex-1 border-0 bg-transparent p-0 outline-none focus:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="text-text-dark placeholder:text-text-light min-w-0 flex-1 border-0 bg-transparent p-0 outline-none focus:ring-0"
           id="blog-search"
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search articles, topics, or keywords..."
@@ -63,8 +63,7 @@ export default function BlogSearch({ posts, featuredPostId }) {
         />
         {query && (
           <button
-            className="shrink-0 rounded-sm text-sm font-semibold text-text-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:text-primary"
-            aria-label="Clear search"
+            className="text-primary shrink-0 text-sm font-semibold"
             onClick={() => setQuery("")}
             type="button"
           >
@@ -95,7 +94,7 @@ export default function BlogSearch({ posts, featuredPostId }) {
                 />
               </Link>
               <div className="p-6">
-                <p className="mb-3 text-xs font-bold tracking-wide text-text-dark uppercase dark:text-primary">
+                <p className="text-primary mb-3 text-xs font-bold tracking-wide uppercase">
                   {post.data.tag ?? post.data.categories?.[0] ?? "Insights"}
                 </p>
                 <p className="text-text-light mb-3 text-sm">
@@ -107,7 +106,7 @@ export default function BlogSearch({ posts, featuredPostId }) {
                 </h3>
                 <p className="mb-5">{post.data.description}</p>
                 <Link
-                  className="text-sm font-bold text-text-dark hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:text-primary"
+                  className="text-primary text-sm font-bold"
                   href={`/blog/${post.id}`}
                 >
                   Read article <span aria-hidden="true">→</span>

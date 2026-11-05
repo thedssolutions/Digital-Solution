@@ -23,8 +23,8 @@ export default async function CareersPage() {
     <>
       <PageHeader title={data.page_header.title} />
       {data.gallery?.enable && (
-        <section className="relative pt-0 pb-16 xl:pb-19">
-          <div className="mx-auto grid w-full gap-4 px-8 sm:grid-cols-2 lg:grid-cols-4 xl:max-w-[1322px]">
+        <section className="section pt-0">
+          <div className="container grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {data.gallery.items.map((image) => (
               <img
                 className="h-full min-h-60 w-full rounded-2xl object-cover"
@@ -37,15 +37,11 @@ export default async function CareersPage() {
         </section>
       )}
       {data.what_we_offer?.enable && (
-        <section className="relative py-16 xl:py-19">
-          <div className="mx-auto w-full px-8 xl:max-w-[1322px]">
-            <div className="flex flex-col items-center gap-y-5 text-center">
-              <h2 className="text-h3 lg:text-h2 mx-auto mb-2 lg:col-10">
-                {data.what_we_offer.title}
-              </h2>
-              <p className="text-text mx-auto text-lg lg:col-7">
-                {data.what_we_offer.subtitle}
-              </p>
+        <section className="section">
+          <div className="container">
+            <div className="section-intro centralize">
+              <h2 className="title">{data.what_we_offer.title}</h2>
+              <p className="subtitle">{data.what_we_offer.subtitle}</p>
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {data.what_we_offer.offers.map((offer) => (
@@ -67,12 +63,10 @@ export default async function CareersPage() {
         </section>
       )}
       {data.open_positions?.enable !== false && (
-        <section className="relative py-16 xl:py-19">
-          <div className="mx-auto w-full px-8 xl:max-w-[1322px]">
-            <div className="flex flex-col items-center gap-y-5 text-center">
-              <h2 className="text-h3 lg:text-h2 mx-auto mb-2 lg:col-10">
-                Open Positions
-              </h2>
+        <section className="section">
+          <div className="container">
+            <div className="section-intro centralize">
+              <h2 className="title">Open Positions</h2>
             </div>
             <div className="mx-auto max-w-4xl space-y-4">
               {jobs.map((job) => (

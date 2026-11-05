@@ -6,6 +6,10 @@ import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import authRoutes from "./routes/auth.js";
 import pageRoutes from "./routes/pages.js";
+import serviceRoutes from "./routes/services.js";
+import blogRoutes from "./routes/blog.js";
+import portfolioRoutes from "./routes/portfolio.js";
+import testimonialRoutes from "./routes/testimonials.js";
 import AdminUser from "./models/AdminUser.js";
 
 const app = express();
@@ -17,6 +21,10 @@ app.use(express.json({ limit: "1mb" }));
 app.get("/api/health", (_req, res) => res.json({ ok: true, database: mongoose.connection.readyState === 1 ? "connected" : "disconnected" }));
 app.use("/api/auth", authRoutes);
 app.use("/api/pages", pageRoutes);
+app.use("/api/services", serviceRoutes);
+app.use("/api/blog", blogRoutes);
+app.use("/api/portfolio", portfolioRoutes);
+app.use("/api/testimonials", testimonialRoutes);
 app.use((error, _req, res, _next) => { console.error(error.message); res.status(500).json({ error: "Request failed." }); });
 
 const port = Number(process.env.PORT ?? 4000);

@@ -153,10 +153,7 @@ export default function ToolsClient() {
             onChange={(event) => setCampaign(event.target.value)}
             placeholder="spring_launch"
           />
-          <button
-            className="from-primary-light to-primary inline-block w-full cursor-pointer rounded-full bg-linear-to-t px-8 py-3 font-normal text-[#fff] capitalize transition-all duration-300 select-none hover:shadow-[0_0_20px_var(--color-primary-light)] hover:brightness-125"
-            type="submit"
-          >
+          <button className="btn btn-primary w-full" type="submit">
             Build tracking link
           </button>
         </form>
@@ -181,7 +178,7 @@ export default function ToolsClient() {
               value={utmUrl}
             />
             <button
-              className="text-primary mt-2 text-sm font-semibold hover:underline"
+              className="link mt-2 text-sm font-semibold"
               type="button"
               onClick={copyUtmUrl}
             >

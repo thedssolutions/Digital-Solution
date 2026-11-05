@@ -23,8 +23,8 @@ export default async function IntegrationsPage() {
         title={data.page_header.title}
         subtitle={data.page_header.subtitle}
       />
-      <section className="relative py-16 pt-0 xl:py-19 xl:pt-0">
-        <div className="mx-auto px-8 xl:max-w-330.5!">
+      <section className="section pt-0">
+        <div className="container">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {data.integrations.items.map((integration) => (
               <article

@@ -25,8 +25,8 @@ export default async function AboutDetailPage({ params }) {
   return (
     <>
       <PageHeader title={page.title} subtitle={page.description} />
-      <section className="relative pt-0 pb-16 xl:pb-19">
-        <div className="mx-auto w-full px-8 xl:max-w-[1322px]">
+      <section className="section pt-0">
+        <div className="container">
           <div className="mx-auto max-w-4xl">
             <h2 className="text-h3 mb-8">What you can expect</h2>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -47,10 +47,7 @@ export default async function AboutDetailPage({ params }) {
               informs the work, while our team brings the right marketing,
               design and development skills to move it forward.
             </p>
-            <Link
-              className="from-primary-light to-primary mt-5 inline-block cursor-pointer rounded-full bg-linear-to-t px-8 py-3 font-normal text-[white] capitalize transition select-none hover:shadow-[0_0_20px_var(--color-primary-light)] hover:brightness-125"
-              href="/contact"
-            >
+            <Link className="btn btn-primary mt-5" href="/contact">
               Meet the team
             </Link>
           </div>

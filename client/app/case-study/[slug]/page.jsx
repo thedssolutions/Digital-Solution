@@ -32,10 +32,10 @@ export default async function CaseStudy({ params }) {
 
   return (
     <>
-      <section className="relative py-30 lg:pt-40 lg:pb-37 xl:pt-50">
-        <div className="mx-auto px-8 text-center xl:max-w-330.5!">
+      <section className="section-ph">
+        <div className="container text-center">
           <p className="text-primary mb-4">{data.badge}</p>
-          <h1 className="[&_strong]:text-primary mx-auto mb-6 max-w-4xl">
+          <h1 className="hasHighlight mx-auto mb-6 max-w-4xl">
             <RichText>{data.title}</RichText>
           </h1>
           {data.description && (
@@ -61,8 +61,8 @@ export default async function CaseStudy({ params }) {
           </div>
         </div>
       </section>
-      <section className="relative py-16 pt-0 xl:py-19 xl:pt-0">
-        <div className="mx-auto max-w-4xl space-y-12 px-8 xl:max-w-330.5!">
+      <section className="section pt-0">
+        <div className="container mx-auto max-w-4xl space-y-12">
           {data.overview && (
             <article className="grid items-center gap-8 md:grid-cols-2">
               <div>
