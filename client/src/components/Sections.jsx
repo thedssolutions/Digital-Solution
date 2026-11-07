@@ -6,10 +6,10 @@ export function BusinessNeeds({ data }) {
   if (!data.enable) return null;
 
   return (
-    <section className="section bg-body relative isolate overflow-hidden py-24 dark:bg-[#0d0e1a]">
+    <section className="business-needs-section section bg-body relative isolate overflow-hidden dark:bg-[#0d0e1a]">
       <div className="container">
         <div className="section-container">
-          <div className="section-intro centralize mb-16">
+          <div className="section-intro centralize mb-2">
             <span className="badge">Success Strategy</span>
             <h2 className="title hasHighlight">
               <RichText>{data.title}</RichText>
@@ -38,7 +38,7 @@ export function BusinessNeeds({ data }) {
 
                   {/* Step Info - Center */}
                   <div className="funnel-center-group">
-                    <span className="text-primary mb-2 text-[10px] font-black tracking-[0.2em] uppercase opacity-80">
+                    <span className="funnel-step-label mb-2 text-[10px] font-black tracking-[0.2em] uppercase">
                       Step {item.number}
                     </span>
                     <h3 className="funnel-title">{item.title}</h3>
@@ -67,7 +67,7 @@ export function Comparison({ data }) {
   if (!data.enable) return null;
 
   return (
-    <section className="section relative isolate overflow-x-hidden">
+    <section className="comparison-section section relative isolate overflow-x-hidden">
       <div className="container">
         <div className="section-container">
           <div className="section-intro centralize">
@@ -108,7 +108,7 @@ export function Comparison({ data }) {
                     </div>
                   </div>
                   <div className="absolute inset-0 -z-10 hidden items-center xl:flex">
-                    <div className="border-border w-full border-t border-dashed" />
+                    <div className="comparison-row-divider w-full border-t border-dashed" />
                   </div>
                 </div>
               ))}

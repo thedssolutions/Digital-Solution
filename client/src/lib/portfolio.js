@@ -11,7 +11,7 @@ export const getPortfolioProjects = cache(
 
     const response = await fetch(`${apiUrl}/portfolio`, {
       headers: { Accept: "application/json" },
-      cache: "no-store",
+      next: { revalidate: 300 },
       signal: AbortSignal.timeout(5000),
     });
     if (!response.ok)

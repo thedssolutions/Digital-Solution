@@ -7,7 +7,11 @@ export default function HeroBackdrop() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 h-full w-full overflow-hidden"
       >
-        <canvas className="heroSporeCanvas w-full opacity-70" />
+        <canvas
+          className="heroSporeCanvas w-full opacity-70"
+          width={2000}
+          height={2000}
+        />
       </div>
       <div
         aria-hidden="true"

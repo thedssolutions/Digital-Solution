@@ -15,7 +15,7 @@ export default async function SmmPage() {
   const [{ config }, sections, showcase] = await Promise.all([
     getSiteSettings(),
     getPageSections("smm"),
-    getPortfolioShowcase(),
+    getPortfolioShowcase(2),
   ]);
   const plansSection = sections.find(
     (section) => section.sectionKey === "plans",
@@ -52,18 +52,21 @@ export default async function SmmPage() {
   );
   const heroVisuals = [
     {
-      image: "/images/showcase/card_4.svg",
-      label: "Fashion campaign",
+      image:
+        "https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=800&q=80",
+      label: "Social media campaign",
       position: "one",
     },
     {
-      image: "/images/showcase/card_7.svg",
-      label: "Education campaign",
+      image:
+        "https://images.unsplash.com/photo-1611262588024-d12430b98920?auto=format&fit=crop&w=800&q=80",
+      label: "Social content strategy",
       position: "two",
     },
     {
-      image: "/images/showcase/card_12.svg",
-      label: "Wellness campaign",
+      image:
+        "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=800&q=80",
+      label: "Brand creative",
       position: "three",
     },
   ];

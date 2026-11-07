@@ -15,7 +15,6 @@ export function sporeCanvas(
   // Reduce particle count on mobile devices
   if (window.innerWidth < 768) {
     particleCount = particleCount > 40 ? 20 : particleCount;
-    canvasSize = canvasSize > 1000 ? 1000 : canvasSize;
   }
 
   const canvasElements = document.querySelectorAll(targetElementClassName);

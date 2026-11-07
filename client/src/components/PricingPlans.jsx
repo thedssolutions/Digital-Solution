@@ -61,7 +61,7 @@ function CheckoutDialog({ plan, yearly, onClose }) {
         <button
           type="button"
           onClick={onClose}
-          className="text-text-light hover:text-text-dark absolute top-4 right-4"
+          className="home-dialog-close text-text-light hover:text-text-dark absolute top-4 right-4"
           aria-label="Close"
         >
           <svg

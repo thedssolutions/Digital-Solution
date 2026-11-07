@@ -215,7 +215,7 @@ export default function InstagramCarousel({ items }) {
                       type="button"
                       onClick={() => setMuted((m) => !m)}
                       aria-label={muted ? "Turn sound on" : "Mute"}
-                      className="absolute top-3 right-3 z-10 grid size-8 place-items-center rounded-full bg-black/45 text-on-accent backdrop-blur"
+                      className="home-carousel-control absolute top-3 right-3 z-10 grid size-8 place-items-center rounded-full bg-black/45 text-on-accent backdrop-blur"
                     >
                       {muted ? (
                         <FaVolumeMute className="size-3.5" />
@@ -235,7 +235,7 @@ export default function InstagramCarousel({ items }) {
                         type="button"
                         aria-label={`Play ${item.title}`}
                         onClick={() => setEmbedOpen(true)}
-                        className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/60 bg-white/25 text-on-accent backdrop-blur transition hover:scale-110"
+                        className="home-carousel-control absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/60 bg-white/25 text-on-accent backdrop-blur transition hover:scale-110"
                       >
                         <FaPlay className="ml-1 size-5" />
                       </button>
@@ -245,7 +245,7 @@ export default function InstagramCarousel({ items }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Open ${item.title} on Instagram`}
-                        className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/60 bg-white/25 text-on-accent backdrop-blur transition hover:scale-110"
+                        className="home-carousel-control absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/60 bg-white/25 text-on-accent backdrop-blur transition hover:scale-110"
                       >
                         <FaPlay className="ml-1 size-5" />
                       </a>
@@ -310,7 +310,7 @@ export default function InstagramCarousel({ items }) {
                   type="button"
                   onClick={prev}
                   aria-label="Previous reel"
-                  className="border-border bg-body text-primary absolute top-1/2 left-[calc(50%-9.7rem)] z-30 grid size-9 -translate-y-1/2 place-items-center rounded-full border shadow-md transition hover:scale-110 sm:left-[calc(50%-10.7rem)]"
+                  className="home-carousel-control border-border bg-body text-primary absolute top-1/2 left-[calc(50%-9.7rem)] z-30 grid size-9 -translate-y-1/2 place-items-center rounded-full border shadow-md transition hover:scale-110 sm:left-[calc(50%-10.7rem)]"
                 >
                   <FaChevronLeft className="size-3" />
                 </button>
@@ -318,7 +318,7 @@ export default function InstagramCarousel({ items }) {
                   type="button"
                   onClick={next}
                   aria-label="Next reel"
-                  className="border-border bg-body text-primary absolute top-1/2 right-[calc(50%-9.7rem)] z-30 grid size-9 -translate-y-1/2 place-items-center rounded-full border shadow-md transition hover:scale-110 sm:right-[calc(50%-10.7rem)]"
+                  className="home-carousel-control border-border bg-body text-primary absolute top-1/2 right-[calc(50%-9.7rem)] z-30 grid size-9 -translate-y-1/2 place-items-center rounded-full border shadow-md transition hover:scale-110 sm:right-[calc(50%-10.7rem)]"
                 >
                   <FaChevronRight className="size-3" />
                 </button>
@@ -336,7 +336,7 @@ export default function InstagramCarousel({ items }) {
                     onClick={() => go(i)}
                     aria-label={`Go to reel ${i + 1}`}
                     aria-current={i === active}
-                    className={`h-1.5 rounded-full transition-all ${i === active ? "bg-primary w-5" : "bg-border w-1.5"}`}
+                    className={`home-carousel-dot h-1.5 rounded-full transition-all ${i === active ? "bg-primary w-5" : "bg-border w-1.5"}`}
                   />
                 ))}
               </div>

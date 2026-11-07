@@ -18,7 +18,7 @@ export default function VideoShowcase() {
       </video>
       <button
         id="soundToggle"
-        className="group bg-dark/40 absolute inset-0 grid cursor-pointer place-items-center shadow-lg transition-opacity duration-300"
+        className="home-video-toggle group bg-dark/40 absolute inset-0 grid cursor-pointer place-items-center shadow-lg transition-opacity duration-300"
         aria-label="Unmute video"
         type="button"
       >

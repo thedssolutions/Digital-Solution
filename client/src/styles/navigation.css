@@ -50,6 +50,47 @@
   }
 }
 
+.site-header-brand {
+  border: 1px solid color-mix(in srgb, var(--ds-primary) 16%, var(--ds-border));
+  background: color-mix(in srgb, var(--ds-surface) 94%, transparent);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--ds-strong) 10%, transparent);
+}
+.site-header-brand:hover {
+  border-color: color-mix(in srgb, var(--ds-primary) 36%, var(--ds-border));
+  background: var(--ds-surface);
+  box-shadow: 0 7px 20px color-mix(in srgb, var(--ds-primary) 16%, transparent);
+}
+.dark .site-header-brand,
+.dark .site-header-brand:hover {
+  border-color: rgb(255 255 255 / 90%);
+  background: #fff;
+  box-shadow: 0 5px 20px rgb(0 0 0 / 28%);
+}
+.site-header-nav {
+  border: 1px solid color-mix(in srgb, var(--ds-primary) 18%, var(--ds-border));
+  background: color-mix(in srgb, var(--ds-surface) 91%, transparent);
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--ds-strong) 10%, transparent);
+}
+.site-header-nav > .nav-item > .nav-link {
+  color: var(--ds-strong);
+}
+.site-header-nav > .nav-item > .nav-link:hover,
+.site-header-nav > .nav-item > .nav-link.active {
+  color: var(--ds-primary);
+}
+.dark .site-header-nav {
+  border-color: color-mix(in srgb, var(--ds-border) 84%, var(--ds-primary));
+  background: color-mix(in srgb, var(--ds-surface) 91%, transparent);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 22%);
+}
+.dark .site-header-nav > .nav-item > .nav-link {
+  color: var(--ds-text);
+}
+.dark .site-header-nav > .nav-item > .nav-link:hover,
+.dark .site-header-nav > .nav-item > .nav-link.active {
+  color: var(--ds-cyan);
+}
+
 .navbar-nav {
   @apply text-center lg:text-left;
 }

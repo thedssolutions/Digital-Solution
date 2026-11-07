@@ -1,8 +1,10 @@
+import { cache } from "react";
+
 function getServiceList(payload) {
   return Array.isArray(payload?.items) ? payload.items : null;
 }
 
-export async function getServices() {
+export const getServices = cache(async function getServices() {
   const apiUrl = process.env.NEXT_PUBLIC_CMS_API_URL?.replace(/\/+$/, "");
   if (!apiUrl) {
     throw new Error("NEXT_PUBLIC_CMS_API_URL is required to load services.");
@@ -10,7 +12,7 @@ export async function getServices() {
 
   const response = await fetch(`${apiUrl}/services`, {
     headers: { Accept: "application/json" },
-    cache: "no-store",
+    next: { revalidate: 300 },
     signal: AbortSignal.timeout(5000),
   });
   if (!response.ok) throw new Error(`Services API returned ${response.status}`);
@@ -24,4 +26,4 @@ export async function getServices() {
     );
   }
   return services;
-}
+});

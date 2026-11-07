@@ -24,7 +24,11 @@ export default async function ServicesPage() {
             </p>
           </div>
           <div className="absolute inset-0 -z-10 h-full w-full overflow-hidden">
-            <canvas className="heroSporeCanvas w-full opacity-70" />
+            <canvas
+              className="heroSporeCanvas w-full opacity-70"
+              width={2000}
+              height={2000}
+            />
           </div>
         </div>
         <div

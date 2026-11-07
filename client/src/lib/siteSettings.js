@@ -11,7 +11,7 @@ export const getSiteSettings = cache(async function getSiteSettings() {
 
   const response = await fetch(`${apiUrl}/site-settings`, {
     headers: { Accept: "application/json" },
-    cache: "no-store",
+    next: { revalidate: 300 },
     signal: AbortSignal.timeout(5000),
   });
   if (!response.ok)
@@ -39,7 +39,7 @@ export const getFooterSettings = cache(async function getFooterSettings() {
 
   const response = await fetch(`${apiUrl}/footer`, {
     headers: { Accept: "application/json" },
-    cache: "no-store",
+    next: { revalidate: 300 },
     signal: AbortSignal.timeout(5000),
   });
   if (!response.ok)

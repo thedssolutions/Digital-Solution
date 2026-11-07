@@ -13,7 +13,7 @@ export const getPageSections = cache(async function getPageSections(page) {
     `${apiUrl}/page-sections/${encodeURIComponent(page)}`,
     {
       headers: { Accept: "application/json" },
-      cache: "no-store",
+      next: { revalidate: 300 },
       signal: AbortSignal.timeout(5000),
     },
   );

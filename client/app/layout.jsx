@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { Suspense } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import FloatingSocials from "@/components/FloatingSocials";
@@ -60,15 +61,15 @@ export default async function RootLayout({ children }) {
         />
         <Script
           src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
         <Script
           src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
         <Script
           src="https://unpkg.com/lenis@1.3.17/dist/lenis.min.js"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
       </head>
       <body>
@@ -85,7 +86,9 @@ export default async function RootLayout({ children }) {
         >
           {children}
         </main>
-        <InstagramReels />
+        <Suspense fallback={null}>
+          <InstagramReels />
+        </Suspense>
         <SiteFooter
           config={config}
           menu={menu}

@@ -41,7 +41,11 @@ export function PageHeader({ title, subtitle }) {
           {subtitle && <p className="text-text-light">{subtitle}</p>}
         </div>
         <div className="absolute inset-0 -z-10 h-full w-full overflow-hidden">
-          <canvas className="heroSporeCanvas w-full opacity-70" />
+          <canvas
+            className="heroSporeCanvas w-full opacity-70"
+            width={2000}
+            height={2000}
+          />
         </div>
       </div>
       <div
@@ -87,7 +91,11 @@ export async function CallToAction() {
           }}
         />
         <div className="absolute top-1/2 -z-10 h-1/2 w-full -translate-y-1/2 overflow-hidden">
-          <canvas className="heroSporeCanvas w-full" />
+          <canvas
+            className="heroSporeCanvas w-full"
+            width={2000}
+            height={2000}
+          />
         </div>
       </div>
     </section>

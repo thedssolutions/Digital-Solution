@@ -98,6 +98,8 @@ export default function SiteHeader({ config, menu }) {
     };
   }, [isMenuOpen]);
 
+  const phoneLink = `tel:${config.params.footer_phone.replace(/[^\d+]/g, "")}`;
+
   return (
     <header
       className={`header z-50 w-full transition-all duration-300 ${config.settings.sticky_header ? "fixed top-0" : ""} ${isScrolled ? "header-scrolled py-2" : "py-5"}`}
@@ -106,7 +108,7 @@ export default function SiteHeader({ config, menu }) {
       <nav className="navbar relative z-30 container" aria-label="Primary">
         <div className="order-0 shrink-0">
           <Link
-            className="navbar-brand inline-flex rounded-lg bg-white/90 px-3 py-1.5 shadow-sm backdrop-blur-sm transition-all hover:bg-white"
+            className="site-header-brand navbar-brand inline-flex rounded-lg px-3 py-1.5 backdrop-blur-sm transition-all"
             href="/"
             aria-label={config.site.logo_text}
           >
@@ -120,7 +122,7 @@ export default function SiteHeader({ config, menu }) {
           </Link>
         </div>
 
-        <ul className="navbar-nav bg-light/90 lg:bg-dark/30 order-3 hidden w-full flex-col rounded-2xl px-6 py-6 backdrop-blur-lg lg:order-1 lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-x-0 lg:rounded-full lg:px-1 lg:py-0">
+        <ul className="site-header-nav navbar-nav bg-light/90 order-3 hidden w-full flex-col rounded-2xl px-6 py-6 backdrop-blur-lg lg:order-1 lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-x-0 lg:rounded-full lg:px-1 lg:py-0">
           {menu.main.map((item) => {
             const active = item.children?.some((child) =>
               isActive(child.url, pathname),
@@ -178,12 +180,13 @@ export default function SiteHeader({ config, menu }) {
         <div className="order-1 ml-auto flex items-center gap-3 lg:order-2 lg:ml-0">
           <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
           {config.navigation_button.enable && (
-            <Link
+            <a
               className="btn btn-primary hidden px-5 py-2 text-sm sm:inline-block"
-              href={config.navigation_button.link}
+              href={phoneLink}
+              aria-label={`Call ${config.params.footer_phone}`}
             >
               {config.navigation_button.label}
-            </Link>
+            </a>
           )}
         </div>
 

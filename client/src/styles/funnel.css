@@ -1,5 +1,43 @@
 .funnel-container {
-  @apply mx-auto flex w-full max-w-6xl flex-col items-center gap-2 py-10;
+  @apply mx-auto flex w-full max-w-6xl flex-col items-center gap-2;
+  padding-block: 1.5rem;
+}
+
+.business-needs-section {
+  padding-block: 4rem;
+  padding-bottom: 2rem;
+}
+
+.business-needs-section .section-container {
+  gap: 1.5rem;
+}
+
+.business-needs-section .section-intro {
+  margin-bottom: 0;
+}
+
+@media (min-width: 1280px) {
+  .business-needs-section {
+    padding-top: 5rem;
+  }
+}
+
+.comparison-section {
+  padding-top: 2rem;
+}
+
+.comparison-row-divider {
+  border-color: color-mix(in srgb, var(--ds-primary) 22%, var(--ds-border));
+}
+
+:root:not(.dark) .comparison-row-divider {
+  border-color: #b6c8e8;
+}
+
+@media (min-width: 1280px) {
+  .comparison-section {
+    padding-top: 2.5rem;
+  }
 }
 
 .funnel-item {
@@ -55,14 +93,36 @@
 
 /* Background Number styling */
 .funnel-item-bg-number {
-  @apply pointer-events-none absolute top-1/2 left-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 text-[10rem] font-black opacity-[0.03] select-none;
-  -webkit-text-stroke: 1px var(--ds-strong);
-  color: transparent;
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 17%;
+  transform: translateY(-50%);
+  color: color-mix(in srgb, var(--ds-primary) 10%, transparent);
+  font-size: clamp(6rem, 11vw, 9rem);
+  font-weight: 900;
+  line-height: 1;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--ds-primary) 48%, transparent);
+  pointer-events: none;
+  user-select: none;
 }
 
-.dark .funnel-item-bg-number {
-  opacity: 0.05;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+.funnel-icons-group,
+.funnel-center-group,
+.funnel-right-group {
+  position: relative;
+  z-index: 1;
+}
+
+.funnel-step-label {
+  border: 1px solid color-mix(in srgb, var(--ds-primary) 25%, var(--ds-border));
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: color-mix(in srgb, var(--ds-primary) 9%, var(--ds-surface));
+  color: var(--ds-primary);
+  opacity: 1;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
 }
 
 /* Layout Components */
@@ -113,5 +173,11 @@
   .funnel-icons-group,
   .funnel-center-group {
     @apply w-full;
+  }
+  .funnel-item-bg-number {
+    top: 18px;
+    right: 16px;
+    transform: none;
+    font-size: 5rem;
   }
 }

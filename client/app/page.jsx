@@ -64,12 +64,16 @@ export default async function HomePage() {
     .slice(0, 3);
 
   return (
-    <>
+    <div className="home-page">
       <section className="relative overflow-hidden py-30 lg:pt-40 lg:pb-37 xl:pt-50">
         <div className="relative mx-auto px-8 xl:max-w-330.5!">
           <div className="absolute top-0 left-0 w-full">
             <div className="h-100 w-full -translate-y-10 overflow-hidden">
-              <canvas className="heroSporeCanvas w-full" />
+              <canvas
+                className="heroSporeCanvas w-full"
+                width={2000}
+                height={2000}
+              />
             </div>
           </div>
           <div className="flex flex-wrap justify-center">
@@ -80,13 +84,13 @@ export default async function HomePage() {
               <p className="mx-auto mb-10 lg:w-6/12">{home.banner.content}</p>
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <SmartLink
-                  className="inline-block cursor-pointer rounded-full bg-[linear-gradient(0deg,var(--color-primary-light)_0%,var(--color-primary)_100%)] px-8 py-3 font-normal !text-on-accent capitalize transition select-none hover:shadow-[0_0_20px_var(--color-primary-light)] hover:brightness-125 hover:transition-all hover:duration-300 hover:ease-[ease]"
+                  className="home-primary-action inline-block cursor-pointer rounded-full bg-[linear-gradient(0deg,var(--color-primary-light)_0%,var(--color-primary)_100%)] px-8 py-3 font-normal !text-on-accent capitalize transition select-none hover:shadow-[0_0_20px_var(--color-primary-light)] hover:brightness-125 hover:transition-all hover:duration-300 hover:ease-[ease]"
                   href={home.banner.button_primary.link}
                 >
                   {home.banner.button_primary.label}
                 </SmartLink>
                 <SmartLink
-                  className="border-text text-text-light hover:border-primary hover:bg-primary inline-block cursor-pointer rounded-full border-[1.5px] bg-transparent px-8 py-3 font-normal capitalize transition-all duration-300 select-none hover:text-on-accent hover:shadow-[0_0_15px_var(--color-primary)]"
+                  className="home-secondary-action border-text text-text-light hover:border-primary hover:bg-primary inline-block cursor-pointer rounded-full border-[1.5px] bg-transparent px-8 py-3 font-normal capitalize transition-all duration-300 select-none hover:text-on-accent hover:shadow-[0_0_15px_var(--color-primary)]"
                   href={home.banner.button_secondary.link}
                 >
                   {home.banner.button_secondary.label}
@@ -130,11 +134,16 @@ export default async function HomePage() {
                   >
                     <h3 className="text-h5 mb-3">{service.title}</h3>
                     <p className="mb-5">{service.content}</p>
-                    <SmartLink href={service.link}>Explore service →</SmartLink>
+                    <SmartLink
+                      className="home-inline-action"
+                      href={service.link}
+                    >
+                      Explore service <span aria-hidden="true">→</span>
+                    </SmartLink>
                   </article>
                 ))}
               </div>
-              <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <div className="mt-4 flex flex-wrap justify-center gap-3">
                 {home.agency_services.platforms.map((platform) => (
                   <span
                     className="border-border bg-body text-text-dark rounded-full border px-4 py-2 text-sm"
@@ -150,8 +159,8 @@ export default async function HomePage() {
       )}
 
       {home.why_choose?.enable && (
-        <section className="relative py-16 pt-0 xl:py-19">
-          <div className="mx-auto px-8 xl:max-w-330.5!">
+        <section className="relative py-6 pt-0 xl:py-2">
+          <div className="mx-auto px-2 xl:max-w-330.5!">
             <div className="flex flex-col gap-10 lg:gap-16">
               <div className="flex flex-col items-center gap-y-5 text-center">
                 <Heading>
@@ -177,7 +186,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section className="relative py-16 pt-30 xl:py-19 xl:pt-37">
+      <section className="relative py-16 pt-30 xl:py-19 xl:pt-20">
         <div className="mx-auto px-8 xl:max-w-330.5!">
           <div className="flex flex-col gap-10 lg:gap-16">
             <div className="flex flex-col items-center gap-y-5 text-center">
@@ -206,10 +215,10 @@ export default async function HomePage() {
       </section>
 
       {home.value_props.enable && (
-        <section className="relative overflow-hidden py-16 xl:py-19">
+        <section className="relative overflow-hidden py-16 xl:py-6">
           <div className="mx-auto px-8 xl:max-w-330.5!">
-            <div className="flex flex-col gap-10 lg:gap-16">
-              <div className="flex flex-col items-center gap-y-5 text-center">
+            <div className="flex flex-col gap-10 lg:gap-6">
+              <div className="flex flex-col items-center gap-y-2 text-center">
                 <Heading>
                   <RichText>{home.value_props.title}</RichText>
                 </Heading>
@@ -223,7 +232,13 @@ export default async function HomePage() {
                     className="border-border bg-light/70 rounded-2xl border p-6"
                     key={item.title}
                   >
-                    <img className="mb-5 size-12" src={item.logo} alt="" />
+                    <span className="home-value-prop-icon-wrap mb-5 grid size-12 place-items-center rounded-xl">
+                      <img
+                        className="home-value-prop-icon size-8"
+                        src={item.logo}
+                        alt=""
+                      />
+                    </span>
                     <h3 className="text-h5 mb-4">{item.title}</h3>
                     <ul className="text-text space-y-2">
                       {item.list?.map((entry) => (
@@ -274,7 +289,7 @@ export default async function HomePage() {
 
 
       {home.source_sections?.meet?.enable && (
-        <section className="home-partner-section relative overflow-hidden py-20 sm:py-24 xl:py-30">
+        <section className="home-partner-section relative overflow-hidden py-20 sm:py-24 xl:py-10">
           <div className="pointer-events-none absolute top-0 right-0 -z-10 size-96 translate-x-1/3 -translate-y-1/4 rounded-full bg-primary/10 blur-3xl" />
           <div className="container">
             <div className="home-partner-card">
@@ -337,7 +352,7 @@ export default async function HomePage() {
                     </span>
                     <h3>{team.title}</h3>
                     <p>{team.content}</p>
-                    <SmartLink href={team.link}>
+                    <SmartLink className="home-inline-action" href={team.link}>
                       {team.link_label} <span aria-hidden="true">→</span>
                     </SmartLink>
                   </article>
@@ -410,14 +425,19 @@ export default async function HomePage() {
                       author={post.data.author}
                       socialLinks={siteSettings.social.floating}
                     />
-                    <Link href={`/blog/${post.id}`}>Read article →</Link>
+                    <Link
+                      className="home-inline-action"
+                      href={`/blog/${post.id}`}
+                    >
+                      Read article <span aria-hidden="true">→</span>
+                    </Link>
                   </div>
                 </article>
               ))}
             </div>
             <div className="mt-8 text-center">
               <Link
-                className="border-text text-text-light hover:border-primary hover:bg-primary inline-block cursor-pointer rounded-full border-[1.5px] bg-transparent px-8 py-3 font-normal capitalize transition-all duration-300 select-none hover:text-on-accent hover:shadow-[0_0_15px_var(--color-primary)]"
+                className="home-secondary-action border-text text-text-light hover:border-primary hover:bg-primary inline-block cursor-pointer rounded-full border-[1.5px] bg-transparent px-8 py-3 font-normal capitalize transition-all duration-300 select-none hover:text-on-accent hover:shadow-[0_0_15px_var(--color-primary)]"
                 href="/blog"
               >
                 View all insights
@@ -444,6 +464,6 @@ export default async function HomePage() {
       />
       <FAQ data={faq.data} />
       <CallToAction />
-    </>
+    </div>
   );
 }

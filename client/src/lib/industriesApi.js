@@ -1,4 +1,6 @@
-export async function getIndustries() {
+import { cache } from "react";
+
+export const getIndustries = cache(async function getIndustries() {
   const apiUrl = process.env.NEXT_PUBLIC_CMS_API_URL?.replace(/\/+$/, "");
   if (!apiUrl) {
     throw new Error("NEXT_PUBLIC_CMS_API_URL is required to load industries.");
@@ -6,7 +8,7 @@ export async function getIndustries() {
 
   const response = await fetch(`${apiUrl}/industries`, {
     headers: { Accept: "application/json" },
-    cache: "no-store",
+    next: { revalidate: 300 },
     signal: AbortSignal.timeout(5000),
   });
   if (!response.ok)
@@ -21,4 +23,4 @@ export async function getIndustries() {
     );
   }
   return payload.items;
-}
+});
