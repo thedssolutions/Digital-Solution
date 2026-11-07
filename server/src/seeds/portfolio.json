@@ -1,0 +1,146 @@
+[
+  {
+    "title": "Sacred",
+    "slug": "campaign-01",
+    "summary": "Spiritual & Puja Essentials",
+    "image": "/images/showcase/card_1.svg"
+  },
+  {
+    "title": "Leaf & Lore",
+    "slug": "campaign-02",
+    "summary": "Premium Tea & Rituals",
+    "image": "/images/showcase/card_2.svg"
+  },
+  {
+    "title": "Jewellery",
+    "slug": "campaign-03",
+    "summary": "Fine Jewelry & Diamonds",
+    "image": "/images/showcase/card_3.svg"
+  },
+  {
+    "title": "Events",
+    "slug": "campaign-04",
+    "summary": "Luxury Wedding Planning",
+    "image": "/images/showcase/card_4.svg"
+  },
+  {
+    "title": "Real Estate",
+    "slug": "campaign-05",
+    "summary": "Luxury Housing & Gated Plots",
+    "image": "/images/showcase/card_5.svg"
+  },
+  {
+    "title": "Gems",
+    "slug": "campaign-06",
+    "summary": "Crystals & Sulemani Stones",
+    "image": "/images/showcase/card_6.svg"
+  },
+  {
+    "title": "Gems",
+    "slug": "campaign-07",
+    "summary": "Rare Gemstones & Astrology",
+    "image": "/images/showcase/card_7.svg"
+  },
+  {
+    "title": "Jewellery",
+    "slug": "campaign-08",
+    "summary": "Traditional Bridal Ornaments",
+    "image": "/images/showcase/card_8.svg"
+  },
+  {
+    "title": "Jewellery",
+    "slug": "campaign-09",
+    "summary": "Premium Diamond Jewellery",
+    "image": "/images/showcase/card_9.svg"
+  },
+  {
+    "title": "Real Estate",
+    "slug": "campaign-10",
+    "summary": "Premium Apartments & Homestays",
+    "image": "/images/showcase/card_10.svg"
+  },
+  {
+    "title": "Flourish",
+    "slug": "campaign-11",
+    "summary": "Mental Health & Wellness",
+    "image": "/images/showcase/card_11.svg"
+  },
+  {
+    "title": "Food Items",
+    "slug": "campaign-12",
+    "summary": "FMCG & Frozen Food Branding",
+    "image": "/images/showcase/card_12.svg"
+  },
+  {
+    "title": "Food Items",
+    "slug": "campaign-13",
+    "summary": "Frozen Momos & Dumplings",
+    "image": "/images/showcase/card_13.svg"
+  },
+  {
+    "title": "Real Estate",
+    "slug": "campaign-14",
+    "summary": "Commercial Buildings & Developers",
+    "image": "/images/showcase/card_14.svg"
+  },
+  {
+    "title": "Food Items",
+    "slug": "campaign-15",
+    "summary": "Gourmet Spring Rolls & Packaging",
+    "image": "/images/showcase/card_15.svg"
+  },
+  {
+    "title": "Academy",
+    "slug": "campaign-16",
+    "summary": "NDA & Defence Coaching",
+    "image": "/images/showcase/card_16.svg"
+  },
+  {
+    "title": "Jewellery",
+    "slug": "campaign-17",
+    "summary": "Premium Gold & Silver Ornaments",
+    "image": "/images/showcase/card_17.svg"
+  },
+  {
+    "title": "Jewellery",
+    "slug": "campaign-18",
+    "summary": "Luxury Diamond Sets",
+    "image": "/images/showcase/card_18.svg"
+  },
+  {
+    "title": "Jewellery",
+    "slug": "campaign-19",
+    "summary": "Traditional Bridal Jewellery",
+    "image": "/images/showcase/card_19.svg"
+  },
+  {
+    "title": "Real Estate",
+    "slug": "campaign-20",
+    "summary": "Construction & Architecture",
+    "image": "/images/showcase/card_20.svg"
+  },
+  {
+    "title": "Aurix",
+    "slug": "campaign-21",
+    "summary": "Luxury Fragrance & Perfume",
+    "image": "/images/showcase/card_21.svg"
+  },
+  {
+    "title": "NdecorNbeyond",
+    "slug": "campaign-22",
+    "summary": "Premium Interior Design",
+    "image": "/images/showcase/card_22.svg"
+  },
+  {
+    "title": "Real Estate",
+    "slug": "campaign-23",
+    "summary": "Premium Apartments & Greater Noida",
+    "image": "/images/showcase/card_23.svg"
+  },
+  {
+    "title": "HeyHarsh2026",
+    "slug": "campaign-24",
+    "summary": "SMM & Growth Consulting",
+    "image": "/images/showcase/card_24.svg"
+  }
+]

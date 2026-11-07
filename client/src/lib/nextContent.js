@@ -1,19 +1,9 @@
-import { readdir, readFile } from "node:fs/promises";
-import path from "node:path";
 import { cache } from "react";
-import { parse } from "yaml";
 
-const contentRoot = path.join(process.cwd(), "src", "content");
+const contentApiUrl = process.env.NEXT_PUBLIC_CMS_API_URL?.replace(/\/+$/, "");
 
-function parseDocument(source, id) {
-  const match = source.match(
-    /^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)([\s\S]*)$/,
-  );
-  if (!match) {
-    throw new Error(`Missing YAML frontmatter in content entry "${id}"`);
-  }
-
-  const body = match[2]
+function formatBody(body = "") {
+  return body
     .replace(/<Button\b([^>]*)\/>/g, (_, attributes) => {
       const label = attributes.match(/\blabel="([^"]*)"/)?.[1] ?? "Button";
       const link = attributes.match(/\blink="([^"]*)"/)?.[1] ?? "#";
@@ -26,65 +16,71 @@ function parseDocument(source, id) {
     .replace(/<Accordion\b[^>]*title="([^"]+)"[^>]*>/g, "\n#### $1\n")
     .replace(/<\/Accordion>/g, "")
     .replace(/<Video\b[^>]*src="([^"]+)"[^>]*\/>/g, "\n[Watch video]($1)\n");
+}
+
+function contentFromEntry(entry) {
+  if (
+    !entry ||
+    typeof entry.slug !== "string" ||
+    !entry.data ||
+    typeof entry.data !== "object" ||
+    Array.isArray(entry.data) ||
+    typeof entry.body !== "string"
+  ) {
+    throw new Error("CMS returned an invalid content entry.");
+  }
 
   return {
-    id,
-    data: parse(match[1]) ?? {},
-    body,
+    id: entry.slug,
+    data: entry.data,
+    body: formatBody(entry.body),
   };
 }
 
-export const getContent = cache(async function getContent(collection, id) {
-  const base = path.resolve(contentRoot, collection);
-  const markdownFile = path.resolve(base, `${id}.md`);
-  const mdxFile = path.resolve(base, `${id}.mdx`);
-
-  try {
-    return parseDocument(await readFile(markdownFile, "utf8"), id);
-  } catch (error) {
-    try {
-      return parseDocument(await readFile(mdxFile, "utf8"), id);
-    } catch (innerError) {
-      console.warn(
-        `Content not found: ${collection}/${id}. Returning dummy data.`,
-      );
-      return {
-        id,
-        data: { title: "Dummy Title", description: "Dummy Description" },
-        body: "This is dummy content to prevent errors.",
-      };
-    }
+async function requestContent(collection, slug) {
+  if (!contentApiUrl) {
+    throw new Error("NEXT_PUBLIC_CMS_API_URL is required to load CMS content.");
   }
+
+  const url = new URL(`${contentApiUrl}/content`);
+  url.searchParams.set("collection", collection);
+  if (slug !== undefined) url.searchParams.set("slug", slug);
+
+  const response = await fetch(url, {
+    headers: { Accept: "application/json" },
+    cache: "no-store",
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!response.ok) throw new Error(`CMS API returned ${response.status}`);
+  return response.json();
+}
+
+export const getContent = cache(async function getContent(collection, id) {
+  const payload = await requestContent(collection, id);
+  if (typeof payload?.managed !== "boolean" || !("entry" in payload)) {
+    throw new Error("CMS returned an invalid content response.");
+  }
+  if (!payload.entry) {
+    const error = new Error(
+      `Content not found in the database: ${collection}/${id}`,
+    );
+    error.code = "ENOENT";
+    throw error;
+  }
+
+  return contentFromEntry(payload.entry);
 });
 
 export async function getContentCollection(collection) {
-  try {
-    const base = path.resolve(contentRoot, collection);
-    const entries = await readdir(base, { withFileTypes: true });
-    const documents = await Promise.all(
-      entries
-        .filter(
-          (entry) =>
-            entry.isFile() &&
-            /\.(?:md|mdx)$/.test(entry.name) &&
-            !entry.name.startsWith("-"),
-        )
-        .map(async (entry) => {
-          const id = entry.name.replace(/\.(?:md|mdx)$/, "");
-          try {
-            return parseDocument(
-              await readFile(path.join(base, entry.name), "utf8"),
-              id,
-            );
-          } catch (e) {
-            return null;
-          }
-        }),
-    );
-
-    return documents.filter((doc) => doc !== null && !doc.data.draft);
-  } catch (error) {
-    console.warn(`Collection not found: ${collection}. Returning empty list.`);
-    return [];
+  const payload = await requestContent(collection);
+  if (
+    typeof payload?.managed !== "boolean" ||
+    !Array.isArray(payload.entries)
+  ) {
+    throw new Error("CMS returned an invalid content collection.");
   }
+
+  return payload.entries
+    .map(contentFromEntry)
+    .filter((document) => !document.data.draft);
 }

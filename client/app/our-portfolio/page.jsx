@@ -1,38 +1,11 @@
 import { getContent } from "@/lib/nextContent";
-import { showcaseData } from "@/lib/homeMarqueeData";
+import { getPortfolioProjects } from "@/lib/portfolio";
 import HeroBackdrop from "@/components/HeroBackdrop";
 
 export async function generateMetadata() {
   const { data } = await getContent("case-study", "-index");
   return { title: "Our Work Gallery", description: data.description };
 }
-
-const projectDetails = [
-  ["Sacred", "Spiritual & Puja Essentials"],
-  ["Leaf & Lore", "Premium Tea & Rituals"],
-  ["Jewellery", "Fine Jewelry & Diamonds"],
-  ["Events", "Luxury Wedding Planning"],
-  ["Real Estate", "Luxury Housing & Gated Plots"],
-  ["Gems", "Crystals & Sulemani Stones"],
-  ["Gems", "Rare Gemstones & Astrology"],
-  ["Jewellery", "Traditional Bridal Ornaments"],
-  ["Jewellery", "Premium Diamond Jewellery"],
-  ["Real Estate", "Premium Apartments & Homestays"],
-  ["Flourish", "Mental Health & Wellness"],
-  ["Food Items", "FMCG & Frozen Food Branding"],
-  ["Food Items", "Frozen Momos & Dumplings"],
-  ["Real Estate", "Commercial Buildings & Developers"],
-  ["Food Items", "Gourmet Spring Rolls & Packaging"],
-  ["Academy", "NDA & Defence Coaching"],
-  ["Jewellery", "Premium Gold & Silver Ornaments"],
-  ["Jewellery", "Luxury Diamond Sets"],
-  ["Jewellery", "Traditional Bridal Jewellery"],
-  ["Real Estate", "Construction & Architecture"],
-  ["Aurix", "Luxury Fragrance & Perfume"],
-  ["NdecorNbeyond", "Premium Interior Design"],
-  ["Real Estate", "Premium Apartments & Greater Noida"],
-  ["HeyHarsh2026", "SMM & Growth Consulting"],
-];
 
 const galleryStats = [
   {
@@ -66,7 +39,7 @@ const galleryStats = [
 ];
 
 export default async function PortfolioPage() {
-  const projects = showcaseData.rows.flat().slice(0, projectDetails.length);
+  const projects = await getPortfolioProjects();
 
   return (
     <main className="min-h-screen text-[var(--ds-text)]">
@@ -128,25 +101,24 @@ export default async function PortfolioPage() {
           aria-label="Our campaign projects"
           className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4"
         >
-          {projects.map((project, index) => {
-            const [brand, category] = projectDetails[index];
+          {projects.map((project) => {
             return (
               <article
-                key={project.id}
+                key={project.slug}
                 className="group hover:shadow-primary/10 overflow-hidden rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-surface)] shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:rounded-3xl"
               >
                 <header className="flex min-h-[72px] flex-col items-center justify-center border-b border-[var(--ds-border)] px-2.5 py-3 text-center sm:min-h-[88px] sm:px-4">
                   <h2 className="text-text-dark text-sm leading-tight font-extrabold sm:text-base">
-                    {brand}
+                    {project.title}
                   </h2>
                   <p className="text-text-light mt-1 line-clamp-2 text-[10px] leading-4 sm:text-xs">
-                    {category}
+                    {project.summary}
                   </p>
                 </header>
                 <div className="relative aspect-[4/5] overflow-hidden bg-[color-mix(in_srgb,var(--ds-primary)_5%,var(--ds-bg))] p-2 sm:p-3">
                   <img
                     src={project.image}
-                    alt={`${brand}: ${category}`}
+                    alt={`${project.title}: ${project.summary}`}
                     loading="lazy"
                     className="size-full rounded-xl object-cover transition duration-500 group-hover:scale-[1.025] sm:rounded-2xl"
                   />

@@ -10,6 +10,7 @@ export default contentController(Service, [
   "content",
   "image",
   "price",
+  "isCategoryOverview",
   "published",
   "order",
   "updatedAt",

@@ -1,6 +1,9 @@
 import Link from "next/link";
-import { getContent, getContentCollection } from "@/lib/nextContent";
+import { getContent } from "@/lib/nextContent";
+import { getBlogPosts } from "@/lib/blog";
+import BlogCardMeta from "@/components/BlogCardMeta";
 import { CallToAction, PageHeader, RichText } from "@/components/Content";
+import { getSiteSettings } from "@/lib/siteSettings";
 import BlogSearch from "./BlogSearch";
 
 function formatDate(value) {
@@ -18,10 +21,12 @@ export async function generateMetadata() {
 }
 
 export default async function BlogPage() {
-  const { data: page } = await getContent("blog", "-index");
-  const posts = (await getContentCollection("blog")).sort(
-    (a, b) => new Date(b.data.date ?? 0) - new Date(a.data.date ?? 0),
-  );
+  const [{ data: page }, posts, { social }] = await Promise.all([
+    getContent("blog", "-index"),
+    getBlogPosts(),
+    getSiteSettings(),
+  ]);
+  posts.sort((a, b) => new Date(b.data.date ?? 0) - new Date(a.data.date ?? 0));
   const featuredId = page.page_header?.featured_post;
   const featured = posts.find((post) => post.id === featuredId) ?? posts[0];
 
@@ -53,9 +58,13 @@ export default async function BlogPage() {
                 </h2>
                 <p className="mb-6">{featured.data.description}</p>
                 <p className="text-text-light text-sm">
-                  {featured.data.author} · {formatDate(featured.data.date)} ·{" "}
-                  {featured.data.read_time}
+                  {formatDate(featured.data.date)} · {featured.data.read_time}
                 </p>
+                <BlogCardMeta
+                  className="mt-5"
+                  author={featured.data.author}
+                  socialLinks={social.floating}
+                />
               </div>
             </div>
             <hr className="mt-16 h-px border-0 bg-linear-to-r from-transparent via-white/15 to-transparent" />
@@ -68,7 +77,11 @@ export default async function BlogPage() {
             <h2 className="text-h2 mb-8 text-center">
               {page.latest_posts?.title ?? "Latest Content From Us"}
             </h2>
-            <BlogSearch posts={posts} featuredPostId={featured?.id} />
+            <BlogSearch
+              posts={posts}
+              featuredPostId={featured?.id}
+              socialLinks={social.floating}
+            />
           </div>
         </section>
       )}

@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { industries, industryCategories } from "@/lib/industries";
 import IndustriesDirectory from "./IndustriesDirectory";
 import HeroBackdrop from "@/components/HeroBackdrop";
+import { getIndustries } from "@/lib/industriesApi";
 
 export const metadata = {
   title: "Industries We Serve",
@@ -9,7 +9,11 @@ export const metadata = {
     "Explore tailored digital growth plans for 89 industries, with searchable sectors and industry-specific playbooks.",
 };
 
-export default function IndustriesPage() {
+export default async function IndustriesPage() {
+  const industries = await getIndustries();
+  const industryCategories = [
+    ...new Set(industries.map(({ category }) => category).filter(Boolean)),
+  ];
   return (
     <main className="industries-page">
       <section className="industries-hero">

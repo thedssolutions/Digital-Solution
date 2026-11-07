@@ -1,6 +1,13 @@
 import PageSection from "../models/PageSection.js";
 
-const allowedPages = new Set(["home", "about", "pricing", "smm", "founder"]);
+const allowedPages = new Set([
+  "home",
+  "about",
+  "pricing",
+  "smm",
+  "founder",
+  "legal",
+]);
 const cleanPage = (value) =>
   String(value || "")
     .trim()
@@ -12,7 +19,7 @@ export async function listPageSections(req, res) {
   if (!allowedPages.has(page))
     return res
       .status(400)
-      .json({ error: "Choose Home, About, Pricing, SMM, or Founder." });
+      .json({ error: "Choose Home, About, Pricing, SMM, Founder, or Legal." });
   const filter = { page };
   if (!req.path.endsWith("/admin")) filter.published = true;
   const sections = await PageSection.find(filter)
@@ -33,7 +40,7 @@ export async function createPageSection(req, res) {
   if (!allowedPages.has(page))
     return res
       .status(400)
-      .json({ error: "Choose Home, About, Pricing, SMM, or Founder." });
+      .json({ error: "Choose Home, About, Pricing, SMM, Founder, or Legal." });
   if (!sectionKey)
     return res.status(400).json({ error: "A section key is required." });
   if (!String(body.title || "").trim())

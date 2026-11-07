@@ -1,6 +1,6 @@
 import Link from "next/link";
 import LegalDirectory from "./LegalDirectory";
-import { legalPolicies } from "@/lib/legalContent";
+import { getPageSections } from "@/lib/pageSections";
 
 export const metadata = {
   title: "Legal Support for Businesses",
@@ -8,10 +8,28 @@ export const metadata = {
     "Explore business legal support across intellectual property, business setup, contracts, compliance and advisory.",
 };
 
-export default function LegalPage() {
+export default async function LegalPage() {
+  const sections = await getPageSections("legal");
+  const directorySection = sections.find(
+    (section) => section.sectionKey === "directory",
+  );
+  if (
+    !Array.isArray(directorySection?.data?.categories) ||
+    !Array.isArray(directorySection?.data?.topics) ||
+    !Array.isArray(directorySection?.data?.services) ||
+    !Array.isArray(directorySection?.data?.policies)
+  ) {
+    throw new Error("The legal directory section is missing from the CMS.");
+  }
+  const { policies } = directorySection.data;
+
   return (
     <main className="legal-page">
-      <LegalDirectory />
+      <LegalDirectory
+        categories={directorySection.data.categories}
+        topics={directorySection.data.topics}
+        services={directorySection.data.services}
+      />
       <section className="legal-policy-section section">
         <div className="container">
           <div className="legal-policy-heading">
@@ -28,7 +46,7 @@ export default function LegalPage() {
             </Link>
           </div>
           <div className="legal-policy-grid">
-            {legalPolicies.map((policy) => (
+            {policies.map((policy) => (
               <article className="legal-policy-card" key={policy.href}>
                 <span aria-hidden="true">{policy.icon}</span>
                 <h3>{policy.title}</h3>

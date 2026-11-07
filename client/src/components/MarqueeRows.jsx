@@ -127,7 +127,7 @@ export function VoicesMarquee({ rows }) {
                 <div>
                   <h3>{item.name}</h3>
                   <p>{item.designation}</p>
-                  <span>{item.industry}</span>
+                  {item.industry && <span>{item.industry}</span>}
                 </div>
               </div>
             </article>

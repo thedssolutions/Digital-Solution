@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { services } from "@/lib/websiteContent";
+import { getServices } from "@/lib/services";
 import ServicesDirectory from "./ServicesDirectory";
 
 export const metadata = {
@@ -8,7 +8,8 @@ export const metadata = {
     "Explore digital marketing, design and development services from DS Solution.",
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const services = await getServices();
   return (
     <>
       <section className="section-ph relative mb-0 overflow-hidden pb-28">

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/Content";
-import { domesticLocations, internationalLocations } from "@/lib/footerData";
+import { getLocations, getSiteSettings } from "@/lib/siteSettings";
 
 export const metadata = {
   title: "Service Locations",
@@ -11,7 +11,9 @@ export const metadata = {
 const pill =
   "border-border bg-light text-text hover:border-primary hover:bg-primary inline-block rounded-full border px-4 py-1.5 text-sm transition-colors hover:text-white";
 
-export default function LocationsPage() {
+export default async function LocationsPage() {
+  const { locations } = await getSiteSettings();
+  const { domestic, international } = getLocations(locations);
   return (
     <>
       <PageHeader
@@ -23,7 +25,7 @@ export default function LocationsPage() {
           <div>
             <h2 className="text-h4 mb-5">Domestic Locations</h2>
             <div className="flex flex-wrap gap-2">
-              {domesticLocations.map((l) => (
+              {domestic.map((l) => (
                 <Link
                   key={l.slug}
                   href={`/digital-marketing/${l.slug}`}
@@ -37,7 +39,7 @@ export default function LocationsPage() {
           <div>
             <h2 className="text-h4 mb-5">International Locations</h2>
             <div className="flex flex-wrap gap-2">
-              {internationalLocations.map((l) => (
+              {international.map((l) => (
                 <Link
                   key={l.slug}
                   href={`/digital-marketing/${l.slug}`}

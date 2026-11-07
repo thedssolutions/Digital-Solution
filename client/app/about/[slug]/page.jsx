@@ -1,26 +1,36 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/Content";
-import { aboutPages } from "@/lib/websiteContent";
+import { getContent, getContentCollection } from "@/lib/nextContent";
 
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return aboutPages.map(({ slug }) => ({ slug }));
+export async function generateStaticParams() {
+  return (await getContentCollection("about-pages")).map(({ id }) => ({
+    slug: id,
+  }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const page = aboutPages.find((item) => item.slug === slug);
-  if (!page) return {};
-
-  return { title: page.title, description: page.description };
+  try {
+    const { data } = await getContent("about-pages", slug);
+    return { title: data.title, description: data.description };
+  } catch (error) {
+    if (error?.code === "ENOENT") return {};
+    throw error;
+  }
 }
 
 export default async function AboutDetailPage({ params }) {
   const { slug } = await params;
-  const page = aboutPages.find((item) => item.slug === slug);
-  if (!page) notFound();
+  let page;
+  try {
+    page = (await getContent("about-pages", slug)).data;
+  } catch (error) {
+    if (error?.code === "ENOENT") notFound();
+    throw error;
+  }
 
   return (
     <>

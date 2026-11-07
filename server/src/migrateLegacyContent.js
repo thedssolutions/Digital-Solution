@@ -4,12 +4,20 @@ import ContentMigration from "./models/ContentMigration.js";
 import MarkdownContent from "./models/MarkdownContent.js";
 import FooterSettings from "./models/FooterSettings.js";
 import PageSection from "./models/PageSection.js";
+import SiteSettings from "./models/SiteSettings.js";
+import BlogPost from "./models/BlogPost.js";
+import PortfolioProject from "./models/PortfolioProject.js";
 import { parse } from "yaml";
 import services from "./seeds/services.json" with { type: "json" };
 import industries from "./seeds/industries.json" with { type: "json" };
 import markdownEntries from "./seeds/markdown.json" with { type: "json" };
 import footerDefaults from "./seeds/footer.json" with { type: "json" };
 import smmPlans from "./seeds/smmPlans.json" with { type: "json" };
+import siteSettings from "./seeds/siteSettings.json" with { type: "json" };
+import aboutPages from "./seeds/aboutPages.json" with { type: "json" };
+import portfolioProjects from "./seeds/portfolio.json" with { type: "json" };
+import smmContent from "./seeds/smmContent.json" with { type: "json" };
+import legalContent from "./seeds/legalContent.json" with { type: "json" };
 
 async function runOnce(key, migrate) {
   if (await ContentMigration.exists({ key })) return false;
@@ -23,6 +31,93 @@ async function runOnce(key, migrate) {
 }
 
 export async function migrateLegacyContent() {
+  const migratedSiteSettings = await runOnce("site-settings-v1", async () => {
+    await SiteSettings.updateOne(
+      { key: "site" },
+      { $setOnInsert: { key: "site", data: siteSettings } },
+      { upsert: true },
+    );
+  });
+  if (migratedSiteSettings)
+    console.log("Imported the initial site configuration into the CMS.");
+
+  const migratedBlogPosts = await runOnce("blog-posts-v1", async () => {
+    const blogEntries = markdownEntries.filter(
+      (entry) => entry.collection === "blog" && entry.slug !== "-index",
+    );
+    await BlogPost.bulkWrite(
+      blogEntries.map((entry, order) => {
+        const data = parse(entry.frontmatter) || {};
+        return {
+          updateOne: {
+            filter: { slug: entry.slug },
+            update: {
+              $setOnInsert: {
+                slug: entry.slug,
+                title: String(data.title || entry.slug).slice(0, 180),
+                summary: String(data.description || "").slice(0, 1000),
+                content: entry.body,
+                image: String(data.image || "").slice(0, 2000),
+                author: String(data.author || "").slice(0, 120),
+                data,
+                published: data.draft !== true,
+                order,
+              },
+            },
+            upsert: true,
+          },
+        };
+      }),
+      { ordered: false },
+    );
+  });
+  if (migratedBlogPosts)
+    console.log("Imported published blog articles into the Blog CMS.");
+
+  const migratedPortfolio = await runOnce("portfolio-projects-v1", async () => {
+    await PortfolioProject.bulkWrite(
+      portfolioProjects.map((project, order) => ({
+        updateOne: {
+          filter: { slug: project.slug },
+          update: {
+            $setOnInsert: { ...project, published: true, order },
+          },
+          upsert: true,
+        },
+      })),
+      { ordered: false },
+    );
+  });
+  if (migratedPortfolio)
+    console.log(
+      `Imported ${portfolioProjects.length} portfolio projects into the CMS.`,
+    );
+
+  const migratedAboutPages = await runOnce("about-pages-v1", async () => {
+    await MarkdownContent.bulkWrite(
+      aboutPages.map(({ slug, data }, order) => ({
+        updateOne: {
+          filter: { collection: "about-pages", slug },
+          update: {
+            $setOnInsert: {
+              collection: "about-pages",
+              slug,
+              title: data.title,
+              data,
+              body: "",
+              published: true,
+              order,
+            },
+          },
+          upsert: true,
+        },
+      })),
+      { ordered: false },
+    );
+  });
+  if (migratedAboutPages)
+    console.log(`Imported ${aboutPages.length} about pages into the CMS.`);
+
   const migratedLibraries = await runOnce(
     "client-library-content-v1",
     async () => {
@@ -53,7 +148,7 @@ export async function migrateLegacyContent() {
       `Imported ${services.length} legacy services and ${industries.length} industries into the CMS.`,
     );
 
-  const migratedMarkdown = await runOnce("markdown-content-v1", async () => {
+  const migratedMarkdown = await runOnce("markdown-content-v2", async () => {
     const operations = markdownEntries.map((entry, order) => {
       const data = parse(entry.frontmatter) || {};
       return {
@@ -79,6 +174,39 @@ export async function migrateLegacyContent() {
     });
     if (operations.length)
       await MarkdownContent.bulkWrite(operations, { ordered: false });
+
+    const testimonial = markdownEntries.find(
+      (entry) =>
+        entry.collection === "sections" && entry.slug === "testimonial",
+    );
+    if (testimonial) {
+      const existing = await MarkdownContent.findOne({
+        collection: testimonial.collection,
+        slug: testimonial.slug,
+      }).lean();
+      if (
+        existing?.title === "testimonial" &&
+        existing.body === "" &&
+        existing.data?.enable === false &&
+        existing.data?.title === "" &&
+        Array.isArray(existing.data?.testimonials) &&
+        existing.data.testimonials.length === 0
+      ) {
+        const data = parse(testimonial.frontmatter) || {};
+        await MarkdownContent.updateOne(
+          { _id: existing._id },
+          {
+            $set: {
+              title: String(
+                data.title || data.meta_title || testimonial.slug,
+              ).slice(0, 300),
+              data,
+              body: testimonial.body,
+            },
+          },
+        );
+      }
+    }
   });
   if (migratedMarkdown)
     console.log(
@@ -190,4 +318,71 @@ export async function migrateLegacyContent() {
     console.log(
       "Imported Home, About, Pricing, SMM plans, and Founder sections into the page section manager.",
     );
+
+  const migratedSmmContent = await runOnce(
+    "smm-content-sections-v1",
+    async () => {
+      await PageSection.bulkWrite(
+        [
+          {
+            updateOne: {
+              filter: { page: "smm", sectionKey: "pillars" },
+              update: {
+                $setOnInsert: {
+                  page: "smm",
+                  sectionKey: "pillars",
+                  title: "Social media content pillars",
+                  data: { pillars: smmContent.pillars },
+                  published: true,
+                  order: 1,
+                },
+              },
+              upsert: true,
+            },
+          },
+          {
+            updateOne: {
+              filter: { page: "smm", sectionKey: "faqs" },
+              update: {
+                $setOnInsert: {
+                  page: "smm",
+                  sectionKey: "faqs",
+                  title: "Social media FAQs",
+                  data: { faqs: smmContent.faqs },
+                  published: true,
+                  order: 2,
+                },
+              },
+              upsert: true,
+            },
+          },
+        ],
+        { ordered: false },
+      );
+    },
+  );
+  if (migratedSmmContent)
+    console.log("Imported SMM pillars and FAQs into page sections.");
+
+  const migratedLegalContent = await runOnce(
+    "legal-directory-section-v1",
+    async () => {
+      await PageSection.updateOne(
+        { page: "legal", sectionKey: "directory" },
+        {
+          $setOnInsert: {
+            page: "legal",
+            sectionKey: "directory",
+            title: "Legal services directory",
+            data: legalContent,
+            published: true,
+            order: 0,
+          },
+        },
+        { upsert: true },
+      );
+    },
+  );
+  if (migratedLegalContent)
+    console.log("Imported legal directory into page sections.");
 }

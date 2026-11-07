@@ -2,6 +2,9 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import BlogCardMeta from "@/components/BlogCardMeta";
+
+const PAGE_SIZE = 12;
 
 function formatDate(value) {
   if (!value) return "";
@@ -9,8 +12,13 @@ function formatDate(value) {
   return new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(date);
 }
 
-export default function BlogSearch({ posts, featuredPostId }) {
+export default function BlogSearch({
+  posts,
+  featuredPostId,
+  socialLinks = [],
+}) {
   const [query, setQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
   const filteredPosts = useMemo(() => {
     const searchTerm = query.trim().toLowerCase();
     const archivePosts = searchTerm
@@ -35,6 +43,15 @@ export default function BlogSearch({ posts, featuredPostId }) {
       return searchableContent.includes(searchTerm);
     });
   }, [featuredPostId, posts, query]);
+  const pageCount = Math.max(1, Math.ceil(filteredPosts.length / PAGE_SIZE));
+  const visiblePosts = filteredPosts.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  );
+  const firstVisible = filteredPosts.length
+    ? (currentPage - 1) * PAGE_SIZE + 1
+    : 0;
+  const lastVisible = Math.min(currentPage * PAGE_SIZE, filteredPosts.length);
 
   return (
     <>
@@ -56,7 +73,10 @@ export default function BlogSearch({ posts, featuredPostId }) {
         <input
           className="text-text-dark placeholder:text-text-light min-w-0 flex-1 border-0 bg-transparent p-0 outline-none focus:ring-0"
           id="blog-search"
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setCurrentPage(1);
+          }}
           placeholder="Search articles, topics, or keywords..."
           type="search"
           value={query}
@@ -72,49 +92,82 @@ export default function BlogSearch({ posts, featuredPostId }) {
         )}
       </div>
       <p className="text-text-light mb-5 text-sm" aria-live="polite">
-        {filteredPosts.length}{" "}
+        Showing {firstVisible}–{lastVisible} of {filteredPosts.length}{" "}
         {filteredPosts.length === 1 ? "article" : "articles"}
       </p>
       {filteredPosts.length > 0 ? (
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {filteredPosts.map((post) => (
-            <article
-              className="border-border bg-light/60 overflow-hidden rounded-2xl border transition hover:-translate-y-1 hover:shadow-lg"
-              key={post.id}
-            >
-              <Link
-                className="block overflow-hidden"
-                href={`/blog/${post.id}`}
-                aria-label={`Read ${post.data.title}`}
+        <>
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {visiblePosts.map((post) => (
+              <article
+                className="border-border bg-light/60 overflow-hidden rounded-2xl border transition hover:-translate-y-1 hover:shadow-lg"
+                key={post.id}
               >
-                <img
-                  className="aspect-video w-full object-cover transition duration-300 hover:scale-105"
-                  src={post.data.image ?? "/images/blog/post-1.png"}
-                  alt=""
-                />
-              </Link>
-              <div className="p-6">
-                <p className="text-primary mb-3 text-xs font-bold tracking-wide uppercase">
-                  {post.data.tag ?? post.data.categories?.[0] ?? "Insights"}
-                </p>
-                <p className="text-text-light mb-3 text-sm">
-                  {formatDate(post.data.date)}
-                  {post.data.read_time && ` · ${post.data.read_time}`}
-                </p>
-                <h3 className="text-h5 mb-3">
-                  <Link href={`/blog/${post.id}`}>{post.data.title}</Link>
-                </h3>
-                <p className="mb-5">{post.data.description}</p>
                 <Link
-                  className="text-primary text-sm font-bold"
+                  className="block overflow-hidden"
                   href={`/blog/${post.id}`}
+                  aria-label={`Read ${post.data.title}`}
                 >
-                  Read article <span aria-hidden="true">→</span>
+                  <img
+                    className="aspect-video w-full object-cover transition duration-300 hover:scale-105"
+                    src={post.data.image ?? "/images/blog/post-1.png"}
+                    alt=""
+                  />
                 </Link>
-              </div>
-            </article>
-          ))}
-        </div>
+                <div className="p-6">
+                  <p className="text-primary mb-3 text-xs font-bold tracking-wide uppercase">
+                    {post.data.tag ?? post.data.categories?.[0] ?? "Insights"}
+                  </p>
+                  <p className="text-text-light mb-3 text-sm">
+                    {formatDate(post.data.date)}
+                    {post.data.read_time && ` · ${post.data.read_time}`}
+                  </p>
+                  <h3 className="text-h5 mb-3">
+                    <Link href={`/blog/${post.id}`}>{post.data.title}</Link>
+                  </h3>
+                  <p className="mb-5">{post.data.description}</p>
+                  <Link
+                    className="text-primary text-sm font-bold"
+                    href={`/blog/${post.id}`}
+                  >
+                    Read article <span aria-hidden="true">→</span>
+                  </Link>
+                  <BlogCardMeta
+                    className="border-border mt-5 border-t pt-4"
+                    author={post.data.author}
+                    socialLinks={socialLinks}
+                  />
+                </div>
+              </article>
+            ))}
+          </div>
+          {pageCount > 1 && (
+            <nav
+              className="mt-10 flex flex-wrap items-center justify-center gap-3"
+              aria-label="Blog pages"
+            >
+              <button
+                className="border-border text-text-dark rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage((page) => page - 1)}
+                type="button"
+              >
+                Previous
+              </button>
+              <span className="text-text-light px-2 text-sm" aria-live="polite">
+                Page {currentPage} of {pageCount}
+              </span>
+              <button
+                className="border-border text-text-dark rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
+                disabled={currentPage === pageCount}
+                onClick={() => setCurrentPage((page) => page + 1)}
+                type="button"
+              >
+                Next
+              </button>
+            </nav>
+          )}
+        </>
       ) : (
         <p className="border-border bg-light/60 rounded-2xl border p-8 text-center">
           No articles match that search. Try another topic or keyword.

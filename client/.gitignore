@@ -1,6 +1,7 @@
 # build output
 dist/
 .next/
+.next-dev/
 out/
 .vercel
 .output/

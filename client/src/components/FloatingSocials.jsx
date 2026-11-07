@@ -4,12 +4,9 @@ import {
   FaLinkedinIn,
   FaWhatsapp,
 } from "react-icons/fa";
-import config from "@/config/config.json";
-import social from "@/config/social.json";
 
 // Fixed on the left edge. Hover an icon -> it slides open and shows the name.
-// Facebook / Instagram / LinkedIn links come from src/config/social.json ("floating").
-// WhatsApp opens a chat with the number in config.params.footer_phone.
+// Social links and the WhatsApp number are provided by the CMS settings.
 
 const iconMap = {
   facebook: { Icon: FaFacebookF, bg: "bg-[#1877F2]" },
@@ -21,7 +18,7 @@ const iconMap = {
   whatsapp: { Icon: FaWhatsapp, bg: "bg-[#25D366]" },
 };
 
-export default function FloatingSocials() {
+export default function FloatingSocials({ config, social }) {
   const phone = config.params.footer_phone.replace(/\D/g, "");
   const whatsappMessage = encodeURIComponent(
     "Hi, I am interested in your services",

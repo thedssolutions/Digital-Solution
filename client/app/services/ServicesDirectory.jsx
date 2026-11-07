@@ -47,7 +47,11 @@ export default function ServicesDirectory({ services: initialServices }) {
     () =>
       activeCategory === "All"
         ? services
-        : services.filter((service) => service.category === activeCategory),
+        : services.filter(
+            (service) =>
+              service.category === activeCategory &&
+              !service.isCategoryOverview,
+          ),
     [activeCategory, services],
   );
   const availableCategories = useMemo(

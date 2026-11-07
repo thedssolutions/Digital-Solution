@@ -1,18 +1,26 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/Content";
-import { services } from "@/lib/websiteContent";
-import { allLocations, findLocation } from "@/lib/footerData";
+import { getServices } from "@/lib/services";
+import {
+  findLocation,
+  getLocations,
+  getSiteSettings,
+} from "@/lib/siteSettings";
 
 export const dynamicParams = false;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const { locations } = await getSiteSettings();
+  const { domestic, international } = getLocations(locations);
+  const allLocations = [...domestic, ...international];
   return allLocations.map(({ slug }) => ({ location: slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { location } = await params;
-  const place = findLocation(location);
+  const { locations } = await getSiteSettings();
+  const place = findLocation(locations, location);
   if (!place) return {};
   return {
     title: `Digital Marketing Agency in ${place.name}`,
@@ -22,7 +30,11 @@ export async function generateMetadata({ params }) {
 
 export default async function LocationPage({ params }) {
   const { location } = await params;
-  const place = findLocation(location);
+  const [{ locations }, services] = await Promise.all([
+    getSiteSettings(),
+    getServices(),
+  ]);
+  const place = findLocation(locations, location);
   if (!place) notFound();
 
   return (

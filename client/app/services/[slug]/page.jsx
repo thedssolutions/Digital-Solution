@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import config from "@/config/config.json";
 import { getServices } from "@/lib/services";
+import { getSiteSettings } from "@/lib/siteSettings";
 
 export const dynamicParams = true;
 
@@ -36,9 +36,11 @@ const processSteps = [
 
 export default async function ServiceDetailPage({ params }) {
   const { slug } = await params;
-  const service = (await getServices()).find((item) => item.slug === slug);
+  const services = await getServices();
+  const service = services.find((item) => item.slug === slug);
   if (!service) notFound();
 
+  const { config } = await getSiteSettings();
   const phone = config.params.footer_phone;
   const phoneDigits = phone.replace(/\D/g, "");
   const phoneLink = phone.replace(/[^+\d]/g, "");
@@ -47,6 +49,14 @@ export default async function ServiceDetailPage({ params }) {
   );
   const capabilities = Array.isArray(service.capabilities)
     ? service.capabilities
+    : [];
+  const relatedSeoServices = service.isCategoryOverview
+    ? services.filter(
+        (item) =>
+          item.category === service.category &&
+          item.slug !== service.slug &&
+          !item.isCategoryOverview,
+      )
     : [];
   const faqs =
     Array.isArray(service.faqs) && service.faqs.length
@@ -122,67 +132,101 @@ export default async function ServiceDetailPage({ params }) {
           </div>
         </section>
 
-        <section className="service-detail-included" id="included">
-          <div className="service-detail-section-heading">
-            <span>BUILT AROUND YOUR GOALS</span>
-            <h2>What we can work on together</h2>
-            <p>
-              Every engagement is shaped to fit your business and the outcomes
-              you want to reach.
-            </p>
-          </div>
-          <div className="service-detail-capabilities">
-            {capabilities.length ? (
-              capabilities.map((capability, index) => (
-                <article key={capability}>
-                  <span>0{index + 1}</span>
-                  <h3>{capability}</h3>
-                  <i aria-hidden="true">↗</i>
-                </article>
-              ))
-            ) : (
-              <article>
-                <span>01</span>
-                <h3>Scope and deliverables tailored to your needs</h3>
-                <i aria-hidden="true">↗</i>
-              </article>
-            )}
-          </div>
-        </section>
+        {service.content ? (
+          <section
+            className="service-source-content"
+            dangerouslySetInnerHTML={{ __html: service.content }}
+          />
+        ) : (
+          <>
+            <section className="service-detail-included" id="included">
+              <div className="service-detail-section-heading">
+                <span>BUILT AROUND YOUR GOALS</span>
+                <h2>What we can work on together</h2>
+                <p>
+                  Every engagement is shaped to fit your business and the
+                  outcomes you want to reach.
+                </p>
+              </div>
+              <div className="service-detail-capabilities">
+                {capabilities.length ? (
+                  capabilities.map((capability, index) => (
+                    <article key={capability}>
+                      <span>0{index + 1}</span>
+                      <h3>{capability}</h3>
+                      <i aria-hidden="true">↗</i>
+                    </article>
+                  ))
+                ) : (
+                  <article>
+                    <span>01</span>
+                    <h3>Scope and deliverables tailored to your needs</h3>
+                    <i aria-hidden="true">↗</i>
+                  </article>
+                )}
+              </div>
+            </section>
 
-        <section className="service-detail-process">
-          <div className="service-detail-section-heading">
-            <span>HOW WE WORK</span>
-            <h2>A clear path from start to progress</h2>
-          </div>
-          <div className="service-detail-steps">
-            {processSteps.map((step) => (
-              <article key={step.number}>
-                <span>{step.number}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+            <section className="service-detail-process">
+              <div className="service-detail-section-heading">
+                <span>HOW WE WORK</span>
+                <h2>A clear path from start to progress</h2>
+              </div>
+              <div className="service-detail-steps">
+                {processSteps.map((step) => (
+                  <article key={step.number}>
+                    <span>{step.number}</span>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
 
-        <section className="service-detail-faq">
-          <div className="service-detail-section-heading">
-            <span>COMMON QUESTIONS</span>
-            <h2>Good to know</h2>
-          </div>
-          <div className="service-detail-faq-list">
-            {faqs.map((faq) => (
-              <details key={faq.question}>
-                <summary>
-                  {faq.question}
-                  <span aria-hidden="true">+</span>
-                </summary>
-                <p>{faq.answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+            <section className="service-detail-faq">
+              <div className="service-detail-section-heading">
+                <span>COMMON QUESTIONS</span>
+                <h2>Good to know</h2>
+              </div>
+              <div className="service-detail-faq-list">
+                {faqs.map((faq) => (
+                  <details key={faq.question}>
+                    <summary>
+                      {faq.question}
+                      <span aria-hidden="true">+</span>
+                    </summary>
+                    <p>{faq.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          </>
+        )}
+
+        {relatedSeoServices.length > 0 && (
+          <section className="service-related-services">
+            <div className="service-detail-section-heading">
+              <span>EXPLORE SEO SERVICES</span>
+              <h2>Find the right SEO support</h2>
+            </div>
+            <div className="service-related-services-grid">
+              {relatedSeoServices.map((item) => (
+                <Link
+                  className="service-related-card"
+                  href={`/services/${item.slug}`}
+                  key={item.slug}
+                >
+                  <span>{item.icon || "✦"}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.summary}</p>
+                  <strong>
+                    View service <i aria-hidden="true">→</i>
+                  </strong>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </main>
   );

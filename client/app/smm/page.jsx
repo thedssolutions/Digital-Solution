@@ -1,8 +1,9 @@
 import Link from "next/link";
-import config from "@/config/config.json";
 import { CampaignShowcase } from "@/components/Sections";
 import HeroBackdrop from "@/components/HeroBackdrop";
-import { showcaseData } from "@/lib/homeMarqueeData";
+import { getPageSections } from "@/lib/pageSections";
+import { getPortfolioShowcase } from "@/lib/portfolio";
+import { getSiteSettings } from "@/lib/siteSettings";
 
 export const metadata = {
   title: "Social Media Marketing",
@@ -10,90 +11,41 @@ export const metadata = {
     "Social media strategy, creative content, community management and paid campaigns, planned around your business.",
 };
 
-const plans = [
-  {
-    name: "Starter",
-    price: "₹5,999",
-    note: "/month",
-    description: "A steady, professional presence across your core channels.",
-    features: [
-      "2 social platforms",
-      "12 posts each month",
-      "3 edited reels",
-      "1 festival creative",
-      "Monthly performance report",
-    ],
-  },
-  {
-    name: "Growth",
-    price: "₹7,999",
-    note: "/month",
-    description: "More content and a stronger rhythm for active growth.",
-    features: [
-      "3 social platforms",
-      "20 posts each month",
-      "8 edited reels",
-      "3 festival creatives",
-      "Meta Ads setup",
-      "Monthly strategy call",
-    ],
-    popular: true,
-  },
-  {
-    name: "Scale",
-    price: "₹11,999",
-    note: "/month",
-    description: "Broader channel coverage with deeper campaign support.",
-    features: [
-      "4 social platforms",
-      "30 posts each month",
-      "12 edited reels",
-      "6 festival creatives",
-      "Meta Ads management",
-      "Google Business Profile support",
-      "Weekly performance update",
-    ],
-  },
-];
-
-const contentPillars = [
-  {
-    icon: "✦",
-    title: "Content with a point of view",
-    text: "Campaign themes, captions and visuals shaped to sound and look like your brand.",
-  },
-  {
-    icon: "◉",
-    title: "A consistent publishing rhythm",
-    text: "A practical calendar that helps your team show up consistently across chosen channels.",
-  },
-  {
-    icon: "↗",
-    title: "Learning that guides the next move",
-    text: "Clear reporting on reach, engagement and enquiries, with useful next actions.",
-  },
-];
-
-const faqs = [
-  [
-    "Which platforms can you manage?",
-    "Plans can cover Instagram, Facebook, LinkedIn and YouTube. We choose the right mix together based on your audience and goals.",
-  ],
-  [
-    "Can I choose a custom scope?",
-    "Yes. If you need a different channel mix or content volume, we can discuss a tailored scope before work begins.",
-  ],
-  [
-    "Are advertising costs included?",
-    "Ad spend is separate from the monthly service fee unless a written proposal states otherwise.",
-  ],
-  [
-    "How do we get started?",
-    "Share your business goals, current channels and preferred plan. We will confirm the scope, access and first content calendar with you.",
-  ],
-];
-
-export default function SmmPage() {
+export default async function SmmPage() {
+  const [{ config }, sections, showcase] = await Promise.all([
+    getSiteSettings(),
+    getPageSections("smm"),
+    getPortfolioShowcase(),
+  ]);
+  const plansSection = sections.find(
+    (section) => section.sectionKey === "plans",
+  );
+  const pillarsSection = sections.find(
+    (section) => section.sectionKey === "pillars",
+  );
+  const faqsSection = sections.find((section) => section.sectionKey === "faqs");
+  if (!Array.isArray(plansSection?.data?.plans)) {
+    throw new Error("The SMM plans section is missing from the CMS.");
+  }
+  if (
+    !Array.isArray(pillarsSection?.data?.pillars) ||
+    !Array.isArray(faqsSection?.data?.faqs)
+  ) {
+    throw new Error("The SMM pillars or FAQs are missing from the CMS.");
+  }
+  const contentPillars = pillarsSection.data.pillars;
+  const faqs = faqsSection.data.faqs;
+  const plans = plansSection.data.plans.map((plan) => ({
+    name: plan.title,
+    price: plan.price,
+    note: plan.billing_period,
+    description: plan.description,
+    features: plan.features
+      .filter((feature) => feature.included !== false)
+      .map((feature) => feature.label),
+    popular: plan.is_featured,
+    offerText: plan.offer_text,
+  }));
   const phoneDigits = config.params.footer_phone.replace(/\D/g, "");
   const message = encodeURIComponent(
     "Hi, I would like to discuss social media marketing for my business.",
@@ -227,12 +179,8 @@ export default function SmmPage() {
         <div className="container">
           <div className="smm-section-heading">
             <span className="smm-section-kicker">SIMPLE MONTHLY PLANS</span>
-            <h2>Choose the rhythm that fits.</h2>
-            <p>
-              Clear starting scopes for different stages of social growth.
-              We&apos;ll confirm your channel mix and deliverables before
-              kickoff.
-            </p>
+            <h2>{plansSection.data.heading}</h2>
+            <p>{plansSection.data.description}</p>
           </div>
           <div className="smm-plan-grid">
             {plans.map((plan) => (
@@ -241,7 +189,9 @@ export default function SmmPage() {
                 key={plan.name}
               >
                 {plan.popular && (
-                  <span className="smm-popular-label">MOST POPULAR</span>
+                  <span className="smm-popular-label">
+                    {plan.offerText || "MOST POPULAR"}
+                  </span>
                 )}
                 <span className="smm-plan-name">{plan.name}</span>
                 <p className="smm-plan-description">{plan.description}</p>
@@ -281,7 +231,7 @@ export default function SmmPage() {
 
       <CampaignShowcase
         data={{
-          ...showcaseData,
+          ...showcase,
           title: "Creative in the wild",
           description:
             "A look at the campaign artwork and content concepts featured across our homepage showcase.",
@@ -296,7 +246,7 @@ export default function SmmPage() {
             <p>Get a clearer idea of how a social media engagement works.</p>
           </div>
           <div className="smm-faq-list">
-            {faqs.map(([question, answer]) => (
+            {faqs.map(({ question, answer }) => (
               <details key={question}>
                 <summary>
                   {question}

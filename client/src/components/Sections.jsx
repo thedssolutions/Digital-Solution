@@ -140,15 +140,27 @@ export function Story({ data }) {
             <div className="relative mx-auto max-w-220">
               <div className="border-text/10 border-x p-6 py-20 xl:px-15">
                 <div className="mx-auto flex flex-col items-center text-center lg:max-w-3xl">
-                  <img
-                    className="mb-7 size-52 rounded-full"
-                    src={data.ceo.image}
-                    alt={data.ceo.name}
-                  />
-                  <p className="text-text-dark font-semibold">
-                    {data.ceo.name}
-                  </p>
-                  <p className="text-text-dark text-sm">{data.ceo.role}</p>
+                  {data.ceo && (
+                    <>
+                      {data.ceo.image && (
+                        <img
+                          className="mb-7 size-52 rounded-full"
+                          src={data.ceo.image}
+                          alt={data.ceo.name ?? ""}
+                        />
+                      )}
+                      {data.ceo.name && (
+                        <p className="text-text-dark font-semibold">
+                          {data.ceo.name}
+                        </p>
+                      )}
+                      {data.ceo.role && (
+                        <p className="text-text-dark text-sm">
+                          {data.ceo.role}
+                        </p>
+                      )}
+                    </>
+                  )}
                   <div
                     className="content text-h6 mx-auto mt-12 mb-17 text-left"
                     dangerouslySetInnerHTML={{ __html: data.letter }}

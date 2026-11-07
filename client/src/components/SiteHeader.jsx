@@ -3,8 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import config from "@/config/config.json";
-import menu from "@/config/menu.json";
 
 function isActive(url, pathname) {
   if (url === "/") return pathname === "/";
@@ -50,7 +48,7 @@ function ThemeToggle({ isDark, onToggle }) {
   );
 }
 
-export default function SiteHeader() {
+export default function SiteHeader({ config, menu }) {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);

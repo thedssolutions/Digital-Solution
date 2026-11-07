@@ -4,7 +4,7 @@ const pageSectionSchema = new mongoose.Schema(
   {
     page: {
       type: String,
-      enum: ["home", "about", "pricing", "smm", "founder"],
+      enum: ["home", "about", "pricing", "smm", "founder", "legal"],
       required: true,
       index: true,
     },

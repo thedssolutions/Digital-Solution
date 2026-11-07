@@ -1,0 +1,51 @@
+import { cache } from "react";
+
+export const getPortfolioProjects = cache(
+  async function getPortfolioProjects() {
+    const apiUrl = process.env.NEXT_PUBLIC_CMS_API_URL?.replace(/\/+$/, "");
+    if (!apiUrl) {
+      throw new Error(
+        "NEXT_PUBLIC_CMS_API_URL is required to load portfolio projects.",
+      );
+    }
+
+    const response = await fetch(`${apiUrl}/portfolio`, {
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok)
+      throw new Error(`Portfolio API returned ${response.status}`);
+    const payload = await response.json();
+    if (
+      !Array.isArray(payload?.items) ||
+      payload.items.some(
+        (item) =>
+          typeof item.slug !== "string" ||
+          typeof item.title !== "string" ||
+          typeof item.image !== "string",
+      )
+    ) {
+      throw new Error("Portfolio API returned an invalid projects collection.");
+    }
+    return payload.items;
+  },
+);
+
+export async function getPortfolioShowcase() {
+  const projects = await getPortfolioProjects();
+  return {
+    enable: true,
+    title: "Live Campaign Showcase",
+    description:
+      "Explore campaign artwork and creative concepts from the portfolio.",
+    rows: Array.from({ length: Math.ceil(projects.length / 8) }, (_, index) =>
+      projects.slice(index * 8, index * 8 + 8).map((project) => ({
+        id: project.slug,
+        image: project.image,
+        industry: project.title,
+        title: project.summary,
+      })),
+    ),
+  };
+}

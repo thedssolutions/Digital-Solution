@@ -1,23 +1,12 @@
 import Link from "next/link";
 import { marked } from "marked";
 import { FaInstagram, FaYoutube, FaWhatsapp } from "react-icons/fa";
-import config from "@/config/config.json";
-import social from "@/config/social.json";
-import {
-  domesticLocations,
-  footerBottomLinks,
-  footerNavigation,
-  footerServices,
-  internationalLocations,
-} from "@/lib/footerData";
+import { getFooterSettings } from "@/lib/siteSettings";
 
 const socialIcons = {
   instagram: FaInstagram,
   youtube: FaYoutube,
 };
-
-const WHATSAPP_URL =
-  "https://wa.me/918872150361?text=Hi%2C%20I%20am%20interested%20in%20your%20services";
 
 const headingClass =
   "text-text-dark mb-5 text-sm font-bold tracking-wider uppercase";
@@ -57,7 +46,13 @@ function LocationPills({ items, prefix = "" }) {
   );
 }
 
-export default function SiteFooter() {
+export default async function SiteFooter({ config, menu, social, locations }) {
+  const footer = await getFooterSettings();
+  const footerNavigation = menu.footer_primary ?? [];
+  const footerServices = menu.footer_resource ?? [];
+  const footerBottomLinks = footer.legalLinks ?? [];
+  const phone = footer.phone || config.params.footer_phone;
+  const email = footer.email || config.params.footer_email;
   return (
     <footer className="border-border bg-light relative overflow-hidden border-t">
       {/* soft brand glow */}
@@ -87,9 +82,8 @@ export default function SiteFooter() {
               />
             </Link>
             <p className="text-text mt-5 max-w-sm text-[15px] leading-relaxed">
-              {config.params.footer_tagline} Founder-led digital marketing
-              agency serving 89+ industries — SEO, Google &amp; Meta ads, social
-              media, web design and graphic design.
+              {footer.tagline || config.params.footer_tagline}{" "}
+              {footer.description}
             </p>
             <ul className="social-icons mt-6">
               {social.main.map((item) => {
@@ -109,7 +103,7 @@ export default function SiteFooter() {
               })}
               <li>
                 <a
-                  href={WHATSAPP_URL}
+                  href={`https://wa.me/${phone.replace(/\D/g, "")}?text=Hi%2C%20I%20am%20interested%20in%20your%20services`}
                   aria-label="WhatsApp"
                   target="_blank"
                   rel="noopener noreferrer nofollow"
@@ -138,25 +132,24 @@ export default function SiteFooter() {
             <ul className="text-text space-y-3 text-[15px]">
               <li>
                 📍 <strong className="text-text-dark">Primary Office:</strong>{" "}
-                203 Continental Tower, Sector 74, Industrial Area, Phase 8B,
-                Mohali, Punjab 160055
+                {footer.address}
               </li>
               <li>
                 📞{" "}
                 <a
                   className="hover:text-primary transition-colors"
-                  href={`tel:${config.params.footer_phone.replace(/\s/g, "")}`}
+                  href={`tel:${phone.replace(/\s/g, "")}`}
                 >
-                  {config.params.footer_phone}
+                  {phone}
                 </a>
               </li>
               <li>
                 ✉️{" "}
                 <a
                   className="hover:text-primary break-all transition-colors"
-                  href={`mailto:${config.params.footer_email}`}
+                  href={`mailto:${email}`}
                 >
-                  {config.params.footer_email}
+                  {email}
                 </a>
               </li>
               <li>
@@ -168,12 +161,10 @@ export default function SiteFooter() {
                   Pay Online / Invoicing Details →
                 </Link>
               </li>
-              <li className="text-sm">
-                Mon – Sat: 9:00 AM – 6:00 PM IST · Sunday off
-              </li>
+              <li className="text-sm">{footer.hours}</li>
             </ul>
             <a
-              href={WHATSAPP_URL}
+              href={`https://wa.me/${phone.replace(/\D/g, "")}?text=Hi%2C%20I%20am%20interested%20in%20your%20services`}
               target="_blank"
               rel="noopener noreferrer nofollow"
               className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-110"
@@ -189,14 +180,14 @@ export default function SiteFooter() {
             <h4 className={headingClass}>
               Our Services Are Available In Domestic Locations
             </h4>
-            <LocationPills items={domesticLocations} />
+            <LocationPills items={locations.domestic} />
           </div>
 
           <div>
             <h4 className={headingClass}>
               Our Services Are Available In International Locations
             </h4>
-            <LocationPills items={internationalLocations} prefix="🌐 " />
+            <LocationPills items={locations.international} prefix="🌐 " />
           </div>
 
           <Link

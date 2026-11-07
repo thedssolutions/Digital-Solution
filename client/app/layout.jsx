@@ -1,44 +1,53 @@
 import Script from "next/script";
-import config from "@/config/config.json";
-import theme from "@/config/theme.json";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import FloatingSocials from "@/components/FloatingSocials";
 import ChatWidget from "@/components/ChatWidget";
 import InstagramReels from "@/components/InstagramReels";
+import {
+  getDarkThemeCss,
+  getLocations,
+  getSiteSettings,
+  getThemeVariables,
+} from "@/lib/siteSettings";
 import "@/styles/main.css";
 
-const fontFamilies = Object.entries(theme.fonts.font_family)
-  .filter(([key]) => !key.endsWith("_type"))
-  .map(([, value]) => value);
+export async function generateMetadata() {
+  const { config } = await getSiteSettings();
+  return {
+    metadataBase: new URL(config.site.base_url),
+    title: {
+      default: config.site.title,
+      template: `%s | ${config.site.title}`,
+    },
+    description: config.metadata.meta_description,
+    authors: [{ name: config.metadata.meta_author }],
+    icons: { icon: config.site.favicon },
+    openGraph: {
+      type: "website",
+      images: [config.metadata.meta_image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [config.metadata.meta_image],
+    },
+  };
+}
 
-export const metadata = {
-  metadataBase: new URL(config.site.base_url),
-  title: {
-    default: config.site.title,
-    template: `%s | ${config.site.title}`,
-  },
-  description: config.metadata.meta_description,
-  authors: [{ name: config.metadata.meta_author }],
-  icons: { icon: config.site.favicon },
-  openGraph: {
-    type: "website",
-    images: [config.metadata.meta_image],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: [config.metadata.meta_image],
-  },
-};
-
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const { config, theme, menu, social, locations } = await getSiteSettings();
+  const formattedLocations = getLocations(locations);
+  const fontFamilies = Object.entries(theme.fonts.font_family)
+    .filter(([key]) => !key.endsWith("_type"))
+    .map(([, value]) => value);
   const googleFont = fontFamilies
     .map((font) => font.replace(/ /g, "+"))
     .join("&family=");
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning style={getThemeVariables(theme)}>
       <head>
+        <style>{getDarkThemeCss(theme)}</style>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -69,7 +78,7 @@ export default function RootLayout({ children }) {
               '(() => { const saved = localStorage.getItem("ds-theme"); const theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.classList.toggle("dark", theme === "dark"); document.documentElement.dataset.theme = theme; })();',
           }}
         />
-        <SiteHeader />
+        <SiteHeader config={config} menu={menu} />
         <main
           id="main-content"
           className="overflow-x-hidden md:overflow-x-auto"
@@ -77,8 +86,13 @@ export default function RootLayout({ children }) {
           {children}
         </main>
         <InstagramReels />
-        <SiteFooter />
-        <FloatingSocials />
+        <SiteFooter
+          config={config}
+          menu={menu}
+          social={social}
+          locations={formattedLocations}
+        />
+        <FloatingSocials config={config} social={social} />
         <ChatWidget />
         <Script src="/scripts/main.js" strategy="afterInteractive" />
         <Script

@@ -3,19 +3,14 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import HeroBackdrop from "@/components/HeroBackdrop";
-import {
-  legalCategories,
-  legalServices,
-  legalTopics,
-} from "@/lib/legalContent";
 
-export default function LegalDirectory() {
+export default function LegalDirectory({ categories, topics, services }) {
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All legal support");
 
   const filteredServices = useMemo(() => {
     const term = query.trim().toLowerCase();
-    return legalServices.filter((service) => {
+    return services.filter((service) => {
       const categoryMatch =
         activeCategory === "All legal support" ||
         service.category === activeCategory;
@@ -23,7 +18,7 @@ export default function LegalDirectory() {
         `${service.title} ${service.category} ${service.summary} ${service.tags.join(" ")}`.toLowerCase();
       return categoryMatch && (!term || haystack.includes(term));
     });
-  }, [activeCategory, query]);
+  }, [activeCategory, query, services]);
 
   return (
     <>
@@ -75,7 +70,7 @@ export default function LegalDirectory() {
             </form>
             <div className="legal-popular">
               <span>POPULAR:</span>
-              {legalTopics.map((topic) => (
+              {topics.map((topic) => (
                 <button
                   type="button"
                   key={topic}
@@ -133,7 +128,7 @@ export default function LegalDirectory() {
             role="group"
             aria-label="Filter legal services by category"
           >
-            {["All legal support", ...legalCategories].map((category) => (
+            {["All legal support", ...categories].map((category) => (
               <button
                 type="button"
                 key={category}

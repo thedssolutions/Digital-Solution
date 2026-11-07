@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { marked } from "marked";
-import { getContent, getContentCollection } from "@/lib/nextContent";
+import { getContent } from "@/lib/nextContent";
 import { CallToAction, RichText, SmartLink } from "@/components/Content";
+import { getBlogPosts } from "@/lib/blog";
 import {
   BusinessNeeds,
   CampaignShowcase,
@@ -14,7 +15,9 @@ import {
 import LeadGenerationForm from "@/components/LeadGenerationForm";
 import PricingPlans from "@/components/PricingPlans";
 import VideoShowcase from "@/components/VideoShowcase";
-import { showcaseData, voicesData } from "@/lib/homeMarqueeData";
+import BlogCardMeta from "@/components/BlogCardMeta";
+import { getPortfolioShowcase } from "@/lib/portfolio";
+import { getSiteSettings } from "@/lib/siteSettings";
 
 export const metadata = {
   title: "Digital Marketing, Websites & SEO",
@@ -41,6 +44,8 @@ export default async function HomePage() {
     faq,
     pricing,
     posts,
+    showcase,
+    siteSettings,
   ] = await Promise.all([
     getContent("sections", "business-needs"),
     getContent("sections", "comparison-row"),
@@ -49,7 +54,9 @@ export default async function HomePage() {
     getContent("sections", "brands"),
     getContent("sections", "faq"),
     getContent("pricing", "-index"),
-    getContentCollection("blog"),
+    getBlogPosts(),
+    getPortfolioShowcase(),
+    getSiteSettings(),
   ]);
   const home = data;
   const latestPosts = posts
@@ -263,7 +270,7 @@ export default async function HomePage() {
 
       <BusinessNeeds data={businessNeeds.data} />
       <Comparison data={comparison.data} />
-      <CampaignShowcase data={showcaseData} />
+      <CampaignShowcase data={showcase} />
 
       {home.testimonial_quote.enable && (
         <section className="relative overflow-hidden py-16 xl:py-19">
@@ -327,6 +334,84 @@ export default async function HomePage() {
       )}
 
       <Story data={ourStory.data} />
+
+      {home.source_sections?.meet?.enable && (
+        <section className="relative overflow-hidden py-20 sm:py-24 xl:py-30">
+          <div className="pointer-events-none absolute top-0 right-0 -z-10 size-96 translate-x-1/3 -translate-y-1/4 rounded-full bg-primary/10 blur-3xl" />
+          <div className="container">
+            <div className="border-border bg-light/60 overflow-hidden rounded-[2rem] border">
+              <div className="grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-2 lg:gap-14 lg:p-12">
+                <div className="order-2 lg:order-1">
+                  <p className="text-primary mb-4 text-xs font-bold tracking-[0.18em] uppercase">
+                    {home.source_sections.meet.eyebrow}
+                  </p>
+                  <h2 className="text-h3 lg:text-h2 text-text-dark leading-tight font-semibold tracking-tight">
+                    Digital Marketing and Web Development Company in Mohali
+                  </h2>
+                  <p className="text-text mt-5 text-base leading-7 sm:text-lg sm:leading-8">
+                    {home.source_sections.meet.content}
+                  </p>
+                  <p className="text-text-light mt-4 text-sm leading-7 sm:text-base">
+                    {home.source_sections.meet.supporting_content}
+                  </p>
+                  <SmartLink className="btn btn-primary mt-6" href="/about">
+                    {`More about ${home.source_sections.meet.eyebrow}`}
+                  </SmartLink>
+                </div>
+
+                <div className="relative order-1 min-w-0 lg:order-2">
+                  <div className="border-border bg-body relative overflow-hidden rounded-[1.75rem] border p-2 shadow-[0_24px_70px_-38px_rgba(23,105,245,0.5)] sm:p-3">
+                    <img
+                      className="aspect-[4/3] w-full rounded-[1.25rem] object-cover"
+                      src="/images/about_hero.png"
+                      alt="Digital Solution team collaborating around a laptop"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="border-border bg-body absolute -bottom-4 left-3 flex max-w-[calc(100%-1.5rem)] items-center gap-3 rounded-2xl border px-4 py-3 shadow-xl sm:bottom-5 sm:left-0 sm:-translate-x-1/4 sm:px-5 sm:py-4">
+                    <span className="bg-primary/10 text-primary grid size-10 shrink-0 place-items-center rounded-full text-lg font-bold">
+                      +
+                    </span>
+                    <span className="min-w-0">
+                      <strong className="text-text-dark block text-sm sm:text-base">
+                        Creative minds. Real results.
+                      </strong>
+                      <span className="text-text-light text-xs sm:text-sm">
+                        Strategy, design & technology
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="border-border grid gap-3 border-t p-5 sm:grid-cols-3 sm:p-8 lg:px-12 lg:py-8">
+                  {home.source_sections.meet.teams.map((team, index) => (
+                    <article
+                      className="border-border bg-body flex h-full flex-col rounded-2xl border p-5 transition-colors hover:border-primary/50 sm:p-6"
+                      key={team.title}
+                    >
+                      <div>
+                        <span className="text-primary text-xs font-bold tracking-[0.16em]">
+                          0{index + 1}
+                        </span>
+                        <h3 className="text-h5 mt-3 mb-3">{team.title}</h3>
+                        <p className="text-text mb-0 text-sm leading-6">
+                          {team.content}
+                        </p>
+                      </div>
+                      <SmartLink
+                        className="text-primary mt-6 inline-flex items-center gap-2 text-sm font-semibold"
+                        href={team.link}
+                      >
+                        {team.link_label} <span aria-hidden="true">→</span>
+                      </SmartLink>
+                    </article>
+                  ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* {home.integrations.enable && (
         <section className="relative py-16 xl:py-19">
@@ -448,6 +533,11 @@ export default async function HomePage() {
                       </Link>
                     </h3>
                     <p className="mb-5">{post.data.description}</p>
+                    <BlogCardMeta
+                      className="border-border mb-4 border-t pt-4"
+                      author={post.data.author}
+                      socialLinks={siteSettings.social.floating}
+                    />
                     <Link href={`/blog/${post.id}`}>Read article →</Link>
                   </div>
                 </article>
@@ -465,7 +555,21 @@ export default async function HomePage() {
         </section>
       )}
 
-      <ClientVoices data={voicesData} />
+      <ClientVoices
+        data={{
+          enable: testimonials.data.enable,
+          title: testimonials.data.title,
+          rows: [
+            testimonials.data.testimonials.slice(
+              0,
+              Math.ceil(testimonials.data.testimonials.length / 2),
+            ),
+            testimonials.data.testimonials.slice(
+              Math.ceil(testimonials.data.testimonials.length / 2),
+            ),
+          ],
+        }}
+      />
       <FAQ data={faq.data} />
       <CallToAction />
     </>

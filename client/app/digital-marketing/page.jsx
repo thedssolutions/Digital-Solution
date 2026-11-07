@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/Content";
-import { services } from "@/lib/websiteContent";
+import { getServices } from "@/lib/services";
 
 export const metadata = {
   title: "Digital Marketing",
@@ -8,7 +8,8 @@ export const metadata = {
     "Connected digital marketing services to help businesses reach their audiences and measure progress.",
 };
 
-export default function DigitalMarketingPage() {
+export default async function DigitalMarketingPage() {
+  const services = await getServices();
   const marketingServices = services.filter((service) =>
     [
       "seo",

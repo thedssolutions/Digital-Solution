@@ -1,18 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import config from "@/config/config.json";
-import { industries } from "@/lib/industries";
-import { services } from "@/lib/websiteContent";
+import { getIndustries } from "@/lib/industriesApi";
+import { getServices } from "@/lib/services";
+import { getSiteSettings } from "@/lib/siteSettings";
 
-const featuredServices = services.slice(0, 6);
-
-export function generateStaticParams() {
-  return industries.map(({ slug }) => ({ slug }));
+export async function generateStaticParams() {
+  return (await getIndustries()).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const industry = industries.find((item) => item.slug === slug);
+  const industry = (await getIndustries()).find((item) => item.slug === slug);
   if (!industry) return {};
   return {
     title: `Digital Marketing for ${industry.title}`,
@@ -22,9 +20,15 @@ export async function generateMetadata({ params }) {
 
 export default async function IndustryDetailPage({ params }) {
   const { slug } = await params;
+  const [industries, services, { config }] = await Promise.all([
+    getIndustries(),
+    getServices(),
+    getSiteSettings(),
+  ]);
   const industry = industries.find((item) => item.slug === slug);
   if (!industry) notFound();
 
+  const featuredServices = services.slice(0, 6);
   const phone = config.params.footer_phone;
   const phoneDigits = phone.replace(/\D/g, "");
   const message = encodeURIComponent(

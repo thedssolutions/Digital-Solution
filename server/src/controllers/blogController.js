@@ -7,7 +7,20 @@ export default contentController(BlogPost, [
   "content",
   "image",
   "author",
+  "data",
   "published",
   "order",
   "updatedAt",
-]);
+], {
+  publicListFields: [
+    "title",
+    "slug",
+    "summary",
+    "image",
+    "author",
+    "data",
+    "published",
+    "order",
+    "updatedAt",
+  ],
+});

@@ -58,6 +58,26 @@
   --ds-strong: #ffffff;
   --ds-muted: #a5b2c9;
 }
+.about-reveal {
+  animation: about-rise-in 700ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+.about-reveal-delay-1 {
+  animation-delay: 120ms;
+}
+.about-reveal-item {
+  animation: about-rise-in 600ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+  animation-delay: var(--about-delay, 80ms);
+}
+@keyframes about-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 .theme-toggle {
   display: grid;
   place-items: center;
@@ -88,6 +108,10 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .about-reveal,
+  .about-reveal-item {
+    animation: none;
   }
 }
 

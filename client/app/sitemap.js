@@ -1,10 +1,11 @@
-import config from "@/config/config.json";
 import { getContentCollection } from "@/lib/nextContent";
-import { aboutPages, services } from "@/lib/websiteContent";
+import { getBlogPosts } from "@/lib/blog";
+import { getSiteSettings } from "@/lib/siteSettings";
 
 export default async function sitemap() {
-  const [posts, jobs, caseStudies, pages] = await Promise.all([
-    getContentCollection("blog"),
+  const [{ config }, posts, jobs, caseStudies, pages] = await Promise.all([
+    getSiteSettings(),
+    getBlogPosts(),
     getContentCollection("careers"),
     getContentCollection("case-study"),
     getContentCollection("pages"),
@@ -12,9 +13,7 @@ export default async function sitemap() {
   const routes = [
     "",
     "about",
-    // ...aboutPages.map((page) => `about/${page.slug}`),
     "services",
-    // ...services.map((service) => `services/${service.slug}`),
     "industries",
     "legal",
     "tools",
@@ -29,6 +28,7 @@ export default async function sitemap() {
     "careers",
     "case-study",
     "portfolio",
+    "our-portfolio",
     ...pages.map((page) => page.id),
     ...posts.map((post) => `blog/${post.id}`),
     ...jobs.map((job) => `careers/${job.id}`),

@@ -1,14 +1,18 @@
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-export function contentController(Model, fields) {
+export function contentController(Model, fields, { publicListFields } = {}) {
   const select = fields.join(" ");
   return {
     list: async (req, res) => {
       const filter = req.admin ? {} : { published: true };
       if (req.query.slug) filter.slug = String(req.query.slug).slice(0, 180);
+      const selectedFields =
+        !req.admin && !req.query.slug && publicListFields
+          ? publicListFields.join(" ")
+          : select;
       const items = await Model.find(filter)
         .sort({ order: 1, updatedAt: -1 })
-        .select(select)
+        .select(selectedFields)
         .lean();
       return res.json({ items });
     },

@@ -16,6 +16,7 @@ import { migrateLegacyContent } from "./migrateLegacyContent.js";
 import markdownContentRoutes from "./routes/markdownContent.js";
 import footerRoutes from "./routes/footer.js";
 import pageSectionRoutes from "./routes/pageSections.js";
+import siteSettingsRoutes from "./routes/siteSettings.js";
 
 const app = express();
 const origins = (
@@ -48,6 +49,7 @@ app.use("/api/industries", industryRoutes);
 app.use("/api/content", markdownContentRoutes);
 app.use("/api/footer", footerRoutes);
 app.use("/api/page-sections", pageSectionRoutes);
+app.use("/api/site-settings", siteSettingsRoutes);
 app.use("/api/blog", blogRoutes);
 app.use("/api/portfolio", portfolioRoutes);
 app.use("/api/testimonials", testimonialRoutes);

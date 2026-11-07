@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { marked } from "marked";
-import { getContent, getContentCollection } from "@/lib/nextContent";
+import { getBlogPost, getBlogPosts } from "@/lib/blog";
+import { getContent } from "@/lib/nextContent";
 import { RichText } from "@/components/Content";
 import MarkdownBody from "@/components/MarkdownBody";
+import BlogCardMeta from "@/components/BlogCardMeta";
+import { getSiteSettings } from "@/lib/siteSettings";
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 function formatDate(value) {
   if (!value) return "";
@@ -16,7 +19,20 @@ function formatDate(value) {
 
 function getArticleHeadings(body) {
   const usedIds = new Set();
-  return [...body.matchAll(/^##\s+(.+)$/gm)].map(([, rawTitle]) => {
+  const markdownHeadings = [...body.matchAll(/^##\s+(.+)$/gm)].map(
+    ([, title]) => title,
+  );
+  const rawHeadings =
+    markdownHeadings.length > 0
+      ? markdownHeadings
+      : [...body.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].map(([, title]) =>
+          title
+            .replace(/<[^>]*>/g, "")
+            .replace(/&amp;/gi, "&")
+            .trim(),
+        );
+
+  return rawHeadings.map((rawTitle) => {
     const title = rawTitle.replace(/[*_`~]/g, "").trim();
     const baseId =
       title
@@ -36,13 +52,89 @@ function getArticleHeadings(body) {
   });
 }
 
+function findClosingDiv(html, openingTagEnd) {
+  const divTags = /<\/?div\b[^>]*>/gi;
+  divTags.lastIndex = openingTagEnd;
+  let depth = 1;
+  let match;
+  while ((match = divTags.exec(html))) {
+    if (/^<\/div/i.test(match[0])) {
+      depth -= 1;
+      if (depth === 0) return match.index;
+    } else {
+      depth += 1;
+    }
+  }
+  return -1;
+}
+
+function escapeHtml(value) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function formatImportedFaqs(html) {
+  let formatted = html.replace(
+    /(<div\b[^>]*\bclass=(["'])[^"']*\bpxl-accordion\b[^"']*)\2/gi,
+    "$1 blog-faq-list$2",
+  );
+  const itemPattern =
+    /<div\b(?=[^>]*\bclass=(["'])[^"']*\bpxl--item\b[^"']*\1)[^>]*>/gi;
+  const items = [];
+  let itemMatch;
+  while ((itemMatch = itemPattern.exec(formatted))) {
+    const itemEnd = findClosingDiv(
+      formatted,
+      itemMatch.index + itemMatch[0].length,
+    );
+    if (itemEnd < 0) continue;
+
+    const itemHtml = formatted.slice(itemMatch.index, itemEnd + 6);
+    const titleMatch = itemHtml.match(
+      /<span\b(?=[^>]*\bclass=(["'])[^"']*\bpxl-title--text\b[^"']*\1)[^>]*>([\s\S]*?)<\/span>/i,
+    );
+    const answerMatch =
+      /<div\b(?=[^>]*\bclass=(["'])[^"']*\bpxl-accordion--content\b[^"']*\1)[^>]*>/i.exec(
+        itemHtml,
+      );
+    if (!titleMatch || !answerMatch) continue;
+
+    const answerStart = answerMatch.index + answerMatch[0].length;
+    const answerEnd = findClosingDiv(itemHtml, answerStart);
+    if (answerEnd < 0) continue;
+
+    const question = titleMatch[2]
+      .replace(/<[^>]*>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    const answer = itemHtml.slice(answerStart, answerEnd).trim();
+    if (!question || !answer) continue;
+
+    items.push({
+      start: itemMatch.index,
+      end: itemEnd + 6,
+      html: `<details class="blog-faq-item"><summary>${escapeHtml(question)}</summary><div class="blog-faq-answer">${answer}</div></details>`,
+    });
+  }
+
+  for (const item of items.reverse()) {
+    formatted =
+      formatted.slice(0, item.start) + item.html + formatted.slice(item.end);
+  }
+  return formatted;
+}
+
 export async function generateStaticParams() {
-  return (await getContentCollection("blog")).map(({ id }) => ({ slug: id }));
+  return (await getBlogPosts()).map(({ id }) => ({ slug: id }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const { data } = await getContent("blog", slug);
+  const { data } = await getBlogPost(slug);
   return {
     title: data.meta_title ?? data.title,
     description: data.description,
@@ -53,22 +145,33 @@ export default async function BlogArticle({ params }) {
   const { slug } = await params;
   let post;
   try {
-    post = await getContent("blog", slug);
+    post = await getBlogPost(slug);
   } catch (error) {
     if (error?.code === "ENOENT") notFound();
     throw error;
   }
-  const related = (await getContentCollection("blog"))
-    .filter((entry) => entry.id !== slug)
-    .slice(0, 3);
+  const [{ social }, allPosts] = await Promise.all([
+    getSiteSettings(),
+    getBlogPosts(),
+  ]);
+  const related = allPosts.filter((entry) => entry.id !== slug).slice(0, 3);
   const headings = getArticleHeadings(post.body);
   let headingIndex = 0;
-  const articleHtml = String(marked.parse(post.body)).replace(
-    /<h2>/g,
-    (openingTag) => {
+  const articleBody = post.body.trimStart();
+  const parsedBody = articleBody.startsWith("<")
+    ? articleBody
+    : String(marked.parse(articleBody));
+  const articleHtml = formatImportedFaqs(parsedBody).replace(
+    /<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi,
+    (_headingHtml, attributes, contents) => {
       const heading = headings[headingIndex];
       headingIndex += 1;
-      return heading ? `<h2 id="${heading.id}">` : openingTag;
+      if (!heading) return `<h2${attributes}>${contents}</h2>`;
+      const cleanAttributes = attributes.replace(
+        /\s+id\s*=\s*(["']).*?\1/i,
+        "",
+      );
+      return `<h2${cleanAttributes} id="${heading.id}">${contents}</h2>`;
     },
   );
   const articleTags = [
@@ -120,7 +223,9 @@ export default async function BlogArticle({ params }) {
                     alt=""
                   />
                 )}
-                <span className="blog-author-name">{post.data.author}</span>
+                <span className="blog-author-name">
+                  Posted by {post.data.author}
+                </span>
                 {post.data.date && (
                   <>
                     <span className="blog-meta-separator" aria-hidden="true">
@@ -140,13 +245,17 @@ export default async function BlogArticle({ params }) {
                   </>
                 )}
               </div>
+              <BlogCardMeta
+                className="blog-article-author-social"
+                socialLinks={social.floating}
+              />
             </div>
             <figure
               className={`blog-featured-image ${post.data.image_fit === "contain" ? "blog-featured-image--contain" : ""}`}
             >
               <img
                 src={post.data.image ?? "/images/blog/featured-cover.png"}
-                alt={post.data.title}
+                alt={post.data.image_alt ?? post.data.title}
               />
               {post.data.image_caption && (
                 <figcaption>{post.data.image_caption}</figcaption>
@@ -210,6 +319,11 @@ export default async function BlogArticle({ params }) {
                     <Link href={`/blog/${entry.id}`}>
                       Read article <span aria-hidden="true">→</span>
                     </Link>
+                    <BlogCardMeta
+                      className="border-border mt-4 border-t pt-4"
+                      author={entry.data.author}
+                      socialLinks={social.floating}
+                    />
                   </div>
                 </article>
               ))}
