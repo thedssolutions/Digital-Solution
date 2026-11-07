@@ -70,48 +70,36 @@ export default function PortfolioGallery({ projects }) {
       {activeProject && (
         <div
           className="portfolio-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Image preview: ${activeProject.title}`}
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setActiveProject(null);
           }}
         >
-          <section
-            className="portfolio-lightbox-panel"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="portfolio-lightbox-title"
+          <button
+            ref={closeButtonRef}
+            className="portfolio-lightbox-close"
+            type="button"
+            aria-label="Close image preview"
+            onClick={() => setActiveProject(null)}
           >
-            <button
-              ref={closeButtonRef}
-              className="portfolio-lightbox-close"
-              type="button"
-              aria-label="Close image preview"
-              onClick={() => setActiveProject(null)}
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <path d="m18 6-12 12M6 6l12 12" />
-              </svg>
-            </button>
-            <div className="portfolio-lightbox-image">
-              <img
-                src={activeProject.image}
-                alt={`${activeProject.title}: ${activeProject.summary}`}
-              />
-            </div>
-            <div className="portfolio-lightbox-caption">
-              <div>
-                <h2 id="portfolio-lightbox-title">{activeProject.title}</h2>
-                <p>{activeProject.summary}</p>
-              </div>
-              <span aria-hidden="true">CREATIVE WORK</span>
-            </div>
-          </section>
+              <path d="m18 6-12 12M6 6l12 12" />
+            </svg>
+          </button>
+          <img
+            className="portfolio-lightbox-image"
+            src={activeProject.image}
+            alt={`${activeProject.title}: ${activeProject.summary}`}
+          />
         </div>
       )}
     </>

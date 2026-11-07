@@ -18,12 +18,12 @@ export async function generateMetadata() {
   return {
     metadataBase: new URL(config.site.base_url),
     title: {
-      default: config.site.title,
-      template: `%s | ${config.site.title}`,
+      default: "Digital Marketing & Web Development Mohali",
+      template: "%s | Digital Marketing & Web Development Mohali",
     },
     description: config.metadata.meta_description,
     authors: [{ name: config.metadata.meta_author }],
-    icons: { icon: config.site.favicon },
+    icons: { icon: "/Dssolution-logo.png" },
     openGraph: {
       type: "website",
       images: [config.metadata.meta_image],
