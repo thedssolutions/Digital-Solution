@@ -52,7 +52,7 @@ export default function FloatingSocials({ config, social }) {
             rel="noopener noreferrer nofollow"
             aria-label={name}
             title={name}
-            className={`${bg} flex h-10 w-10 items-center overflow-hidden rounded-r-xl text-white shadow-lg transition-[width] duration-300 ease-out hover:w-36 focus-visible:w-36 sm:h-11 sm:w-11`}
+            className={`${bg} social-brand-link flex h-10 w-10 items-center overflow-hidden rounded-r-xl shadow-lg transition-[width] duration-300 ease-out hover:w-36 focus-visible:w-36 sm:h-11 sm:w-11`}
           >
             <span className="grid size-10 shrink-0 place-items-center sm:size-11">
               <Icon className="size-[18px]" />

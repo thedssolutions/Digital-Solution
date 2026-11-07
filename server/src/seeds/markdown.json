@@ -175,12 +175,6 @@
   },
   {
     "collection": "sections",
-    "slug": "brands",
-    "frontmatter": "enable: true\ntitle: Trusted by <strong class=\"text-primary\">10,000+</strong> local businesses to scale their bookings and growth automatically.\nimages:\n  - src: \"/images/brands/dropbox-logo-svg-150px.svg\"\n    alt: \"Dropbox\"\n  - src: \"/images/brands/hubspot-logo-svg-150.svg\"\n    alt: \"HubSpot\"\n  - src: \"/images/brands/livechat-logo-svg-150px.svg\"\n    alt: \"LiveChat\"\n  - src: \"/images/brands/pingdom-logo-svg-150px.svg\"\n    alt: \"Pingdom\"\n  - src: \"/images/brands/scapic-logo-svg-150px.svg\"\n    alt: \"Scapic\"",
-    "body": ""
-  },
-  {
-    "collection": "sections",
     "slug": "business-needs",
     "frontmatter": "enable: true\nbadge: \"\"\ntitle: \"The 5 things every <strong>Business Needs</strong>\"\nitems:\n  - image: \"/images/brands-group-1.png\"\n    number: \"01\"\n    title: \"TRAFFIC\"\n    content: \"Drive more high-quality local leads to your business through optimized Google search and social visibility.\"\n  - image: \"/images/brands-group-2.png\"\n    number: \"02\"\n    title: \"CAPTURE\"\n    content: \"Convert website visitors into real conversations using web chat widgets and fast lead capture forms.\"\n  - image: \"/images/brands-group-3.png\"\n    number: \"03\"\n    title: \"NURTURING\"\n    content: \"Automatically follow up with every lead via SMS and email so no one slips through the cracks.\"\n  - image: \"/images/brands-group-4.png\"\n    number: \"04\"\n    title: \"CONVERT\"\n    content: \"Turn prospects into paying customers by making appointment booking and payments incredibly simple.\"\n  - image: \"/images/brands-group-5.png\"\n    number: \"05\"\n    title: \"REFER\"\n    content: \"Automatically request 5-star Google reviews from happy customers to drive even more organic traffic.\"",
     "body": ""

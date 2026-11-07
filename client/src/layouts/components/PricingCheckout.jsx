@@ -112,7 +112,7 @@ export default function PricingCheckout({
               _jsx("button", {
                 onClick: () => setShowModal(false),
                 className:
-                  "absolute top-4 right-4 text-gray-500 hover:text-gray-800 dark:hover:text-white",
+                  "absolute top-4 right-4 text-gray-500 hover:text-gray-800 dark:hover:text-on-accent",
                 "aria-label": "Close",
                 children: _jsxs("svg", {
                   width: "24",
@@ -131,7 +131,7 @@ export default function PricingCheckout({
               }),
               _jsxs("h3", {
                 className:
-                  "text-h5 font-bold mb-4 text-text-dark dark:text-white",
+                  "text-h5 font-bold mb-4 text-text-dark dark:text-on-accent",
                 children: ["Unlock ", planTitle],
               }),
               _jsx("p", {
@@ -147,7 +147,7 @@ export default function PricingCheckout({
                     children: [
                       _jsx("label", {
                         className:
-                          "block text-sm font-medium text-text-dark dark:text-white mb-1",
+                          "block text-sm font-medium text-text-dark dark:text-on-accent mb-1",
                         children: "Full Name",
                       }),
                       _jsx("input", {
@@ -156,7 +156,7 @@ export default function PricingCheckout({
                         value: name,
                         onChange: (e) => setName(e.target.value),
                         className:
-                          "form-input w-full rounded-lg border-border bg-transparent focus:border-primary focus:ring focus:ring-primary/50 text-dark dark:text-white placeholder:text-text-light dark:placeholder:text-gray-400",
+                          "form-input w-full rounded-lg border-border bg-transparent focus:border-primary focus:ring focus:ring-primary/50 text-dark dark:text-on-accent placeholder:text-text-light dark:placeholder:text-gray-400",
                         placeholder: "John Doe",
                         disabled: loading,
                       }),
@@ -166,7 +166,7 @@ export default function PricingCheckout({
                     children: [
                       _jsx("label", {
                         className:
-                          "block text-sm font-medium text-text-dark dark:text-white mb-1",
+                          "block text-sm font-medium text-text-dark dark:text-on-accent mb-1",
                         children: "Email Address",
                       }),
                       _jsx("input", {
@@ -175,7 +175,7 @@ export default function PricingCheckout({
                         value: email,
                         onChange: (e) => setEmail(e.target.value),
                         className:
-                          "form-input w-full rounded-lg border-border bg-transparent focus:border-primary focus:ring focus:ring-primary/50 text-dark dark:text-white placeholder:text-text-light dark:placeholder:text-gray-400",
+                          "form-input w-full rounded-lg border-border bg-transparent focus:border-primary focus:ring focus:ring-primary/50 text-dark dark:text-on-accent placeholder:text-text-light dark:placeholder:text-gray-400",
                         placeholder: "john@example.com",
                         disabled: loading,
                       }),
@@ -193,7 +193,7 @@ export default function PricingCheckout({
                       "btn btn-primary w-full mt-6 flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed",
                     children: loading
                       ? _jsxs("svg", {
-                          className: "animate-spin h-5 w-5 text-white",
+                          className: "animate-spin h-5 w-5 text-on-accent",
                           fill: "none",
                           viewBox: "0 0 24 24",
                           children: [

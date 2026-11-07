@@ -143,7 +143,8 @@ export default function PricingPlans({ plans, labels }) {
           type="checkbox"
           data-pricing-toggle
           id="pricing-toggle"
-          className="hidden"
+          className="sr-only"
+          aria-label={`${labels?.monthly_label ?? "Monthly"} or ${labels?.yearly_label ?? "Yearly"} billing`}
           checked={yearly}
           onChange={(event) => setYearly(event.target.checked)}
         />
@@ -168,7 +169,7 @@ export default function PricingPlans({ plans, labels }) {
           >
             {plan.is_featured && (
               <>
-                <div className="bg-primary/50 absolute top-10 right-5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white">
+                <div className="bg-primary/50 text-text-dark absolute top-10 right-5 rounded-lg px-3 py-1.5 text-xs font-semibold dark:text-on-accent">
                   {plan.offer_text ?? "Most Popular"}
                 </div>
                 <div className="absolute right-0 bottom-0 -z-10 grid size-160 translate-x-1/2 translate-y-1/2 place-items-center">

@@ -34,8 +34,33 @@
   --color-text-dark: var(--ds-strong);
   --color-text-light: var(--ds-muted);
 }
+
+:root:not(.dark) [class*="text-white"] {
+  color: var(--ds-on-accent) !important;
+}
+:root:not(.dark)
+  :is(
+    [style*="color: white" i],
+    [style*="color:white" i],
+    [style*="color: #fff" i],
+    [style*="color:#fff" i],
+    [style*="color: rgb(255" i]
+  ) {
+  color: var(--ds-on-accent) !important;
+}
+
+@utility text-on-accent {
+  color: var(--ds-on-accent);
+}
+
+:root:not(.dark) .text-secondary {
+  color: #0b6f7f;
+}
 :root {
   color-scheme: light;
+  --ds-accent-soft: #e4ecff;
+  --ds-on-accent: #101b33;
+  --ds-toggle-active-bg: #e4ecff;
   --ds-primary: #1769f5;
   --ds-violet: #6254d8;
   --ds-cyan: #12b8d4;
@@ -48,6 +73,9 @@
 }
 :root.dark {
   color-scheme: dark;
+  --ds-accent-soft: #121c32;
+  --ds-on-accent: #ffffff;
+  --ds-toggle-active-bg: var(--ds-primary);
   --ds-primary: #4d8bff;
   --ds-violet: #967bff;
   --ds-cyan: #31d0e2;
@@ -57,6 +85,82 @@
   --ds-text: #d6dff0;
   --ds-strong: #ffffff;
   --ds-muted: #a5b2c9;
+}
+
+:root:not(.dark) .header-scrolled {
+  background: color-mix(in srgb, var(--ds-surface) 94%, transparent);
+}
+
+:root:not(.dark) :is(
+    .btn-primary,
+    .work-primary-link,
+    .smm-primary-link,
+    .smm-popular-label,
+    .smm-plan-cta-primary,
+    .smm-contact-button,
+    .service-card-button,
+    .service-detail-primary,
+    .services-category-filter-active,
+    .service-whatsapp-button,
+    .service-call-button,
+    .legal-search-submit,
+    .legal-category-filters button.active,
+    .legal-contact-button,
+    .industries-hero-link,
+    .industry-filter.active,
+    .industry-whatsapp,
+    .industry-call,
+    .industry-reference-whatsapp,
+    .industry-reference-bottom-cta,
+    .site-header-drawer .mobile-nav-payment
+  ) {
+  border-color: var(--ds-primary);
+  background: #4d8bff;
+  color: var(--ds-on-accent) !important;
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--ds-primary) 24%, transparent);
+}
+
+:root:not(.dark) :is(.industry-detail-side, .industry-detail-contact, .industries-orbit-core) {
+  border-color: var(--ds-border);
+  background: var(--ds-accent-soft);
+  color: var(--ds-on-accent);
+}
+
+:root:not(.dark) .service-art-icon {
+  background: var(--ds-accent-soft);
+  color: var(--ds-on-accent);
+}
+
+:root:not(.dark) :is(.showcase-card-caption, .smm-preview figcaption) {
+  background: linear-gradient(transparent, rgb(255 255 255 / 94%));
+  color: var(--ds-on-accent);
+}
+
+:root:not(.dark) .instagram-reel-overlay {
+  background: linear-gradient(
+    to top,
+    rgb(255 255 255 / 96%),
+    rgb(255 255 255 / 8%) 75%,
+    transparent
+  );
+}
+
+:root:not(.dark) .work-case-image > span {
+  border-color: var(--ds-border);
+  background: rgb(255 255 255 / 94%);
+  color: var(--ds-on-accent);
+}
+
+:root:not(.dark) .showcase-lightbox {
+  background: rgb(246 248 255 / 96%);
+}
+
+:root:not(.dark) .voice-card-avatar {
+  background: var(--ds-accent-soft);
+}
+
+.social-brand-link {
+  color: #fff !important;
 }
 .about-reveal {
   animation: about-rise-in 700ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
@@ -127,16 +231,4 @@
 .service-rotator.is-changing {
   opacity: 0;
   transform: translateY(0.25em);
-}
-
-/* Keep foreground contrast readable while the light palette is active. */
-:root:not(.dark) .text-white {
-  color: var(--ds-strong) !important;
-}
-:root:not(.dark) .btn-primary,
-:root:not(.dark) .btn-primary .text-white {
-  color: #fff !important;
-}
-:root:not(.dark) [class~="bg-dark"] .text-white {
-  color: #fff !important;
 }

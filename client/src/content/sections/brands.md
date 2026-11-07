@@ -1,4 +1,4 @@
----
+<!-- ---
 enable: true
 title: Trusted by <strong class="text-primary">10,000+</strong> local businesses to scale their bookings and growth automatically.
 images:
@@ -12,4 +12,4 @@ images:
     alt: "Pingdom"
   - src: "/images/brands/scapic-logo-svg-150px.svg"
     alt: "Scapic"
----
+--- -->

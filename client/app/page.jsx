@@ -55,7 +55,7 @@ export default async function HomePage() {
     getContent("sections", "faq"),
     getContent("pricing", "-index"),
     getBlogPosts(),
-    getPortfolioShowcase(),
+    getPortfolioShowcase(3),
     getSiteSettings(),
   ]);
   const home = data;
@@ -80,13 +80,13 @@ export default async function HomePage() {
               <p className="mx-auto mb-10 lg:w-6/12">{home.banner.content}</p>
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <SmartLink
-                  className="inline-block cursor-pointer rounded-full bg-[linear-gradient(0deg,var(--color-primary-light)_0%,var(--color-primary)_100%)] px-8 py-3 font-normal !text-white capitalize transition select-none hover:shadow-[0_0_20px_var(--color-primary-light)] hover:brightness-125 hover:transition-all hover:duration-300 hover:ease-[ease]"
+                  className="inline-block cursor-pointer rounded-full bg-[linear-gradient(0deg,var(--color-primary-light)_0%,var(--color-primary)_100%)] px-8 py-3 font-normal !text-on-accent capitalize transition select-none hover:shadow-[0_0_20px_var(--color-primary-light)] hover:brightness-125 hover:transition-all hover:duration-300 hover:ease-[ease]"
                   href={home.banner.button_primary.link}
                 >
                   {home.banner.button_primary.label}
                 </SmartLink>
                 <SmartLink
-                  className="border-text text-text-light hover:border-primary hover:bg-primary inline-block cursor-pointer rounded-full border-[1.5px] bg-transparent px-8 py-3 font-normal capitalize transition-all duration-300 select-none hover:text-white hover:shadow-[0_0_15px_var(--color-primary)]"
+                  className="border-text text-text-light hover:border-primary hover:bg-primary inline-block cursor-pointer rounded-full border-[1.5px] bg-transparent px-8 py-3 font-normal capitalize transition-all duration-300 select-none hover:text-on-accent hover:shadow-[0_0_15px_var(--color-primary)]"
                   href={home.banner.button_secondary.link}
                 >
                   {home.banner.button_secondary.label}
@@ -272,211 +272,83 @@ export default async function HomePage() {
       <Comparison data={comparison.data} />
       <CampaignShowcase data={showcase} />
 
-      {home.testimonial_quote.enable && (
-        <section className="relative overflow-hidden py-16 xl:py-19">
-          <div className="mx-auto px-8 xl:max-w-330.5!">
-            <div className="flex flex-col gap-10 lg:gap-16">
-              <div className="flex flex-col items-center gap-y-5 text-center">
-                <Heading>
-                  <RichText>{home.testimonial_quote.title}</RichText>
-                </Heading>
-              </div>
-              <div className="mb-0">
-                <hr className="h-px border-0 bg-linear-to-r from-transparent from-5% via-white/40 to-transparent to-95%" />
-                <blockquote className="border-text/20 text-h6 text-text-dark relative mx-auto max-w-220 border-x p-6 text-center xl:p-10 xl:px-15">
-                  “{home.testimonial_quote.quote}”
-                </blockquote>
-                <hr className="h-px border-0 bg-linear-to-r from-transparent from-5% via-white/40 to-transparent to-95%" />
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      <TrustedBrands data={brands.data} />
-      {home.single_testimonial.enable && (
-        <section className="relative py-16 max-lg:overflow-hidden xl:py-19">
-          <div className="mx-auto px-8 xl:max-w-330.5!">
-            <div className="grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-              <div className="flex flex-col gap-5">
-                {home.single_testimonial.stats.map((stat) => (
-                  <div
-                    className="border-border bg-light/70 rounded-2xl border p-5"
-                    key={stat.label}
-                  >
-                    <span className="text-text-dark font-semibold">
-                      {stat.value}
-                    </span>{" "}
-                    {stat.label}
-                  </div>
-                ))}
-              </div>
-              <div className="bg-light rounded-4xl px-7 py-10">
-                <blockquote className="text-h5 text-text-dark">
-                  “{home.single_testimonial.testimonial.quote}”
-                </blockquote>
-                <div className="mt-8 flex items-center gap-4">
-                  <img
-                    className="size-14 rounded-full object-cover"
-                    src={home.single_testimonial.testimonial.avatar}
-                    alt={home.single_testimonial.testimonial.name}
-                  />
-                  <p>
-                    <strong>{home.single_testimonial.testimonial.name}</strong>
-                    <br />
-                    {home.single_testimonial.testimonial.company}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      <Story data={ourStory.data} />
 
       {home.source_sections?.meet?.enable && (
-        <section className="relative overflow-hidden py-20 sm:py-24 xl:py-30">
+        <section className="home-partner-section relative overflow-hidden py-20 sm:py-24 xl:py-30">
           <div className="pointer-events-none absolute top-0 right-0 -z-10 size-96 translate-x-1/3 -translate-y-1/4 rounded-full bg-primary/10 blur-3xl" />
           <div className="container">
-            <div className="border-border bg-light/60 overflow-hidden rounded-[2rem] border">
-              <div className="grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-2 lg:gap-14 lg:p-12">
-                <div className="order-2 lg:order-1">
-                  <p className="text-primary mb-4 text-xs font-bold tracking-[0.18em] uppercase">
+            <div className="home-partner-card">
+              <div className="home-partner-main">
+                <div className="home-partner-copy">
+                  <p className="home-partner-eyebrow">
+                    <span aria-hidden="true" />
                     {home.source_sections.meet.eyebrow}
                   </p>
-                  <h2 className="text-h3 lg:text-h2 text-text-dark leading-tight font-semibold tracking-tight">
-                    Digital Marketing and Web Development Company in Mohali
+                  <h2 className="home-partner-title">
+                    A digital growth partner that works{" "}
+                    <span>with you.</span>
                   </h2>
-                  <p className="text-text mt-5 text-base leading-7 sm:text-lg sm:leading-8">
+                  <p className="home-partner-location">
+                    Digital marketing and web development company in Mohali
+                  </p>
+                  <p className="home-partner-description">
                     {home.source_sections.meet.content}
                   </p>
-                  <p className="text-text-light mt-4 text-sm leading-7 sm:text-base">
+                  <p className="home-partner-supporting">
                     {home.source_sections.meet.supporting_content}
                   </p>
-                  <SmartLink className="btn btn-primary mt-6" href="/about">
+                  <SmartLink className="home-partner-cta" href="/about">
                     {`More about ${home.source_sections.meet.eyebrow}`}
+                    <span aria-hidden="true">→</span>
                   </SmartLink>
                 </div>
 
-                <div className="relative order-1 min-w-0 lg:order-2">
-                  <div className="border-border bg-body relative overflow-hidden rounded-[1.75rem] border p-2 shadow-[0_24px_70px_-38px_rgba(23,105,245,0.5)] sm:p-3">
+                <div className="home-partner-visual">
+                  <div className="home-partner-image-frame">
                     <img
-                      className="aspect-[4/3] w-full rounded-[1.25rem] object-cover"
-                      src="/images/about_hero.png"
-                      alt="Digital Solution team collaborating around a laptop"
+                      src="/images/about/about-marketing.webp"
+                      alt="Digital growth analytics and marketing strategy"
                       loading="lazy"
                     />
-                  </div>
-                  <div className="border-border bg-body absolute -bottom-4 left-3 flex max-w-[calc(100%-1.5rem)] items-center gap-3 rounded-2xl border px-4 py-3 shadow-xl sm:bottom-5 sm:left-0 sm:-translate-x-1/4 sm:px-5 sm:py-4">
-                    <span className="bg-primary/10 text-primary grid size-10 shrink-0 place-items-center rounded-full text-lg font-bold">
-                      +
-                    </span>
-                    <span className="min-w-0">
-                      <strong className="text-text-dark block text-sm sm:text-base">
-                        Creative minds. Real results.
-                      </strong>
-                      <span className="text-text-light text-xs sm:text-sm">
-                        Strategy, design & technology
+                    <div className="home-partner-image-shade" />
+                    <div className="home-partner-image-caption">
+                      <span className="home-partner-caption-icon" aria-hidden="true">↗</span>
+                      <span>
+                        <strong>Built around your next move</strong>
+                        <small>Strategy, creativity and technology in sync</small>
                       </span>
-                    </span>
+                    </div>
+                  </div>
+                  <div className="home-partner-visual-note">
+                    <span aria-hidden="true">✦</span>
+                    <p>One connected team.<br /><strong>One clear direction.</strong></p>
                   </div>
                 </div>
               </div>
 
-              <div className="border-border grid gap-3 border-t p-5 sm:grid-cols-3 sm:p-8 lg:px-12 lg:py-8">
-                  {home.source_sections.meet.teams.map((team, index) => (
-                    <article
-                      className="border-border bg-body flex h-full flex-col rounded-2xl border p-5 transition-colors hover:border-primary/50 sm:p-6"
-                      key={team.title}
-                    >
-                      <div>
-                        <span className="text-primary text-xs font-bold tracking-[0.16em]">
-                          0{index + 1}
-                        </span>
-                        <h3 className="text-h5 mt-3 mb-3">{team.title}</h3>
-                        <p className="text-text mb-0 text-sm leading-6">
-                          {team.content}
-                        </p>
-                      </div>
-                      <SmartLink
-                        className="text-primary mt-6 inline-flex items-center gap-2 text-sm font-semibold"
-                        href={team.link}
-                      >
-                        {team.link_label} <span aria-hidden="true">→</span>
-                      </SmartLink>
-                    </article>
-                  ))}
+              <div className="home-partner-teams">
+                {home.source_sections.meet.teams.map((team, index) => (
+                  <article
+                    className="home-partner-team"
+                    key={team.title}
+                  >
+                    <span className="home-partner-team-index">
+                      0{index + 1}
+                    </span>
+                    <h3>{team.title}</h3>
+                    <p>{team.content}</p>
+                    <SmartLink href={team.link}>
+                      {team.link_label} <span aria-hidden="true">→</span>
+                    </SmartLink>
+                  </article>
+                ))}
               </div>
             </div>
           </div>
         </section>
       )}
 
-      {/* {home.integrations.enable && (
-        <section className="relative py-16 xl:py-19">
-          <div className="mx-auto px-8 xl:max-w-5xl!">
-            <div className="flex flex-col gap-10 lg:gap-16">
-              <div className="flex flex-col items-center gap-y-5 text-center">
-                <Heading>
-                  <RichText>{home.integrations.title}</RichText>
-                </Heading>
-              </div>
-              <div className="flex flex-wrap items-center justify-center gap-4">
-                {home.integrations.items.map((item) => (
-                  <div
-                    className="bg-text-light/10 grid size-28 place-items-center rounded-full p-5 backdrop-blur-xl md:size-35"
-                    key={item.alt}
-                  >
-                    <img
-                      className="max-h-14 object-contain"
-                      src={item.image}
-                      alt={item.alt}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      )} */}
-
-      {/* {home.lead_generation.enable && (
-        <section className="relative py-16 xl:py-19">
-          <div className="mx-auto px-8 xl:max-w-5xl!">
-            <div className="flex flex-col gap-10 pb-20 lg:gap-16">
-              <div className="flex flex-col items-center gap-y-5 text-center">
-                <h2 className="mx-auto mb-2 text-h3 lg:w-10/12 lg:text-h2 [&_strong]:text-primary">
-                  <RichText>{home.lead_generation.title}</RichText>
-                </h2>
-              </div>
-              <div className="mb-0 flex flex-col-reverse gap-y-10 lg:flex-row lg:gap-x-20">
-                <div className="lg:w-6/12">
-                  <h3 className="text-h5-sm mb-7 font-bold">
-                    {home.lead_generation.subtitle}
-                  </h3>
-                  <div
-                    className="space-y-4"
-                    dangerouslySetInnerHTML={{
-                      __html: marked.parse(home.lead_generation.content),
-                    }}
-                  />
-                  <ul className="green-tick-list mt-10 [&>li]:mb-8">
-                    {home.lead_generation.list.map((item) => (
-                      <li key={item}>
-                        <RichText>{item}</RichText>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="lg:w-6/12">
-                  <LeadGenerationForm image={home.lead_generation.image} />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      )} */}
+     
 
       {home.pricing.enable && (
         <section
@@ -545,7 +417,7 @@ export default async function HomePage() {
             </div>
             <div className="mt-8 text-center">
               <Link
-                className="border-text text-text-light hover:border-primary hover:bg-primary inline-block cursor-pointer rounded-full border-[1.5px] bg-transparent px-8 py-3 font-normal capitalize transition-all duration-300 select-none hover:text-white hover:shadow-[0_0_15px_var(--color-primary)]"
+                className="border-text text-text-light hover:border-primary hover:bg-primary inline-block cursor-pointer rounded-full border-[1.5px] bg-transparent px-8 py-3 font-normal capitalize transition-all duration-300 select-none hover:text-on-accent hover:shadow-[0_0_15px_var(--color-primary)]"
                 href="/blog"
               >
                 View all insights

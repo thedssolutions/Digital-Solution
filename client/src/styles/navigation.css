@@ -7,7 +7,7 @@
 }
 
 .header-scrolled .nav-link {
-  @apply text-white;
+  @apply text-on-accent;
 }
 
 .dark .header-scrolled {
@@ -15,15 +15,15 @@
 }
 
 .dark .header-scrolled .nav-link {
-  @apply text-white;
+  @apply text-on-accent;
 }
 
 .navbar-nav > .nav-item > .nav-link {
-  @apply whitespace-nowrap text-white;
+  @apply whitespace-nowrap text-on-accent;
 }
 
 .dark .navbar-nav > .nav-item > .nav-link {
-  @apply text-white;
+  @apply text-on-accent;
 }
 
 .nav-link.active {
@@ -155,7 +155,7 @@
 .site-header-drawer .mobile-nav-payment {
   @apply inline-block rounded-full px-4;
   background: linear-gradient(110deg, var(--ds-primary), var(--ds-violet));
-  color: #fff !important;
+  color: var(--ds-on-accent) !important;
 }
 
 .site-header-drawer .theme-toggle {

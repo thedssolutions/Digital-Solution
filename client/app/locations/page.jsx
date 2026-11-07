@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 const pill =
-  "border-border bg-light text-text hover:border-primary hover:bg-primary inline-block rounded-full border px-4 py-1.5 text-sm transition-colors hover:text-white";
+  "border-border bg-light text-text hover:border-primary hover:bg-primary inline-block rounded-full border px-4 py-1.5 text-sm transition-colors hover:text-on-accent";
 
 export default async function LocationsPage() {
   const { locations } = await getSiteSettings();

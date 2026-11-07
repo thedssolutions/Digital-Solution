@@ -252,7 +252,7 @@ export default function SiteHeader({ config, menu }) {
             <button
               ref={closeButtonRef}
               type="button"
-              className="border-border bg-primary/5 text-text-dark hover:border-primary hover:bg-primary grid size-9 place-items-center rounded-full border transition-colors hover:text-white"
+              className="border-border bg-primary/5 text-text-dark hover:border-primary hover:bg-primary grid size-9 place-items-center rounded-full border transition-colors hover:text-on-accent"
               aria-label="Close navigation menu"
               onClick={() => setIsMenuOpen(false)}
             >

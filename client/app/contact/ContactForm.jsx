@@ -112,7 +112,7 @@ export default function ContactForm() {
         <button
           type="submit"
           id="contact-submit"
-          className="from-primary to-primary-light focus-visible:outline-primary flex min-h-[54px] w-full items-center justify-center rounded-xl bg-gradient-to-r px-6 py-4 text-base font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-3 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          className="from-primary to-primary-light focus-visible:outline-primary flex min-h-[54px] w-full items-center justify-center rounded-xl bg-gradient-to-r px-6 py-4 text-base font-bold text-on-accent transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-3 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           disabled={sending}
         >
           {sending ? "Sending…" : "Send Message"}

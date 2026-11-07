@@ -61,11 +61,16 @@ export async function getInstagramPosts() {
   const token = process.env.INSTAGRAM_ACCESS_TOKEN;
   if (!token) return { items: fromStatic(), live: false };
 
-  const max = Number(process.env.INSTAGRAM_MAX_POSTS) || 30;
   try {
     let url = `https://graph.instagram.com/me/media?fields=${FIELDS}&limit=25&access_token=${token}`;
     const items = [];
-    while (url && items.length < max) {
+    const visitedPages = new Set();
+    while (url) {
+      if (visitedPages.has(url)) {
+        throw new Error("Instagram API pagination returned a repeated page");
+      }
+      visitedPages.add(url);
+
       const res = await fetch(url, { next: { revalidate: 3600 } }); // refresh hourly
       if (!res.ok) throw new Error(`Instagram API responded ${res.status}`);
       const json = await res.json();
@@ -76,7 +81,7 @@ export async function getInstagramPosts() {
       url = json.paging?.next;
     }
     if (!items.length) throw new Error("No posts returned");
-    return { items: items.slice(0, max), live: true };
+    return { items, live: true };
   } catch (error) {
     console.error("Instagram feed error:", error.message); // never log the token
     return { items: fromStatic(), live: false };

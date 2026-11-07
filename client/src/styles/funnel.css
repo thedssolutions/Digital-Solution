@@ -87,7 +87,7 @@
 }
 
 .dark .funnel-title {
-  color: #fff;
+  color: var(--ds-on-accent);
 }
 
 .dark .funnel-desc {

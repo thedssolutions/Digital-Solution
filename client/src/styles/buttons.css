@@ -7,7 +7,7 @@
 }
 
 .btn-primary {
-  @apply text-white;
+  @apply text-on-accent;
   background: linear-gradient(
     0deg,
     var(--color-primary-light) 0%,
@@ -25,13 +25,13 @@
 }
 
 .btn-outline {
-  @apply border-text text-text-light hover:bg-primary hover:border-primary border-[1.5px] bg-transparent transition-all duration-300 hover:text-white;
+  @apply border-text text-text-light hover:bg-primary hover:border-primary border-[1.5px] bg-transparent transition-all duration-300 hover:text-on-accent;
 }
 .btn-outline:hover {
   box-shadow: 0px 0px 15px var(--color-primary);
 }
 
 .services-category-filter[aria-pressed="true"] {
-  color: #fff !important;
+  color: var(--ds-on-accent) !important;
   background-color: var(--ds-primary) !important;
 }

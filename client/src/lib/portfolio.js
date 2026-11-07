@@ -32,20 +32,28 @@ export const getPortfolioProjects = cache(
   },
 );
 
-export async function getPortfolioShowcase() {
+export async function getPortfolioShowcase(maxRows) {
   const projects = await getPortfolioProjects();
+  const rowSize = 8;
+  const visibleProjects = Number.isInteger(maxRows)
+    ? projects.slice(0, Math.max(0, maxRows) * rowSize)
+    : projects;
   return {
     enable: true,
     title: "Live Campaign Showcase",
     description:
       "Explore campaign artwork and creative concepts from the portfolio.",
-    rows: Array.from({ length: Math.ceil(projects.length / 8) }, (_, index) =>
-      projects.slice(index * 8, index * 8 + 8).map((project) => ({
+    rows: Array.from(
+      { length: Math.ceil(visibleProjects.length / rowSize) },
+      (_, index) =>
+        visibleProjects
+          .slice(index * rowSize, index * rowSize + rowSize)
+          .map((project) => ({
         id: project.slug,
         image: project.image,
         industry: project.title,
         title: project.summary,
-      })),
+          })),
     ),
   };
 }

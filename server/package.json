@@ -7,7 +7,8 @@
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
     "import:services": "node scripts/importWordPressServices.js",
-    "sync:about": "node scripts/syncAboutContent.js"
+    "sync:about": "node scripts/syncAboutContent.js",
+    "sync:portfolio": "node scripts/syncPortfolio.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

@@ -26,6 +26,8 @@ The admin blog editor and public blog now use the same MongoDB `BlogPost` record
 
 The About Us page copy and local first-party imagery are synced to the `about/-index` MongoDB entry. After deploying the page and its assets, run `npm run sync:about` from `server/` to apply the curated source-site copy, image paths, mission, and partner values. The client renders the About page from that CMS entry.
 
+Portfolio projects and their original, locally generated SVG artwork are defined in `server/src/seeds/portfolio.json`. Run `npm run sync:portfolio` from `server/` to generate one image per project in `client/public/images/portfolio/` and upsert the 47 published projects into MongoDB. Existing project detail content is retained.
+
 ## Deploying on separate domains
 
 Deploy `server/` as a Node service connected to MongoDB. Deploy `client/` and `admin/` as separate Next.js projects, with their respective environment variables pointing to the API URL. Set the client and admin origins in the API's `ALLOWED_ORIGINS`. The admin's API URL is public by design; its write endpoints require a valid JWT issued after login. The CMS API health endpoint is `/api/health`.

@@ -119,7 +119,7 @@ export default function InstagramCarousel({ items }) {
               href={instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#0b1530] px-5 py-2.5 text-xs font-semibold text-white shadow-lg transition hover:-translate-y-0.5"
+              className="social-brand-link inline-flex items-center gap-2.5 rounded-full bg-[#0b1530] px-5 py-2.5 text-xs font-semibold shadow-lg transition hover:-translate-y-0.5"
             >
               <FaInstagram className="size-4 text-[#e1306c]" /> Follow us on
               Instagram
@@ -197,9 +197,9 @@ export default function InstagramCarousel({ items }) {
                       />
                     )}
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                  <div className="instagram-reel-overlay absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
 
-                  <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/40 px-2.5 py-1 text-[9px] font-bold tracking-widest text-white uppercase backdrop-blur">
+                  <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/40 px-2.5 py-1 text-[9px] font-bold tracking-widest text-on-accent uppercase backdrop-blur">
                     <i
                       className="size-1.5 rounded-full bg-rose-500"
                       aria-hidden="true"
@@ -215,7 +215,7 @@ export default function InstagramCarousel({ items }) {
                       type="button"
                       onClick={() => setMuted((m) => !m)}
                       aria-label={muted ? "Turn sound on" : "Mute"}
-                      className="absolute top-3 right-3 z-10 grid size-8 place-items-center rounded-full bg-black/45 text-white backdrop-blur"
+                      className="absolute top-3 right-3 z-10 grid size-8 place-items-center rounded-full bg-black/45 text-on-accent backdrop-blur"
                     >
                       {muted ? (
                         <FaVolumeMute className="size-3.5" />
@@ -235,7 +235,7 @@ export default function InstagramCarousel({ items }) {
                         type="button"
                         aria-label={`Play ${item.title}`}
                         onClick={() => setEmbedOpen(true)}
-                        className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/60 bg-white/25 text-white backdrop-blur transition hover:scale-110"
+                        className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/60 bg-white/25 text-on-accent backdrop-blur transition hover:scale-110"
                       >
                         <FaPlay className="ml-1 size-5" />
                       </button>
@@ -245,18 +245,18 @@ export default function InstagramCarousel({ items }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Open ${item.title} on Instagram`}
-                        className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/60 bg-white/25 text-white backdrop-blur transition hover:scale-110"
+                        className="absolute top-1/2 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/60 bg-white/25 text-on-accent backdrop-blur transition hover:scale-110"
                       >
                         <FaPlay className="ml-1 size-5" />
                       </a>
                     ))}
 
                   <div className="absolute right-0 bottom-0 left-0 p-4 pb-5">
-                    <h3 className="mb-1 line-clamp-2 text-base leading-tight font-extrabold text-white sm:text-lg">
+                    <h3 className="mb-1 line-clamp-2 text-base leading-tight font-extrabold text-on-accent sm:text-lg">
                       {item.title}
                     </h3>
                     {item.caption && (
-                      <p className="mb-0 line-clamp-1 text-[10px] text-white/80">
+                      <p className="mb-0 line-clamp-1 text-[10px] text-on-accent">
                         {item.caption}
                       </p>
                     )}
@@ -294,7 +294,7 @@ export default function InstagramCarousel({ items }) {
                         type="button"
                         aria-label="Close player"
                         onClick={() => setEmbedOpen(false)}
-                        className="absolute top-2 right-2 grid size-7 place-items-center rounded-full bg-black/60 text-base text-white"
+                        className="absolute top-2 right-2 grid size-7 place-items-center rounded-full bg-black/60 text-base text-on-accent"
                       >
                         ×
                       </button>

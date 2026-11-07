@@ -13,7 +13,7 @@ const headingClass =
 const linkClass =
   "text-text hover:text-primary text-[15px] transition-colors duration-200";
 const pillClass =
-  "border-border bg-body text-text hover:border-primary hover:bg-primary hover:text-white inline-block rounded-full border px-3 py-1 text-[13px] transition-colors duration-200";
+  "border-border bg-body text-text hover:border-primary hover:bg-primary hover:text-on-accent inline-block rounded-full border px-3 py-1 text-[13px] transition-colors duration-200";
 
 function LinkList({ links }) {
   return (
@@ -93,6 +93,7 @@ export default async function SiteFooter({ config, menu, social, locations }) {
                     <a
                       href={item.link}
                       aria-label={item.name}
+                      data-social={item.name.toLowerCase()}
                       target="_blank"
                       rel="noopener noreferrer nofollow"
                     >
@@ -105,6 +106,7 @@ export default async function SiteFooter({ config, menu, social, locations }) {
                 <a
                   href={`https://wa.me/${phone.replace(/\D/g, "")}?text=Hi%2C%20I%20am%20interested%20in%20your%20services`}
                   aria-label="WhatsApp"
+                  data-social="whatsapp"
                   target="_blank"
                   rel="noopener noreferrer nofollow"
                 >
@@ -167,7 +169,7 @@ export default async function SiteFooter({ config, menu, social, locations }) {
               href={`https://wa.me/${phone.replace(/\D/g, "")}?text=Hi%2C%20I%20am%20interested%20in%20your%20services`}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-110"
+              className="social-brand-link mt-5 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-semibold shadow-sm transition hover:brightness-110"
             >
               <FaWhatsapp className="size-4" /> Chat on WhatsApp →
             </a>
@@ -192,7 +194,7 @@ export default async function SiteFooter({ config, menu, social, locations }) {
 
           <Link
             href="/locations"
-            className="border-primary/30 bg-primary/5 text-primary hover:bg-primary inline-flex flex-wrap items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition-colors hover:text-white"
+            className="border-primary/30 bg-primary/5 text-primary hover:bg-primary inline-flex flex-wrap items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition-colors hover:text-on-accent"
           >
             📍 View Complete 500+ Domestic &amp; International Locations
             Directory (Tier 2, Tier 3 &amp; Tier 4 Coverage) ➔

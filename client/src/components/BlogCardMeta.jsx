@@ -32,6 +32,7 @@ export default function BlogCardMeta({
             <a
               key={label}
               href={href}
+              className={`social-${label.toLowerCase()}`}
               target="_blank"
               rel="noopener noreferrer nofollow"
               aria-label={`Follow us on ${label}`}

@@ -7,37 +7,6 @@ export async function generateMetadata() {
   return { title: "Our Work Gallery", description: data.description };
 }
 
-const galleryStats = [
-  {
-    icon: "💎",
-    value: "45+",
-    label: "BRANDS TRANSFORMED",
-    color:
-      "border-blue-200 bg-blue-100 text-blue-700 dark:border-blue-400/20 dark:bg-blue-400/10 dark:text-blue-300",
-  },
-  {
-    icon: "📈",
-    value: "15M+",
-    label: "TOTAL IMPRESSIONS",
-    color:
-      "border-emerald-200 bg-emerald-100 text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300",
-  },
-  {
-    icon: "❤️",
-    value: "8.4%",
-    label: "AVG ENGAGEMENT RATE",
-    color:
-      "border-rose-200 bg-rose-100 text-rose-700 dark:border-rose-400/20 dark:bg-rose-400/10 dark:text-rose-300",
-  },
-  {
-    icon: "🚀",
-    value: "4.8x",
-    label: "AVERAGE ADS ROAS",
-    color:
-      "border-amber-200 bg-amber-100 text-amber-700 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-300",
-  },
-];
-
 export default async function PortfolioPage() {
   const projects = await getPortfolioProjects();
 
@@ -67,8 +36,8 @@ export default async function PortfolioPage() {
               Our Work Gallery
             </h1>
             <p className="text-text-light mx-auto mt-4 max-w-3xl text-base leading-7 sm:text-lg">
-              Real campaigns designed, published, and automated for top-tier
-              Indian brands. Explore our aesthetic layout catalogs below.
+              Explore original creative concepts for Indian brands across
+              jewellery, food, fashion, wellness, real estate, and more.
             </p>
           </header>
         </div>
@@ -76,25 +45,20 @@ export default async function PortfolioPage() {
 
       <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <section
-          aria-label="Portfolio results"
-          className="mb-9 grid grid-cols-2 gap-3 sm:mb-12 sm:gap-5 lg:grid-cols-4"
+          aria-label="Portfolio overview"
+          className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--ds-border)] bg-[var(--ds-surface)] px-5 py-4 shadow-sm sm:mb-10 sm:rounded-3xl sm:px-7"
         >
-          {galleryStats.map((stat) => (
-            <article
-              key={stat.label}
-              className={`flex min-h-32 flex-col items-center justify-center rounded-2xl border px-3 py-5 text-center shadow-sm sm:min-h-40 sm:rounded-3xl ${stat.color}`}
-            >
-              <span className="text-3xl sm:text-4xl" aria-hidden="true">
-                {stat.icon}
-              </span>
-              <strong className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
-                {stat.value}
-              </strong>
-              <span className="mt-1 text-[10px] font-extrabold tracking-[.12em] sm:text-xs">
-                {stat.label}
-              </span>
-            </article>
-          ))}
+          <div>
+            <p className="text-text-dark text-lg font-extrabold sm:text-xl">
+              A distinct visual for every brief
+            </p>
+            <p className="text-text-light mt-1 text-sm">
+              Original artwork made for each featured project.
+            </p>
+          </div>
+          <p className="text-primary rounded-full border border-[var(--ds-border)] px-4 py-2 text-sm font-bold">
+            {projects.length} projects
+          </p>
         </section>
 
         <section
