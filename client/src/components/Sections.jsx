@@ -2,6 +2,13 @@ import { marked } from "marked";
 import { RichText, SmartLink } from "@/components/Content";
 import { ShowcaseMarquee, VoicesMarquee } from "@/components/MarqueeRows";
 import {
+  FiChevronDown,
+  FiEye,
+  FiHeart,
+  FiTrendingUp,
+  FiUsers,
+} from "react-icons/fi";
+import {
   SiAsana,
   SiCalendly,
   SiFacebook,
@@ -29,6 +36,8 @@ import {
   SiZapier,
   SiYoutube,
 } from "react-icons/si";
+
+const faqIcons = [FiTrendingUp, FiHeart, FiEye, FiUsers];
 
 const comparisonPlatformIcons = {
   asana: { Icon: SiAsana, color: "#f06a6a" },
@@ -399,36 +408,57 @@ export function FAQ({ data }) {
   if (!data.enable) return null;
 
   return (
-    <section className="section">
+    <section className="faq-showcase section">
       <div className="container">
-        <div className="section-container grid lg:grid-cols-2">
-          <div className="section-intro max-lg:text-center">
-            <div className="sticky top-(--header-height)">
-              <h2 className="title lg:ml-0">
-                <RichText>{data.title}</RichText>
-              </h2>
-              <p className="subtitle lg:ml-0">{data.description}</p>
-              {data.button?.enable && data.button.link && (
-                <SmartLink
-                  href={data.button.link}
-                  className="btn btn-outline mt-9"
-                >
-                  {data.button.label}
-                </SmartLink>
-              )}
+        <div className="faq-showcase-layout">
+          <div className="faq-showcase-intro">
+            <h2 className="faq-showcase-title">
+              <RichText>{data.title}</RichText>
+            </h2>
+            <p className="faq-showcase-description">{data.description}</p>
+            {data.button?.enable && data.button.link && (
+              <SmartLink
+                href={data.button.link}
+                className="faq-showcase-cta"
+              >
+                {data.button.label}
+                <span aria-hidden="true">→</span>
+              </SmartLink>
+            )}
+            <div className="faq-showcase-proof">
+              <div className="faq-showcase-avatars" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+                <span />
+              </div>
+              <p>
+                <strong>One team for every platform</strong>
+                <span>We handle your Instagram, LinkedIn, WhatsApp and more.</span>
+              </p>
             </div>
           </div>
-          <div className="section-content">
-            <div className="space-y-4">
-              {data.items.map((item) => (
+          <div className="faq-showcase-list">
+            {data.items.map((item, index) => {
+              const Icon = faqIcons[index % faqIcons.length];
+              return (
                 <details
-                  className="border-border bg-light/60 rounded-2xl border p-5"
+                  className="faq-showcase-item"
                   key={item.question}
                 >
-                  <summary className="text-text-dark cursor-pointer font-semibold">
-                    {item.question}
+                  <summary className="faq-showcase-summary">
+                    <span className="faq-showcase-icon" aria-hidden="true">
+                      <Icon />
+                    </span>
+                    <span className="faq-showcase-question">
+                      {item.question}
+                    </span>
+                    <FiChevronDown
+                      className="faq-showcase-chevron"
+                      aria-hidden="true"
+                    />
                   </summary>
-                  <div className="mt-4">
+                  <div className="faq-showcase-answer">
                     <span
                       dangerouslySetInnerHTML={{
                         __html: marked.parseInline(item.answer),
@@ -436,8 +466,8 @@ export function FAQ({ data }) {
                     />
                   </div>
                 </details>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
       </div>

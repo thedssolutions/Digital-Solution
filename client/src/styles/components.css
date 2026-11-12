@@ -6507,3 +6507,198 @@ ul.green-tick-list {
     max-height: 88vh;
   }
 }
+
+.faq-showcase {
+  background:
+    radial-gradient(
+      circle at 90% 15%,
+      color-mix(in srgb, var(--ds-primary) 7%, transparent),
+      transparent 35%
+    ),
+    var(--ds-bg);
+}
+.faq-showcase-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 6rem);
+}
+.faq-showcase-intro {
+  max-width: 470px;
+}
+.faq-showcase-title {
+  margin: 0 0 1.4rem;
+  color: var(--ds-strong);
+  font-size: clamp(2.5rem, 4.5vw, 3rem);
+  font-weight: 850;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+.faq-showcase-description {
+  max-width: 440px;
+  margin: 0;
+  color: var(--ds-muted);
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+.faq-showcase-cta {
+  display: inline-flex;
+  min-height: 49px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2rem;
+  border-radius: 999px;
+  padding: 0 28px;
+  background: var(--ds-primary);
+  box-shadow: 0 10px 22px
+    color-mix(in srgb, var(--ds-primary) 24%, transparent);
+  color: #fff !important;
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+.faq-showcase-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 25px
+    color-mix(in srgb, var(--ds-primary) 32%, transparent);
+}
+.faq-showcase-cta span {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.faq-showcase-proof {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 2rem;
+}
+.faq-showcase-avatars {
+  display: flex;
+  flex: 0 0 auto;
+  padding-left: 2px;
+}
+.faq-showcase-avatars span {
+  width: 31px;
+  height: 31px;
+  margin-left: -5px;
+  border: 2px solid var(--ds-bg);
+  border-radius: 50%;
+  background: var(--ds-primary);
+}
+.faq-showcase-avatars span:nth-child(2) {
+  background: #e33173;
+}
+.faq-showcase-avatars span:nth-child(3) {
+  background: #087bc4;
+}
+.faq-showcase-avatars span:nth-child(4) {
+  background: #18c96e;
+}
+.faq-showcase-proof p {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  color: var(--ds-muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.faq-showcase-proof strong {
+  color: var(--ds-strong);
+  font-size: 0.95rem;
+}
+.faq-showcase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.faq-showcase-item {
+  overflow: hidden;
+  border: 1px solid var(--ds-border);
+  border-radius: 18px;
+  background: var(--ds-surface);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+.faq-showcase-item[open] {
+  border-color: color-mix(in srgb, var(--ds-primary) 45%, var(--ds-border));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--ds-primary) 8%, transparent);
+}
+.faq-showcase-summary {
+  display: flex;
+  min-height: 78px;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 22px;
+  color: var(--ds-strong);
+  cursor: pointer;
+  list-style: none;
+}
+.faq-showcase-summary::-webkit-details-marker {
+  display: none;
+}
+.faq-showcase-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ds-primary) 10%, var(--ds-surface));
+  color: var(--ds-primary);
+  font-size: 21px;
+}
+.faq-showcase-question {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.faq-showcase-chevron {
+  flex: 0 0 auto;
+  color: var(--ds-muted);
+  font-size: 18px;
+  transition: transform 180ms ease;
+}
+.faq-showcase-item[open] .faq-showcase-chevron {
+  transform: rotate(180deg);
+}
+.faq-showcase-answer {
+  padding: 0 22px 18px 80px;
+  color: var(--ds-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 800px) {
+  .faq-showcase-layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .faq-showcase-intro {
+    max-width: 600px;
+  }
+  .faq-showcase-title {
+    font-size: clamp(2.25rem, 8vw, 3rem);
+  }
+}
+@media (max-width: 520px) {
+  .faq-showcase-summary {
+    min-height: 70px;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+  .faq-showcase-icon {
+    width: 38px;
+    height: 38px;
+  }
+  .faq-showcase-question {
+    font-size: 0.92rem;
+  }
+  .faq-showcase-answer {
+    padding: 0 14px 16px 64px;
+  }
+}

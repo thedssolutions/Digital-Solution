@@ -19,7 +19,7 @@ const headingClass =
 const linkClass =
   "text-text hover:text-primary text-[15px] transition-colors duration-200";
 const pillClass =
-  "border-border bg-body text-text hover:border-primary hover:bg-primary inline-block rounded-full border px-3 py-1 text-[13px] transition-colors duration-200 footer-location-pill";
+  "border-border bg-body text-text hover:border-primary hover:bg-primary inline-block rounded-full border px-2 py-1 text-[11px] transition-colors duration-200 footer-location-pill sm:px-3 sm:text-[13px]";
 
 function LinkList({ links }) {
   return (
@@ -37,7 +37,7 @@ function LinkList({ links }) {
 
 function LocationPills({ items, prefix = "" }) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-1.5 sm:gap-2">
       {items.map((location) => (
         <Link
           key={location.slug}
@@ -74,11 +74,11 @@ export default async function SiteFooter({ config, menu, social, locations }) {
         }}
       />
 
-      <div className="relative z-10 container pt-16 pb-10">
+      <div className="relative z-10 container pt-12 pb-8 sm:pt-16 sm:pb-10">
         {/* ── Top grid: brand / navigation / services / contact ── */}
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-10 lg:grid-cols-12">
           {/* Brand */}
-          <div className="sm:col-span-2 lg:col-span-4">
+          <div className="col-span-2 lg:col-span-4">
             <Link
               className="inline-flex items-center gap-3 rounded-md bg-white px-2 py-1"
               href="/"
@@ -139,7 +139,7 @@ export default async function SiteFooter({ config, menu, social, locations }) {
           </div>
 
           {/* Direct contact */}
-          <div className="sm:col-span-2 lg:col-span-4">
+          <div className="col-span-2 lg:col-span-4">
             <h4 className={headingClass}>Direct Contact</h4>
             <ul className="text-text space-y-3 text-[15px]">
               <li>
@@ -187,7 +187,7 @@ export default async function SiteFooter({ config, menu, social, locations }) {
         </div>
 
         {/* ── Locations ── */}
-        <div className="border-border mt-14 space-y-10 border-t pt-10">
+        <div className="border-border mt-10 space-y-7 border-t pt-8 sm:mt-14 sm:space-y-10 sm:pt-10">
           <div>
             <h4 className={headingClass}>
               Our Services Are Available In Domestic Locations
@@ -214,14 +214,14 @@ export default async function SiteFooter({ config, menu, social, locations }) {
 
       {/* ── Bottom bar ── */}
       <div className="border-border relative z-10 border-t">
-        <div className="container flex flex-col gap-5 py-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="container flex flex-col items-center gap-5 py-6 text-center lg:flex-row lg:justify-between lg:text-left">
           <p
             className="text-text text-sm"
             dangerouslySetInnerHTML={{
               __html: marked.parseInline(config.params.copyright),
             }}
           />
-          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 lg:justify-end">
             {footerBottomLinks.map((link) => (
               <li key={`${link.name}-${link.url}`}>
                 <Link
