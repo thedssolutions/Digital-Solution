@@ -20,7 +20,7 @@ import siteSettingsRoutes from "./routes/siteSettings.js";
 
 const app = express();
 const origins = (
-  process.env.ALLOWED_ORIGINS ?? "http://localhost:3000,http://localhost:3001"
+  process.env.ALLOWED_ORIGINS ?? "https://www.thedssolution.com"
 )
   .split(",")
   .map((value) => value.trim());
