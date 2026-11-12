@@ -1,6 +1,45 @@
+import { readFile } from "node:fs/promises";
 import { cache } from "react";
+import { join } from "node:path";
+import { parse } from "yaml";
 
 const contentApiUrl = process.env.NEXT_PUBLIC_CMS_API_URL?.replace(/\/+$/, "");
+async function getSectionFromMarkdown(sectionId) {
+  const markdown = await readFile(
+    join(process.cwd(), "src", "content", "sections", `${sectionId}.md`),
+    "utf8",
+  );
+  const frontmatter = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+  if (!frontmatter) {
+    throw new Error(
+      `The ${sectionId} Markdown file is missing YAML frontmatter.`,
+    );
+  }
+
+  const data = parse(frontmatter[1]);
+  const isValidItem = (item) =>
+    sectionId === "faq"
+      ? typeof item?.question === "string" && typeof item?.answer === "string"
+      : typeof item?.title === "string" &&
+        typeof item?.price === "string" &&
+        Array.isArray(item?.images) &&
+        item.images.every((image) => typeof image === "string");
+  if (
+    !data ||
+    typeof data !== "object" ||
+    typeof data.enable !== "boolean" ||
+    typeof data.title !== "string" ||
+    (sectionId === "faq" && typeof data.description !== "string") ||
+    !Array.isArray(data.items) ||
+    data.items.some((item) => !item || !isValidItem(item))
+  ) {
+    throw new Error(
+      `The ${sectionId} Markdown file contains invalid section data.`,
+    );
+  }
+
+  return { id: sectionId, data, body: "" };
+}
 
 function formatBody(body = "") {
   return body
@@ -56,6 +95,10 @@ async function requestContent(collection, slug) {
 }
 
 export const getContent = cache(async function getContent(collection, id) {
+  if (collection === "sections" && (id === "faq" || id === "comparison-row")) {
+    return getSectionFromMarkdown(id);
+  }
+
   const payload = await requestContent(collection, id);
   if (typeof payload?.managed !== "boolean" || !("entry" in payload)) {
     throw new Error("CMS returned an invalid content response.");

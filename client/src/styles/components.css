@@ -1054,37 +1054,55 @@
 
 /* Service cards follow the supplied dark-card / round-icon reference. */
 .service-card {
-  --service-card-bg: #09162f;
-  --service-card-fg: #f8fbff;
-  --service-card-muted: #c2cee2;
-  --service-card-line: rgb(255 255 255 / 14%);
+  --service-card-bg: var(--ds-surface);
+  --service-card-fg: var(--ds-strong);
+  --service-card-muted: var(--ds-muted);
+  --service-card-line: var(--ds-border);
+  --service-card-border: color-mix(
+    in srgb,
+    var(--ds-primary) 22%,
+    var(--ds-border)
+  );
+  --service-card-category-bg: color-mix(
+    in srgb,
+    var(--ds-primary) 8%,
+    var(--ds-surface)
+  );
+  --service-card-category-color: var(--ds-primary);
+  --service-card-hover-title: var(--ds-primary);
+  --service-card-plus-color: var(--ds-primary);
   isolation: isolate;
-  border: 1px solid color-mix(in srgb, var(--ds-primary) 32%, transparent);
+  border: 1px solid var(--service-card-border);
   border-radius: 28px;
   background:
     radial-gradient(
       ellipse at 95% 8%,
-      color-mix(in srgb, var(--ds-violet) 24%, transparent),
+      color-mix(in srgb, var(--ds-violet) 8%, transparent),
       transparent 44%
     ),
     radial-gradient(
       circle at 14% 96%,
-      color-mix(in srgb, var(--ds-cyan) 10%, transparent),
+      color-mix(in srgb, var(--ds-cyan) 6%, transparent),
       transparent 42%
     ),
     var(--service-card-bg);
   color: var(--service-card-fg);
-  box-shadow: 0 14px 30px rgb(3 12 30 / 18%);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--ds-strong) 9%, transparent);
   transition:
     transform 220ms ease,
     border-color 220ms ease,
     box-shadow 220ms ease;
 }
 :root.dark .service-card {
-  --service-card-bg: #121c32;
-  --service-card-fg: #ffffff;
-  --service-card-muted: #b9c7de;
-  --service-card-line: rgb(255 255 255 / 15%);
+  --service-card-bg: color-mix(in srgb, var(--ds-surface) 88%, #080e1a);
+  --service-card-fg: var(--ds-strong);
+  --service-card-muted: color-mix(in srgb, var(--ds-text) 88%, white);
+  --service-card-line: color-mix(in srgb, var(--ds-border) 78%, white 22%);
+  --service-card-border: color-mix(in srgb, var(--ds-border) 62%, white 38%);
+  --service-card-category-bg: rgb(255 255 255 / 9%);
+  --service-card-category-color: #a9d9ff;
+  --service-card-hover-title: color-mix(in srgb, var(--ds-cyan) 72%, white);
+  --service-card-plus-color: #a9d9ff;
   box-shadow: 0 14px 30px rgb(0 0 0 / 28%);
 }
 .service-card::before {
@@ -1119,8 +1137,8 @@
   margin-top: 10px;
   border-radius: 999px;
   padding: 8px 11px;
-  background: rgb(255 255 255 / 10%);
-  color: #a9d9ff;
+  background: var(--service-card-category-bg);
+  color: var(--service-card-category-color);
   font-size: 0.64rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -1178,7 +1196,7 @@
   transition: color 180ms ease;
 }
 .service-card:hover .service-card-title {
-  color: color-mix(in srgb, var(--ds-cyan) 72%, white);
+  color: var(--service-card-hover-title);
 }
 .service-card-summary {
   display: -webkit-box;
@@ -1244,7 +1262,7 @@
   place-items: center;
   border: 1.5px solid color-mix(in srgb, var(--ds-cyan) 65%, white);
   border-radius: 50%;
-  color: #a9d9ff;
+  color: var(--service-card-plus-color);
   font-size: 1.25rem;
   font-weight: 300;
   transition:
@@ -4642,6 +4660,23 @@
   }
 }
 
+:root.dark .industry-card,
+:root.dark .industry-reference-overview,
+:root.dark .industry-reference-insights,
+:root.dark .industry-reference-insight-grid article {
+  border-color: color-mix(in srgb, var(--ds-border) 58%, white 42%);
+}
+:root.dark .industry-reference-hero {
+  border-right-color: color-mix(in srgb, var(--ds-border) 58%, white 42%);
+  border-bottom-color: color-mix(in srgb, var(--ds-border) 58%, white 42%);
+  border-left-color: color-mix(in srgb, var(--ds-border) 58%, white 42%);
+}
+:root.dark .industry-reference-service-card {
+  border-right-color: color-mix(in srgb, var(--ds-border) 58%, white 42%);
+  border-bottom-color: color-mix(in srgb, var(--ds-border) 58%, white 42%);
+  border-left-color: color-mix(in srgb, var(--ds-border) 58%, white 42%);
+}
+
 /* social icons */
 .social-icons {
   @apply space-x-4;
@@ -4886,11 +4921,11 @@ ul.green-tick-list {
 
 /* Footer */
 .footer-label {
-  @apply text-h6 mb-11 font-semibold text-on-accent;
+  @apply text-h6 text-on-accent mb-11 font-semibold;
 }
 
 .footer-link {
-  @apply text-text transition-colors duration-200 hover:text-on-accent;
+  @apply text-text hover:text-on-accent transition-colors duration-200;
 }
 
 /* Blog article detail page */

@@ -181,7 +181,7 @@ export default function SiteHeader({ config, menu }) {
           <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
           {config.navigation_button.enable && (
             <a
-              className="btn btn-primary hidden px-5 py-2 text-sm sm:inline-block"
+              className="btn btn-primary hidden px-5 py-2 text-sm !text-white sm:inline-block"
               href={phoneLink}
               aria-label={`Call ${config.params.footer_phone}`}
             >
@@ -246,7 +246,7 @@ export default function SiteHeader({ config, menu }) {
           <div className="flex items-center gap-2">
             {config.navigation_button.enable && (
               <Link
-                className="btn btn-primary px-4 py-2 text-xs"
+                className="btn btn-primary px-4 py-2 text-xs !text-white"
                 href={config.navigation_button.link}
               >
                 {config.navigation_button.label}
@@ -255,7 +255,7 @@ export default function SiteHeader({ config, menu }) {
             <button
               ref={closeButtonRef}
               type="button"
-              className="border-border bg-primary/5 text-text-dark hover:border-primary hover:bg-primary grid size-9 place-items-center rounded-full border transition-colors hover:text-on-accent"
+              className="border-border bg-primary/5 text-text-dark hover:border-primary hover:bg-primary hover:text-on-accent grid size-9 place-items-center rounded-full border transition-colors"
               aria-label="Close navigation menu"
               onClick={() => setIsMenuOpen(false)}
             >

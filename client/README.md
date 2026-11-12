@@ -20,7 +20,9 @@ A responsive DS Solution agency website built with Next.js, React and Tailwind C
 - The Next.js App Router lives in `app`; content remains in `src/content`.
 - Add the contact and Stripe environment variables from `.env.example` in Vercel Project Settings.
 
-The contact form and booking integrations require the relevant server environment variables before they can send submissions.
+The contact form sends each submission to the admin inbox configured by `CONTACT_NOTIFICATION_EMAIL` (defaults to `info@thedssolution.com`) through Brevo. Set `BREVO_API_KEY` and a sender address verified in Brevo as `CONTACT_NOTIFICATION_FROM`. The contact form does not require GoHighLevel credentials.
+
+Booking and other integrations may require their own server environment variables.
 
 ## Services API
 

@@ -19,7 +19,7 @@ const headingClass =
 const linkClass =
   "text-text hover:text-primary text-[15px] transition-colors duration-200";
 const pillClass =
-  "border-border bg-body text-text hover:border-primary hover:bg-primary hover:text-on-accent inline-block rounded-full border px-3 py-1 text-[13px] transition-colors duration-200";
+  "border-border bg-body text-text hover:border-primary hover:bg-primary inline-block rounded-full border px-3 py-1 text-[13px] transition-colors duration-200 footer-location-pill";
 
 function LinkList({ links }) {
   return (
@@ -204,7 +204,7 @@ export default async function SiteFooter({ config, menu, social, locations }) {
 
           <Link
             href="/locations"
-            className="border-primary/30 bg-primary/5 text-primary hover:bg-primary inline-flex flex-wrap items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition-colors hover:text-on-accent"
+            className="border-primary/30 bg-primary/5 text-primary hover:bg-primary inline-flex flex-wrap items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition-colors hover:!text-white"
           >
             📍 View Complete 500+ Domestic &amp; International Locations
             Directory (Tier 2, Tier 3 &amp; Tier 4 Coverage) ➔

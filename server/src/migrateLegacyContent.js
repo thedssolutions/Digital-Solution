@@ -213,6 +213,60 @@ export async function migrateLegacyContent() {
       `Imported ${markdownEntries.length} Markdown content records into the CMS.`,
     );
 
+  const migratedFaqSection = await runOnce("faq-section-v1", async () => {
+    const entry = markdownEntries.find(
+      (item) => item.collection === "sections" && item.slug === "faq",
+    );
+    if (!entry) throw new Error("The FAQ section seed is missing.");
+
+    const data = parse(entry.frontmatter) || {};
+    await MarkdownContent.updateOne(
+      { collection: entry.collection, slug: entry.slug },
+      {
+        $set: {
+          title: String(data.title || entry.slug).slice(0, 300),
+          data,
+          body: entry.body,
+          published: data.draft !== true,
+          order: markdownEntries.indexOf(entry),
+        },
+      },
+      { upsert: true },
+    );
+  });
+  if (migratedFaqSection)
+    console.log("Updated the FAQ section from the current site content.");
+
+  const migratedComparisonSection = await runOnce(
+    "comparison-section-v1",
+    async () => {
+      const entry = markdownEntries.find(
+        (item) =>
+          item.collection === "sections" && item.slug === "comparison-row",
+      );
+      if (!entry) throw new Error("The comparison section seed is missing.");
+
+      const data = parse(entry.frontmatter) || {};
+      await MarkdownContent.updateOne(
+        { collection: entry.collection, slug: entry.slug },
+        {
+          $set: {
+            title: String(data.title || entry.slug).slice(0, 300),
+            data,
+            body: entry.body,
+            published: data.draft !== true,
+            order: markdownEntries.indexOf(entry),
+          },
+        },
+        { upsert: true },
+      );
+    },
+  );
+  if (migratedComparisonSection)
+    console.log(
+      "Updated the comparison section from the current site content.",
+    );
+
   const migratedFooter = await runOnce("footer-settings-v1", async () => {
     await FooterSettings.updateOne(
       { key: "site-footer" },

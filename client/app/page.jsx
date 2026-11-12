@@ -17,6 +17,9 @@ import PricingPlans from "@/components/PricingPlans";
 import VideoShowcase from "@/components/VideoShowcase";
 import RotatingHeroHeading from "@/components/RotatingHeroHeading";
 import BlogCardMeta from "@/components/BlogCardMeta";
+import AboutIntro from "@/components/AboutIntro";
+import StatsShowcase from "@/components/StatsShowcase";
+import MeetDigitalSolution from "@/components/MeetDigitalSolution";
 import { getPortfolioShowcase } from "@/lib/portfolio";
 import { getSiteSettings } from "@/lib/siteSettings";
 import { clientVoices } from "@/lib/clientVoices";
@@ -34,6 +37,30 @@ function Heading({ children }) {
     </h2>
   );
 }
+
+const meetTeams = [
+  {
+    title: "Experienced Web Development Team",
+    content:
+      "Our web specialists bring around a decade of IT experience and build websites around your needs, from Shopify and WordPress to React and Node.js.",
+    link: "/website-and-ui-ux-design",
+    linkLabel: "Explore web development",
+  },
+  {
+    title: "Experienced Digital Marketing Team",
+    content:
+      "Improve search visibility and website traffic with on-page and off-page SEO, Local SEO and website optimisation. We also plan Google, Meta and LinkedIn ads, email marketing and business review support to reach your target audience.",
+    link: "/digital-marketing",
+    linkLabel: "Explore digital marketing",
+  },
+  {
+    title: "Creative Design & Video Team",
+    content:
+      "Bring your brand to life with social and website banners, logos, ad creatives and Figma design, plus video editing, reels and motion graphics for YouTube, Facebook, Instagram, LinkedIn and Threads.",
+    link: "/creatives",
+    linkLabel: "Explore creative services",
+  },
+];
 
 export default async function HomePage() {
   const { data } = await getContent("homepage", "-index");
@@ -84,13 +111,13 @@ export default async function HomePage() {
               <p className="mx-auto mb-10 lg:w-6/12">{home.banner.content}</p>
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <SmartLink
-                  className="home-primary-action inline-block cursor-pointer rounded-full bg-[linear-gradient(0deg,var(--color-primary-light)_0%,var(--color-primary)_100%)] px-8 py-3 font-normal !text-on-accent capitalize transition select-none hover:shadow-[0_0_20px_var(--color-primary-light)] hover:brightness-125 hover:transition-all hover:duration-300 hover:ease-[ease]"
+                  className="home-primary-action inline-block cursor-pointer rounded-full bg-[linear-gradient(0deg,var(--color-primary-light)_0%,var(--color-primary)_100%)] px-8 py-3 font-normal !text-white capitalize transition select-none hover:shadow-[0_0_20px_var(--color-primary-light)] hover:brightness-125 hover:transition-all hover:duration-300 hover:ease-[ease]"
                   href={home.banner.button_primary.link}
                 >
                   {home.banner.button_primary.label}
                 </SmartLink>
                 <SmartLink
-                  className="home-secondary-action border-text text-text-light hover:border-primary hover:bg-primary inline-block cursor-pointer rounded-full border-[1.5px] bg-transparent px-8 py-3 font-normal capitalize transition-all duration-300 select-none hover:text-on-accent hover:shadow-[0_0_15px_var(--color-primary)]"
+                  className="home-secondary-action border-text text-text-light hover:border-primary hover:bg-primary hover:text-on-accent inline-block cursor-pointer rounded-full border-[1.5px] bg-transparent px-8 py-3 font-normal capitalize transition-all duration-300 select-none hover:shadow-[0_0_15px_var(--color-primary)]"
                   href={home.banner.button_secondary.link}
                 >
                   {home.banner.button_secondary.label}
@@ -157,7 +184,7 @@ export default async function HomePage() {
           </div>
         </section>
       )}
-
+      <AboutIntro />
       {home.why_choose?.enable && (
         <section className="relative py-6 pt-0 xl:py-2">
           <div className="mx-auto px-2 xl:max-w-330.5!">
@@ -286,84 +313,89 @@ export default async function HomePage() {
       <BusinessNeeds data={businessNeeds.data} />
       <Comparison data={comparison.data} />
       <CampaignShowcase data={showcase} />
+      <StatsShowcase />
 
-
-      {home.source_sections?.meet?.enable && (
-        <section className="home-partner-section relative overflow-hidden py-20 sm:py-24 xl:py-10">
-          <div className="pointer-events-none absolute top-0 right-0 -z-10 size-96 translate-x-1/3 -translate-y-1/4 rounded-full bg-primary/10 blur-3xl" />
-          <div className="container">
-            <div className="home-partner-card">
-              <div className="home-partner-main">
-                <div className="home-partner-copy">
-                  <p className="home-partner-eyebrow">
-                    <span aria-hidden="true" />
-                    {home.source_sections.meet.eyebrow}
-                  </p>
-                  <h2 className="home-partner-title">
-                    A digital growth partner that works{" "}
-                    <span>with you.</span>
-                  </h2>
-                  <p className="home-partner-location">
-                    Digital marketing and web development company in Mohali
-                  </p>
-                  <p className="home-partner-description">
-                    {home.source_sections.meet.content}
-                  </p>
-                  <p className="home-partner-supporting">
-                    {home.source_sections.meet.supporting_content}
-                  </p>
-                  <SmartLink className="home-partner-cta" href="/about">
-                    {`More about ${home.source_sections.meet.eyebrow}`}
-                    <span aria-hidden="true">→</span>
-                  </SmartLink>
-                </div>
-
-                <div className="home-partner-visual">
-                  <div className="home-partner-image-frame">
-                    <img
-                      src="/images/about/about-marketing.webp"
-                      alt="Digital growth analytics and marketing strategy"
-                      loading="lazy"
-                    />
-                    <div className="home-partner-image-shade" />
-                    <div className="home-partner-image-caption">
-                      <span className="home-partner-caption-icon" aria-hidden="true">↗</span>
-                      <span>
-                        <strong>Built around your next move</strong>
-                        <small>Strategy, creativity and technology in sync</small>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="home-partner-visual-note">
-                    <span aria-hidden="true">✦</span>
-                    <p>One connected team.<br /><strong>One clear direction.</strong></p>
-                  </div>
-                </div>
+      <section className="home-partner-section relative overflow-hidden py-20 sm:py-24 xl:py-10">
+        <div className="bg-primary/10 pointer-events-none absolute top-0 right-0 -z-10 size-96 translate-x-1/3 -translate-y-1/4 rounded-full blur-3xl" />
+        <div className="container">
+          <div className="home-partner-card">
+            <div className="home-partner-main">
+              <div className="home-partner-copy">
+                {/* <p className="home-partner-eyebrow">
+                  <span aria-hidden="true" />
+                  Meet Digital Solution
+                </p> */}
+                <h2 className="home-partner-title">
+                  Make your online presence work <span>for your business.</span>
+                </h2>
+                <p className="home-partner-location">
+                  Digital marketing and web development company in Mohali
+                </p>
+                <p className="home-partner-description">
+                  Digital Solution, also known as The DS Solution, is a digital
+                  marketing and web development company helping businesses build
+                  a stronger online presence. We bring strategy, creative work
+                  and technology together to help you reach your business goals.
+                </p>
+                <p className="home-partner-supporting">
+                  Customers use Google, Microsoft Bing and Yahoo Search to find
+                  products and services. A thoughtful digital presence helps
+                  your business get discovered, build trust and connect with
+                  more potential customers.
+                </p>
+                <SmartLink className="home-partner-cta" href="/about">
+                  Why choose Digital Solution?
+                  <span aria-hidden="true">→</span>
+                </SmartLink>
               </div>
 
-              <div className="home-partner-teams">
-                {home.source_sections.meet.teams.map((team, index) => (
-                  <article
-                    className="home-partner-team"
-                    key={team.title}
-                  >
-                    <span className="home-partner-team-index">
-                      0{index + 1}
+              <div className="home-partner-visual">
+                <div className="home-partner-image-frame">
+                  <img
+                    src="/images/about/about-marketing.webp"
+                    alt="Digital growth analytics and marketing strategy"
+                    loading="lazy"
+                  />
+                  <div className="home-partner-image-shade" />
+                  <div className="home-partner-image-caption">
+                    <span
+                      className="home-partner-caption-icon"
+                      aria-hidden="true"
+                    >
+                      ↗
                     </span>
-                    <h3>{team.title}</h3>
-                    <p>{team.content}</p>
-                    <SmartLink className="home-inline-action" href={team.link}>
-                      {team.link_label} <span aria-hidden="true">→</span>
-                    </SmartLink>
-                  </article>
-                ))}
+                    <span>
+                      <strong>Built around your next move</strong>
+                      <small>Strategy, creativity and technology in sync</small>
+                    </span>
+                  </div>
+                </div>
+                <div className="home-partner-visual-note">
+                  <span aria-hidden="true">✦</span>
+                  <p>
+                    One connected team.
+                    <br />
+                    <strong>One clear direction.</strong>
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
-      )}
 
-     
+            <div className="home-partner-teams">
+              {meetTeams.map((team, index) => (
+                <article className="home-partner-team" key={team.title}>
+                  <span className="home-partner-team-index">0{index + 1}</span>
+                  <h3>{team.title}</h3>
+                  <p>{team.content}</p>
+                  <SmartLink className="home-inline-action" href={team.link}>
+                    {team.linkLabel} <span aria-hidden="true">→</span>
+                  </SmartLink>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* {home.pricing.enable && (
         <section
@@ -437,7 +469,7 @@ export default async function HomePage() {
             </div>
             <div className="mt-8 text-center">
               <Link
-                className="home-secondary-action border-text text-text-light hover:border-primary hover:bg-primary inline-block cursor-pointer rounded-full border-[1.5px] bg-transparent px-8 py-3 font-normal capitalize transition-all duration-300 select-none hover:text-on-accent hover:shadow-[0_0_15px_var(--color-primary)]"
+                className="home-secondary-action border-text text-text-light hover:border-primary hover:bg-primary hover:text-on-accent inline-block cursor-pointer rounded-full border-[1.5px] bg-transparent px-8 py-3 font-normal capitalize transition-all duration-300 select-none hover:shadow-[0_0_15px_var(--color-primary)]"
                 href="/blog"
               >
                 View all insights
@@ -456,6 +488,7 @@ export default async function HomePage() {
           rows: [clientVoices.slice(0, 8), clientVoices.slice(8)],
         }}
       />
+      <MeetDigitalSolution />
       <FAQ data={faq.data} />
       <CallToAction />
     </div>

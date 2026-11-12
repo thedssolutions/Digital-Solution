@@ -1,6 +1,63 @@
 import { marked } from "marked";
 import { RichText, SmartLink } from "@/components/Content";
 import { ShowcaseMarquee, VoicesMarquee } from "@/components/MarqueeRows";
+import {
+  SiAsana,
+  SiCalendly,
+  SiFacebook,
+  SiGmail,
+  SiGoogleads,
+  SiGoogleanalytics,
+  SiGooglecalendar,
+  SiGooglepay,
+  SiGooglesearchconsole,
+  SiHubspot,
+  SiInstagram,
+  SiIntercom,
+  SiJira,
+  SiMailchimp,
+  SiMake,
+  SiMeta,
+  SiN8N,
+  SiPaytm,
+  SiPhonepe,
+  SiRazorpay,
+  SiTrello,
+  SiWhatsapp,
+  SiZendesk,
+  SiZoho,
+  SiZapier,
+  SiYoutube,
+} from "react-icons/si";
+
+const comparisonPlatformIcons = {
+  asana: { Icon: SiAsana, color: "#f06a6a" },
+  calendly: { Icon: SiCalendly, color: "#006bff" },
+  facebook: { Icon: SiFacebook, color: "#0866ff" },
+  gmail: { Icon: SiGmail, color: "#ea4335" },
+  googleads: { Icon: SiGoogleads, color: "#4285f4" },
+  googleanalytics: { Icon: SiGoogleanalytics, color: "#e37400" },
+  googlecalendar: { Icon: SiGooglecalendar, color: "#4285f4" },
+  googlepay: { Icon: SiGooglepay, color: "#4285f4" },
+  googlesearchconsole: { Icon: SiGooglesearchconsole, color: "#458cf5" },
+  hubspot: { Icon: SiHubspot, color: "#ff7a59" },
+  instagram: { Icon: SiInstagram, color: "#e4405f" },
+  intercom: { Icon: SiIntercom, color: "#1f8ded" },
+  jira: { Icon: SiJira, color: "#0052cc" },
+  mailchimp: { Icon: SiMailchimp, color: "#241c15" },
+  make: { Icon: SiMake, color: "#6d00cc" },
+  meta: { Icon: SiMeta, color: "#0866ff" },
+  n8n: { Icon: SiN8N, color: "#ea4b71" },
+  paytm: { Icon: SiPaytm, color: "#00b9f1" },
+  phonepe: { Icon: SiPhonepe, color: "#5f259f" },
+  razorpay: { Icon: SiRazorpay, color: "#0c2451" },
+  trello: { Icon: SiTrello, color: "#0052cc" },
+  whatsapp: { Icon: SiWhatsapp, color: "#25d366" },
+  zendesk: { Icon: SiZendesk, color: "#03363d" },
+  youtube: { Icon: SiYoutube, color: "#ff0000" },
+  zoho: { Icon: SiZoho, color: "#e42527" },
+  zapier: { Icon: SiZapier, color: "#ff4a00" },
+};
 
 export function BusinessNeeds({ data }) {
   if (!data.enable) return null;
@@ -89,19 +146,40 @@ export function Comparison({ data }) {
                       </span>
                     </div>
                     <div className="flex items-center justify-start gap-3 lg:min-w-90 xl:gap-5">
-                      {item.images?.slice(0, 5).map((src) => (
-                        <img
-                          className="max-h-12"
-                          src={src}
-                          alt={`${item.title} icon`}
-                          key={src}
-                        />
-                      ))}
+                      {item.images?.slice(0, 5).map((src) => {
+                        const iconName = src
+                          .split("/")
+                          .pop()
+                          .replace(/\.svg$/, "");
+                        const platformIcon = comparisonPlatformIcons[iconName];
+
+                        if (platformIcon) {
+                          const PlatformIcon = platformIcon.Icon;
+                          return (
+                            <PlatformIcon
+                              className="size-10 shrink-0"
+                              style={{ color: platformIcon.color }}
+                              aria-label={`${iconName} icon`}
+                              role="img"
+                              key={src}
+                            />
+                          );
+                        }
+
+                        return (
+                          <img
+                            className="max-h-12"
+                            src={src}
+                            alt={`${item.title} icon`}
+                            key={src}
+                          />
+                        );
+                      })}
                     </div>
                     <div className="border-border bg-body relative z-10 flex w-full max-w-60 items-center justify-center gap-x-2 rounded-full border px-4 py-2.5">
                       <span className="text-text text-base font-normal">
                         <span className="font-secondary text-h6 text-secondary font-bold">
-                          {item.price}
+                          {item.price.replace(/\$/g, "₹")}
                         </span>{" "}
                         {data.price_suffix ?? "/Per Month"}
                       </span>

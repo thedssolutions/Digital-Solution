@@ -38,6 +38,11 @@
 :root:not(.dark) [class*="text-white"] {
   color: var(--ds-on-accent) !important;
 }
+.footer-location-pill:hover {
+  border-color: var(--ds-primary);
+  background: var(--ds-primary);
+  color: #fff !important;
+}
 :root:not(.dark)
   :is(
     [style*="color: white" i],
@@ -91,7 +96,8 @@
   background: color-mix(in srgb, var(--ds-surface) 94%, transparent);
 }
 
-:root:not(.dark) :is(
+:root:not(.dark)
+  :is(
     .btn-primary,
     .work-primary-link,
     .smm-primary-link,
@@ -120,7 +126,8 @@
   box-shadow: 0 7px 18px color-mix(in srgb, var(--ds-primary) 24%, transparent);
 }
 
-:root:not(.dark) :is(.industry-detail-side, .industry-detail-contact, .industries-orbit-core) {
+:root:not(.dark)
+  :is(.industry-detail-side, .industry-detail-contact, .industries-orbit-core) {
   border-color: var(--ds-border);
   background: var(--ds-accent-soft);
   color: var(--ds-on-accent);
@@ -256,47 +263,49 @@
 
 :root:not(.dark) .home-page .btn-primary,
 :root:not(.dark) .home-page .home-partner-cta,
-:root:not(.dark) .home-page .home-primary-action {
+:root:not(.dark) .home-page .home-primary-action,
+:root:not(.dark) .header .btn-primary {
   border-color: var(--ds-primary);
-  background: #8ab3ff !important;
+  background: #1769f5 !important;
   background-image: none !important;
-  color: #101b33 !important;
+  color: #fff !important;
 }
 :root:not(.dark) .home-page .btn-primary:hover,
- :root:not(.dark) .home-page .home-partner-cta:hover,
-:root:not(.dark) .home-page .home-primary-action:hover {
-  background: #6f9fff !important;
-  color: #101b33 !important;
+:root:not(.dark) .home-page .home-partner-cta:hover,
+:root:not(.dark) .home-page .home-primary-action:hover,
+:root:not(.dark) .header .btn-primary:hover {
+  background: #0b55d9 !important;
+  color: #fff !important;
 }
 :root:not(.dark) .home-page .home-secondary-action,
 :root:not(.dark) .home-page .btn-outline {
   border-color: var(--ds-primary);
-  background: color-mix(in srgb, var(--ds-primary) 7%, var(--ds-surface));
-  color: var(--ds-primary) !important;
+  background: #1769f5;
+  color: #fff !important;
 }
 :root:not(.dark) .home-page .home-secondary-action:hover,
 :root:not(.dark) .home-page .btn-outline:hover {
   border-color: var(--ds-primary);
-  background: #8ab3ff;
-  color: #101b33 !important;
+  background: #0b55d9;
+  color: #fff !important;
 }
 :root:not(.dark) .home-page .home-inline-action {
   display: inline-flex;
   min-height: 38px;
   align-items: center;
   gap: 8px;
-  border: 1px solid color-mix(in srgb, var(--ds-primary) 35%, var(--ds-border));
+  border: 1px solid var(--ds-primary);
   border-radius: 999px;
   padding: 0 13px;
-  background: color-mix(in srgb, var(--ds-primary) 7%, var(--ds-surface));
-  color: var(--ds-primary) !important;
+  background: #1769f5;
+  color: #fff !important;
   font-size: 0.82rem;
   font-weight: 720;
   text-decoration: none;
 }
 :root:not(.dark) .home-page .home-inline-action:hover {
   border-color: var(--ds-primary);
-  background: color-mix(in srgb, var(--ds-primary) 14%, var(--ds-surface));
+  background: #0b55d9;
 }
 :root:not(.dark) .home-page .price-toggler-btn.active {
   border-color: var(--ds-primary);
@@ -331,7 +340,8 @@
 :root:not(.dark) .home-page .showcase-card:hover,
 :root:not(.dark) .home-page .showcase-card:focus-visible {
   border-color: var(--ds-primary);
-  box-shadow: 0 18px 40px -16px color-mix(in srgb, var(--ds-primary) 46%, transparent);
+  box-shadow: 0 18px 40px -16px
+    color-mix(in srgb, var(--ds-primary) 46%, transparent);
 }
 :root:not(.dark) .home-page .showcase-lightbox-close {
   display: grid;
@@ -366,13 +376,20 @@
 :root.dark .home-page .home-secondary-action,
 :root.dark .home-page .btn-outline {
   border-color: var(--ds-primary);
-  background: color-mix(in srgb, var(--ds-primary) 10%, var(--ds-surface));
-  color: var(--ds-cyan) !important;
+  background: #1769f5;
+  color: #fff !important;
 }
 :root.dark .home-page .home-inline-action {
-  border-color: color-mix(in srgb, var(--ds-primary) 55%, var(--ds-border));
-  background: color-mix(in srgb, var(--ds-primary) 12%, var(--ds-surface));
-  color: var(--ds-cyan) !important;
+  border-color: var(--ds-primary);
+  background: #1769f5;
+  color: #fff !important;
+}
+:root.dark
+  .home-page
+  :is(.home-secondary-action, .btn-outline, .home-inline-action):hover,
+:root.dark .header .btn-primary:hover {
+  background: #3881ff !important;
+  color: #fff !important;
 }
 :root.dark .home-page .home-carousel-dot[aria-current="true"] {
   background: var(--ds-primary);

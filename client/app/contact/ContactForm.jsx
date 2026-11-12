@@ -103,7 +103,9 @@ export default function ContactForm() {
             className={`m-0 rounded-xl border px-[15px] py-[13px] text-[0.92rem] leading-6 ${
               status.type === "success"
                 ? "border-green-500/35 bg-green-500/10 text-green-700 dark:text-green-300"
-                : "border-red-500/35 bg-red-500/10 text-red-700 dark:text-red-300"
+                : status.type === "warning"
+                  ? "border-amber-500/35 bg-amber-500/10 text-amber-800 dark:text-amber-300"
+                  : "border-red-500/35 bg-red-500/10 text-red-700 dark:text-red-300"
             }`}
           >
             {status.message}
@@ -112,7 +114,7 @@ export default function ContactForm() {
         <button
           type="submit"
           id="contact-submit"
-          className="from-primary to-primary-light focus-visible:outline-primary flex min-h-[54px] w-full items-center justify-center rounded-xl bg-gradient-to-r px-6 py-4 text-base font-bold text-on-accent transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-3 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          className="from-primary to-primary-light focus-visible:outline-primary flex min-h-[54px] w-full items-center justify-center rounded-xl bg-gradient-to-r px-6 py-4 text-base font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-3 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           disabled={sending}
         >
           {sending ? "Sending…" : "Send Message"}
