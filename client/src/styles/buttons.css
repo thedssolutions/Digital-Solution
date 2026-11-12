@@ -32,6 +32,6 @@
 }
 
 .services-category-filter[aria-pressed="true"] {
-  color: var(--ds-on-accent) !important;
+  color: #fff !important;
   background-color: var(--ds-primary) !important;
 }

@@ -22,7 +22,7 @@ export default function VideoShowcase() {
         aria-label="Unmute video"
         type="button"
       >
-        <span
+        {/* <span
           id="mutedIcon"
           className="relative grid size-24 place-items-center rounded-full bg-white/90 transition-all duration-300 group-hover:scale-125 hover:bg-white"
         >
@@ -57,7 +57,7 @@ export default function VideoShowcase() {
               </linearGradient>
             </defs>
           </svg>
-        </span>
+        </span> */}
       </button>
     </div>
   );

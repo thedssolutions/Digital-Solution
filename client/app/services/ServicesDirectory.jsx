@@ -76,7 +76,7 @@ export default function ServicesDirectory({ services: initialServices }) {
           return (
             <button
               aria-pressed={isActive}
-              className={`services-category-filter shrink-0 rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors ${isActive ? "services-category-filter-active border-primary bg-primary" : "border-border bg-light text-text hover:border-primary hover:text-primary"}`}
+              className={`services-category-filter shrink-0 rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors ${isActive ? "services-category-filter-active border-primary bg-primary text-white" : "border-border bg-light text-text hover:border-primary hover:text-white"}`}
               key={category}
               onClick={() => setActiveCategory(category)}
               type="button"
@@ -112,13 +112,15 @@ export default function ServicesDirectory({ services: initialServices }) {
               </span>
             </span>
             <h2 className="service-card-title">{service.title}</h2>
-            <p className="service-card-summary">{service.summary}</p>
+            <p className="service-card-summary text-white/80 text-sm leading-6">
+              {service.summary}
+            </p>
             <span className="service-card-divider" aria-hidden="true" />
             <span className="service-card-price">
               {service.price || "Custom quote"}
             </span>
             <span className="service-card-footer">
-              <span className="service-card-button">
+              <span className="service-card-button" aria-hidden="true">
                 FULL DETAILS <i aria-hidden="true">→</i>
               </span>
               <span className="service-card-plus" aria-hidden="true">
