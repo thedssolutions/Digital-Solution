@@ -10,7 +10,7 @@ import {
 } from "react";
 
 const API = (
-  process.env.NEXT_PUBLIC_CMS_API_URL || "http://localhost:4000/api"
+  process.env.NEXT_PUBLIC_CMS_API_URL || "https://digital-solution-1-h8nk.onrender.com/api"
 ).replace(/\/$/, "");
 const AuthContext = createContext(null);
 

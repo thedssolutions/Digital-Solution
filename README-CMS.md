@@ -7,8 +7,8 @@ The project keeps three top-level folders: `client/` for the public Next.js webs
 Use Node.js 20.10+ and MongoDB. Open three terminals from the repository folder:
 
 1. Shared API: `cd server`, copy `.env.example` to `.env`, set MongoDB and admin credentials, then run `npm install` and `npm run dev`.
-2. Client: `cd client`, copy `.env.example` to `.env.local`, set `NEXT_PUBLIC_CMS_API_URL=http://localhost:4000/api`, run `npm install` and `npm run dev` (website on port 3000).
-3. Admin: `cd admin`, copy `.env.example` to `.env.local`, set the **same** `NEXT_PUBLIC_CMS_API_URL=http://localhost:4000/api`, run `npm install` and `npm run dev` (admin on port 3001).
+2. Client: `cd client`, copy `.env.example` to `.env.local`, set `NEXT_PUBLIC_CMS_API_URL=https://digital-solution-1-h8nk.onrender.com/api`, run `npm install` and `npm run dev` (website on port 3000).
+3. Admin: `cd admin`, copy `.env.example` to `.env.local`, set the **same** `NEXT_PUBLIC_CMS_API_URL=https://digital-solution-1-h8nk.onrender.com/api`, run `npm install` and `npm run dev` (admin on port 3001).
 
 The API's `ALLOWED_ORIGINS` must contain the exact origins of the client and admin sites, including scheme and port. For production, configure it with the two deployed HTTPS origins. Keep `MONGODB_URI`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `ADMIN_REGISTRATION_KEY` only on the API host. On an empty database, the API hashes the bootstrap `ADMIN_PASSWORD` with bcrypt before saving the initial owner account. Passwords saved for registered accounts are also salted bcrypt hashes; they cannot be decrypted back into the original password. Set a long random `JWT_SECRET` and a separate long invitation key. Registration is invite-only and login tokens expire after eight hours.
 
