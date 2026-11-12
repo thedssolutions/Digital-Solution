@@ -224,11 +224,11 @@ export default async function SmmPage() {
               </article>
             ))}
           </div>
-          <p className="smm-plan-note">
+          {/* <p className="smm-plan-note">
             Plans are starting scopes. Final deliverables depend on your
             requirements. Paid media spend, where applicable, is agreed
             separately.
-          </p>
+          </p> */}
         </div>
       </section>
 
