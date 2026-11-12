@@ -15,9 +15,11 @@ import {
 import LeadGenerationForm from "@/components/LeadGenerationForm";
 import PricingPlans from "@/components/PricingPlans";
 import VideoShowcase from "@/components/VideoShowcase";
+import RotatingHeroHeading from "@/components/RotatingHeroHeading";
 import BlogCardMeta from "@/components/BlogCardMeta";
 import { getPortfolioShowcase } from "@/lib/portfolio";
 import { getSiteSettings } from "@/lib/siteSettings";
+import { clientVoices } from "@/lib/clientVoices";
 
 export const metadata = {
   title: "Digital Marketing, Websites & SEO",
@@ -78,9 +80,7 @@ export default async function HomePage() {
           </div>
           <div className="flex flex-wrap justify-center">
             <div className="relative mb-20 w-full text-center">
-              <h1 className="[&_strong]:text-primary mx-auto mb-8 lg:w-9/12">
-                <RichText>{home.banner.title}</RichText>
-              </h1>
+              <RotatingHeroHeading />
               <p className="mx-auto mb-10 lg:w-6/12">{home.banner.content}</p>
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <SmartLink
@@ -365,7 +365,7 @@ export default async function HomePage() {
 
      
 
-      {home.pricing.enable && (
+      {/* {home.pricing.enable && (
         <section
           className="relative my-0 rounded-[36px] bg-transparent py-16 lg:rounded-[80px] xl:py-38"
           id="pricing"
@@ -389,7 +389,7 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
-      )}
+      )} */}
 
       {latestPosts.length > 0 && (
         <section className="relative py-16 xl:py-19">
@@ -450,16 +450,10 @@ export default async function HomePage() {
       <ClientVoices
         data={{
           enable: testimonials.data.enable,
-          title: testimonials.data.title,
-          rows: [
-            testimonials.data.testimonials.slice(
-              0,
-              Math.ceil(testimonials.data.testimonials.length / 2),
-            ),
-            testimonials.data.testimonials.slice(
-              Math.ceil(testimonials.data.testimonials.length / 2),
-            ),
-          ],
+          title: "Client Stories from India & the USA",
+          description:
+            "Illustrative sample feedback with client names kept private. Replace with verified reviews before publishing.",
+          rows: [clientVoices.slice(0, 8), clientVoices.slice(8)],
         }}
       />
       <FAQ data={faq.data} />

@@ -74,7 +74,31 @@ export default function InstagramCarousel({ items }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, inView, paused, embedOpen, isVideo, total]);
 
-  if (!total) return null;
+  if (!total) {
+    return (
+      <section className="section pb-0" aria-label="From our Instagram">
+        <div className="container">
+          <div className="border-border bg-light rounded-[2rem] border px-4 py-12 text-center sm:px-8 sm:py-16">
+            <FaInstagram className="mx-auto size-7 text-[#e1306c]" />
+            <h2 className="text-text-dark mt-5 mb-3 text-3xl font-black tracking-tight sm:text-4xl">
+              Photos, videos &amp; Reels
+            </h2>
+            <p className="text-text-light mx-auto mb-6 max-w-lg text-sm">
+              See the latest posts from our Instagram profile.
+            </p>
+            <a
+              href={instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-brand-link inline-flex items-center gap-2.5 rounded-full bg-[#0b1530] px-5 py-2.5 text-xs font-semibold shadow-lg transition hover:-translate-y-0.5"
+            >
+              Follow us on Instagram
+            </a>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   const onTouchEnd = (e) => {
     if (touchX.current == null) return;
@@ -140,7 +164,7 @@ export default function InstagramCarousel({ items }) {
 
               const isActive = d === 0;
               const visible = Math.abs(d) <= 1;
-              const showEmbed = isActive && embedOpen && item.embedCode;
+              const showEmbed = isActive && embedOpen && item.embedUrl;
 
               return (
                 <article
@@ -194,6 +218,9 @@ export default function InstagramCarousel({ items }) {
                               100,
                           )
                         }
+                        onError={() => {
+                          if (item.embedUrl) setEmbedOpen(true);
+                        }}
                       />
                     )}
                   </div>
@@ -229,8 +256,8 @@ export default function InstagramCarousel({ items }) {
                   {isActive &&
                     !item.video &&
                     !showEmbed &&
-                    (item.embedCode || item.permalink) &&
-                    (item.embedCode ? (
+                  (item.embedUrl || item.permalink) &&
+                  (item.embedUrl ? (
                       <button
                         type="button"
                         aria-label={`Play ${item.title}`}
@@ -283,7 +310,7 @@ export default function InstagramCarousel({ items }) {
                   {showEmbed && (
                     <div className="absolute inset-0 z-30 bg-white">
                       <iframe
-                        src={`https://www.instagram.com/reel/${item.embedCode}/embed/`}
+                        src={item.embedUrl}
                         title={item.title}
                         className="size-full border-0"
                         allow="autoplay; encrypted-media; fullscreen"

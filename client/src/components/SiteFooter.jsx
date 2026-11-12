@@ -1,11 +1,17 @@
 import Link from "next/link";
 import { marked } from "marked";
-import { FaInstagram, FaYoutube, FaWhatsapp } from "react-icons/fa";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaWhatsapp,
+} from "react-icons/fa";
 import { getFooterSettings } from "@/lib/siteSettings";
 
 const socialIcons = {
+  facebook: FaFacebookF,
   instagram: FaInstagram,
-  youtube: FaYoutube,
+  linkedin: FaLinkedinIn,
 };
 
 const headingClass =
@@ -51,6 +57,9 @@ export default async function SiteFooter({ config, menu, social, locations }) {
   const footerNavigation = menu.footer_primary ?? [];
   const footerServices = menu.footer_resource ?? [];
   const footerBottomLinks = footer.legalLinks ?? [];
+  const footerSocials = social.floating.filter((item) =>
+    ["facebook", "instagram", "linkedin"].includes(item.name.toLowerCase()),
+  );
   const phone = footer.phone || config.params.footer_phone;
   const email = footer.email || config.params.footer_email;
   return (
@@ -86,14 +95,15 @@ export default async function SiteFooter({ config, menu, social, locations }) {
               {footer.description}
             </p>
             <ul className="social-icons mt-6">
-              {social.main.map((item) => {
-                const Icon = socialIcons[item.name];
+              {footerSocials.map((item) => {
+                const platform = item.name.toLowerCase();
+                const Icon = socialIcons[platform];
                 return (
                   <li key={item.name}>
                     <a
                       href={item.link}
                       aria-label={item.name}
-                      data-social={item.name.toLowerCase()}
+                      data-social={platform}
                       target="_blank"
                       rel="noopener noreferrer nofollow"
                     >

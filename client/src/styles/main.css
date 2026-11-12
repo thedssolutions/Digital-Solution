@@ -233,6 +233,27 @@
   transform: translateY(0.25em);
 }
 
+@keyframes hero-service-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.25em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-service-name {
+  animation: hero-service-enter 0.4s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-service-name {
+    animation: none;
+  }
+}
+
 :root:not(.dark) .home-page .btn-primary,
 :root:not(.dark) .home-page .home-partner-cta,
 :root:not(.dark) .home-page .home-primary-action {

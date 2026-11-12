@@ -1,6 +1,6 @@
 ---
 banner:
-  title: 'We build <span class="service-rotator" data-rotate="Digital Marketing|Websites|Brands|SEO Strategies|Social Campaigns">Digital Marketing</span> that moves your <strong>business forward</strong>'
+  title: "We help your business grow with digital solutions"
   content: "From brand strategy and high-performing websites to SEO and performance marketing, we bring every digital growth move together."
   button_primary:
     enable: true
@@ -61,7 +61,7 @@ why_choose:
 
 main_features:
   enable: true
-  title: 'We build <span class="service-rotator" data-rotate="Digital Marketing|Websites|Brands|SEO Strategies|Social Campaigns">Digital Marketing</span> that moves your <strong>business forward</strong>'
+  title: "A clearer strategy for growing your business online"
   content: "We align your brand, website and campaigns around the customers you want to reach and the results you need."
   items:
     - "Digital marketing without a clear strategy"

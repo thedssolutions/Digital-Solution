@@ -2,14 +2,8 @@
 // Instagram reels shown above the footer.
 // Account: https://www.instagram.com/digital__solutions___/
 //
-// HOW TO CHANGE POSTS (add / remove / reorder items freely – any count works):
-//   1. Open the reel on Instagram -> copy its link
-//      (e.g. https://www.instagram.com/reel/AbC123xyz/)
-//   2. Paste it in `url` below.  The reel plays inside the card (tap ▶).
-//   OPTIONAL: for real autoplay + loop, put the video file in
-//      /public/reels/  and set  video: "/reels/my-video.mp4"
-//   OPTIONAL: `image` = cover image (e.g. "/reels/cover-1.jpg")
-// Posts must be PUBLIC for the Instagram player to work.
+// Manual fallback entries are used only when the Instagram API is unavailable.
+// Posts must be public for the Instagram player to work.
 // ─────────────────────────────────────────────────────────────
 
 export const instagram = {
@@ -17,36 +11,13 @@ export const instagram = {
   url: "https://www.instagram.com/digital__solutions___/",
 };
 
-export const reels = [
-  {
-    title: "Behind the scenes",
-    caption: "Meet the team making things happen",
-    url: "", // e.g. "https://www.instagram.com/reel/AbC123xyz/"
-    video: "", // e.g. "/reels/behind-the-scenes.mp4"
-    image: "", // e.g. "/reels/cover-1.jpg"
-    gradient: "from-orange-300 via-rose-400 to-indigo-900",
-  },
-  {
-    title: "Made for the moments that move you.",
-    caption: "Our people · Our process · Our point of view",
-    url: "",
-    video: "",
-    image: "",
-    gradient: "from-sky-300 via-blue-500 to-indigo-900",
-  },
-  {
-    title: "Small details matter",
-    caption: "A closer look at our work",
-    url: "",
-    video: "",
-    image: "",
-    gradient: "from-amber-200 via-orange-400 to-rose-700",
-  },
-];
+export const reels = [];
 
-export function getShortcode(url = "") {
+export function getEmbedUrl(url = "") {
   const match = url.match(
-    /instagram\.com\/(?:[\w.]+\/)?(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/,
+    /instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([A-Za-z0-9_-]+)/,
   );
-  return match ? match[1] : "";
+  if (!match) return "";
+  const type = match[1] === "reels" ? "reel" : match[1];
+  return `https://www.instagram.com/${type}/${match[2]}/embed/`;
 }

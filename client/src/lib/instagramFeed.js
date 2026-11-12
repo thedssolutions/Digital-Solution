@@ -1,10 +1,10 @@
 // Server-side loader for the Instagram carousel.
 // Uses the official Instagram API (graph.instagram.com) when INSTAGRAM_ACCESS_TOKEN is set,
 // otherwise falls back to the manual list in src/lib/instagramReels.js.
-import { reels as fallbackReels, getShortcode } from "@/lib/instagramReels";
+import { reels as fallbackReels, getEmbedUrl } from "@/lib/instagramReels";
 
 const FIELDS =
-  "id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp";
+  "id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp,children{id,media_type,media_url,thumbnail_url}";
 
 const GRADIENTS = [
   "from-orange-300 via-rose-400 to-indigo-900",
@@ -26,21 +26,33 @@ function splitCaption(caption = "", fallbackTitle) {
 }
 
 function fromApi(post, index) {
-  const isVideo = post.media_type === "VIDEO";
-  const { title, caption } = splitCaption(
-    post.caption,
-    isVideo ? "Watch our latest reel" : "From our Instagram",
-  );
-  return {
-    id: post.id,
-    type: isVideo ? "video" : "image",
-    video: isVideo ? post.media_url : "",
-    image: isVideo ? post.thumbnail_url || "" : post.media_url || "",
-    title,
-    caption,
-    permalink: post.permalink,
-    gradient: GRADIENTS[index % GRADIENTS.length],
-  };
+  const media =
+    post.media_type === "CAROUSEL_ALBUM" && post.children?.data?.length
+      ? post.children.data
+      : [post];
+
+  return media
+    .filter((item) => item.media_url)
+    .map((item, mediaIndex) => {
+      const isVideo = item.media_type === "VIDEO";
+      const { title, caption } = splitCaption(
+        post.caption,
+        isVideo ? "Watch our latest reel" : "From our Instagram",
+      );
+      return {
+        id: `${post.id}-${item.id || mediaIndex}`,
+        type: isVideo ? "video" : "image",
+        video: isVideo ? item.media_url : "",
+        image: isVideo
+          ? item.thumbnail_url || ""
+          : item.media_url || item.thumbnail_url || "",
+        title,
+        caption,
+        permalink: post.permalink,
+        embedUrl: getEmbedUrl(post.permalink),
+        gradient: GRADIENTS[(index + mediaIndex) % GRADIENTS.length],
+      };
+    });
 }
 
 function fromStatic() {
@@ -52,7 +64,7 @@ function fromStatic() {
     title: reel.title,
     caption: reel.caption,
     permalink: reel.url || "",
-    embedCode: getShortcode(reel.url),
+    embedUrl: getEmbedUrl(reel.url),
     gradient: reel.gradient || GRADIENTS[index % GRADIENTS.length],
   }));
 }
@@ -75,12 +87,10 @@ export async function getInstagramPosts() {
       if (!res.ok) throw new Error(`Instagram API responded ${res.status}`);
       const json = await res.json();
       for (const post of json.data || []) {
-        if (!post.media_url) continue;
-        items.push(fromApi(post, items.length));
+        items.push(...fromApi(post, items.length));
       }
       url = json.paging?.next;
     }
-    if (!items.length) throw new Error("No posts returned");
     return { items, live: true };
   } catch (error) {
     console.error("Instagram feed error:", error.message); // never log the token
