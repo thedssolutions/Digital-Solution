@@ -4,7 +4,7 @@
 import { reels as fallbackReels, getEmbedUrl } from "@/lib/instagramReels";
 
 const FIELDS =
-  "id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp,children{id,media_type,media_url,thumbnail_url}";
+  "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{id,media_type,media_url,thumbnail_url}";
 
 const GRADIENTS = [
   "from-orange-300 via-rose-400 to-indigo-900",
@@ -74,7 +74,11 @@ export async function getInstagramPosts() {
   if (!token) return { items: fromStatic(), live: false };
 
   try {
-    let url = `https://graph.instagram.com/me/media?fields=${FIELDS}&limit=25&access_token=${token}`;
+    const firstPage = new URL("https://graph.instagram.com/me/media");
+    firstPage.searchParams.set("fields", FIELDS);
+    firstPage.searchParams.set("limit", "25");
+    firstPage.searchParams.set("access_token", token);
+    let url = firstPage.toString();
     const items = [];
     const visitedPages = new Set();
     while (url) {
@@ -84,7 +88,31 @@ export async function getInstagramPosts() {
       visitedPages.add(url);
 
       const res = await fetch(url, { next: { revalidate: 3600 } }); // refresh hourly
-      if (!res.ok) throw new Error(`Instagram API responded ${res.status}`);
+      if (!res.ok) {
+        const responseText = await res.text();
+        let apiError;
+        try {
+          apiError = JSON.parse(responseText).error;
+        } catch {
+          apiError = null;
+        }
+        const details = apiError
+          ? [
+              apiError.message,
+              apiError.type,
+              apiError.code,
+              apiError.error_subcode,
+            ]
+              .filter(
+                (value) =>
+                  value !== undefined && value !== null && value !== "",
+              )
+              .join(" | ")
+          : "";
+        throw new Error(
+          `Instagram API responded ${res.status}${details ? `: ${details}` : ""}`,
+        );
+      }
       const json = await res.json();
       for (const post of json.data || []) {
         items.push(...fromApi(post, items.length));
