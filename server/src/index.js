@@ -20,13 +20,21 @@ import siteSettingsRoutes from "./routes/siteSettings.js";
 import contactSubmissionRoutes from "./routes/contactSubmissions.js";
 
 const app = express();
-const defaultOrigins = ["https://www.thedssolution.com"];
-if (process.env.NODE_ENV !== "production") {
+const isProduction = process.env.NODE_ENV === "production";
+const defaultOrigins = [
+  "https://www.thedssolution.com",
+  "https://digital-solution-admin.vercel.app",
+];
+if (!isProduction) {
   defaultOrigins.push("http://localhost:3000", "http://localhost:3001");
 }
-const origins = (process.env.ALLOWED_ORIGINS ?? defaultOrigins.join(","))
+const configuredOrigins = (process.env.ALLOWED_ORIGINS ?? "")
   .split(",")
-  .map((value) => value.trim());
+  .map((value) => value.trim())
+  .filter(Boolean);
+const origins = [...new Set([...defaultOrigins, ...configuredOrigins])].filter(
+  (origin) => !isProduction || !/^https?:\/\/localhost(?::\d+)?$/i.test(origin),
+);
 app.disable("x-powered-by");
 app.use(helmet());
 app.use(
