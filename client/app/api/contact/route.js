@@ -38,14 +38,14 @@ export async function POST(request) {
     return json({ success: false, error: "Enter a valid email address" }, 400);
   }
 
-  const brevoApiKey = process.env.BREVO_API_KEY;
+  const resendApiKey = process.env.RESEND_API_KEY;
   const notificationFrom = process.env.CONTACT_NOTIFICATION_FROM;
   const notificationEmail =
     process.env.CONTACT_NOTIFICATION_EMAIL || "info@thedssolution.com";
 
-  if (!brevoApiKey || !notificationFrom) {
+  if (!resendApiKey || !notificationFrom) {
     console.error(
-      "Missing BREVO_API_KEY or CONTACT_NOTIFICATION_FROM environment variables",
+      "Missing RESEND_API_KEY or CONTACT_NOTIFICATION_FROM environment variables",
     );
     return json(
       { success: false, error: "Email notifications are not configured" },
@@ -57,23 +57,19 @@ export async function POST(request) {
   const textContent = `A new message was sent from the website contact form.\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nMessage:\n${message}`;
 
   try {
-    const emailResponse = await fetch("https://api.brevo.com/v3/smtp/email", {
+    const emailResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
-        "api-key": brevoApiKey,
+        Authorization: `Bearer ${resendApiKey}`,
         "Content-Type": "application/json",
-        accept: "application/json",
       },
       body: JSON.stringify({
-        sender: {
-          name: "Digital Solution Website",
-          email: notificationFrom,
-        },
-        to: [{ email: notificationEmail }],
-        replyTo: { email, name },
+        from: `Digital Solution Website <${notificationFrom}>`,
+        to: [notificationEmail],
+        reply_to: email,
         subject: "New website contact form message",
-        textContent,
-        htmlContent: `<h2>New website contact form message</h2><p><strong>Name:</strong> ${escapeHtml(name)}<br><strong>Email:</strong> ${escapeHtml(email)}<br><strong>Phone:</strong> ${escapeHtml(phone)}</p><p><strong>Message:</strong><br>${escapedMessage}</p>`,
+        text: textContent,
+        html: `<h2>New website contact form message</h2><p><strong>Name:</strong> ${escapeHtml(name)}<br><strong>Email:</strong> ${escapeHtml(email)}<br><strong>Phone:</strong> ${escapeHtml(phone)}</p><p><strong>Message:</strong><br>${escapedMessage}</p>`,
       }),
     });
 
@@ -84,26 +80,30 @@ export async function POST(request) {
         const responseBody = JSON.parse(responseText);
         if (typeof responseBody.message === "string") {
           detail = responseBody.message;
-        } else if (typeof responseBody.code === "string") {
-          detail = responseBody.code;
+        } else if (typeof responseBody.name === "string") {
+          detail = responseBody.name;
         }
       } catch {
         detail = "";
       }
-      detail = detail.split(brevoApiKey).join("[redacted]").slice(0, 240);
+      detail = detail
+        .split(resendApiKey)
+        .join("[redacted]")
+        .replace(/\s+/g, " ")
+        .slice(0, 240);
       console.error(
-        `Brevo API error ${emailResponse.status}${detail ? `: ${detail}` : ""}`,
+        `Resend API error ${emailResponse.status}${detail ? `: ${detail}` : ""}`,
       );
       return json(
         {
           success: false,
-          error: `Brevo rejected the email request (HTTP ${emailResponse.status})${detail ? `: ${detail}` : ""}.`,
+          error: `Email provider rejected the request (HTTP ${emailResponse.status})${detail ? `: ${detail}` : ""}.`,
         },
         502,
       );
     }
   } catch (error) {
-    console.error("Brevo notification request failed:", error);
+    console.error("Resend notification request failed:", error);
     return json(
       {
         success: false,
