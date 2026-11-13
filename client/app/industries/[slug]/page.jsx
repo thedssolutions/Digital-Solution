@@ -29,7 +29,8 @@ export default async function IndustryDetailPage({ params }) {
   if (!industry) notFound();
 
   const featuredServices = services.slice(0, 6);
-  const phone = config.params.footer_phone;
+  const phone =
+    config.params.footer_phone_secondary || config.params.footer_phone;
   const phoneDigits = phone.replace(/\D/g, "");
   const message = encodeURIComponent(
     `Hi, I run a ${industry.title.toLowerCase()} business and would like to discuss a growth plan.`,

@@ -37,8 +37,6 @@ export default async function SmmPage() {
   const faqs = faqsSection.data.faqs;
   const plans = plansSection.data.plans.map((plan) => ({
     name: plan.title,
-    price: plan.price,
-    note: plan.billing_period,
     description: plan.description,
     features: plan.features
       .filter((feature) => feature.included !== false)
@@ -46,7 +44,9 @@ export default async function SmmPage() {
     popular: plan.is_featured,
     offerText: plan.offer_text,
   }));
-  const phoneDigits = config.params.footer_phone.replace(/\D/g, "");
+  const phoneDigits = (
+    config.params.footer_phone_secondary || config.params.footer_phone
+  ).replace(/\D/g, "");
   const message = encodeURIComponent(
     "Hi, I would like to discuss social media marketing for my business.",
   );
@@ -198,10 +198,6 @@ export default async function SmmPage() {
                 )}
                 <span className="smm-plan-name">{plan.name}</span>
                 <p className="smm-plan-description">{plan.description}</p>
-                <div className="smm-plan-price">
-                  <strong>{plan.price}</strong>
-                  <span>{plan.note}</span>
-                </div>
                 <Link
                   href={`/contact?plan=${encodeURIComponent(plan.name)}`}
                   className={

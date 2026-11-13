@@ -19,7 +19,9 @@ const iconMap = {
 };
 
 export default function FloatingSocials({ config, social }) {
-  const phone = config.params.footer_phone.replace(/\D/g, "");
+  const phone = (
+    config.params.footer_phone_secondary || config.params.footer_phone
+  ).replace(/\D/g, "");
   const whatsappMessage = encodeURIComponent(
     "Hi, I am interested in your services",
   );

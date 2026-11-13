@@ -1,6 +1,6 @@
 // AI chat endpoint. Needs ANTHROPIC_API_KEY in .env.local (optional: CHAT_MODEL).
 const MODEL = process.env.CHAT_MODEL || "claude-haiku-5-5";
-const WHATSAPP = "https://wa.me/918872150361";
+const WHATSAPP = "https://wa.me/919988051081";
 
 const SYSTEM = `You are the website assistant of DS Solution, a founder-led digital marketing agency in Mohali, Punjab, India.
 Services: SEO, local SEO, Google Ads (PPC), Meta Ads, social media marketing (SMM), web development / custom web apps, graphic design and brand identity, UGC/reels, email and WhatsApp marketing, influencer marketing, B2B lead generation, ecommerce scaling, CRO, dashboards and AI automation. Serves 89+ industries across India and internationally (USA, UK, Canada, Australia, Dubai, Singapore, Malaysia).

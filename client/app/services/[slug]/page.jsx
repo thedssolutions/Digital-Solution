@@ -42,7 +42,10 @@ export default async function ServiceDetailPage({ params }) {
 
   const { config } = await getSiteSettings();
   const phone = config.params.footer_phone;
-  const phoneDigits = phone.replace(/\D/g, "");
+  const phoneDigits = (config.params.footer_phone_secondary || phone).replace(
+    /\D/g,
+    "",
+  );
   const phoneLink = phone.replace(/[^+\d]/g, "");
   const whatsappMessage = encodeURIComponent(
     `Hi, I'm interested in ${service.title}. Please share more details.`,

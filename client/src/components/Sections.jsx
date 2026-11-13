@@ -185,14 +185,12 @@ export function Comparison({ data }) {
                         );
                       })}
                     </div>
-                    <div className="border-border bg-body relative z-10 flex w-full max-w-60 items-center justify-center gap-x-2 rounded-full border px-4 py-2.5">
-                      <span className="text-text text-base font-normal">
-                        <span className="font-secondary text-h6 text-secondary font-bold">
-                          {item.price.replace(/\$/g, "₹")}
-                        </span>{" "}
-                        {data.price_suffix ?? "/Per Month"}
-                      </span>
-                    </div>
+                    <SmartLink
+                      href="/contact"
+                      className="border-border bg-body text-text hover:border-primary hover:text-primary relative z-10 inline-flex w-full max-w-60 items-center justify-center gap-x-2 rounded-full border px-4 py-2.5 text-base font-semibold transition-colors"
+                    >
+                      Contact Us <span aria-hidden="true">→</span>
+                    </SmartLink>
                   </div>
                   <div className="absolute inset-0 -z-10 hidden items-center xl:flex">
                     <div className="comparison-row-divider w-full border-t border-dashed" />
@@ -417,10 +415,7 @@ export function FAQ({ data }) {
             </h2>
             <p className="faq-showcase-description">{data.description}</p>
             {data.button?.enable && data.button.link && (
-              <SmartLink
-                href={data.button.link}
-                className="faq-showcase-cta"
-              >
+              <SmartLink href={data.button.link} className="faq-showcase-cta">
                 {data.button.label}
                 <span aria-hidden="true">→</span>
               </SmartLink>
@@ -434,7 +429,9 @@ export function FAQ({ data }) {
               </div>
               <p>
                 <strong>One team for every platform</strong>
-                <span>We handle your Instagram, LinkedIn, WhatsApp and more.</span>
+                <span>
+                  We handle your Instagram, LinkedIn, WhatsApp and more.
+                </span>
               </p>
             </div>
           </div>
@@ -442,10 +439,7 @@ export function FAQ({ data }) {
             {data.items.map((item, index) => {
               const Icon = faqIcons[index % faqIcons.length];
               return (
-                <details
-                  className="faq-showcase-item"
-                  key={item.question}
-                >
+                <details className="faq-showcase-item" key={item.question}>
                   <summary className="faq-showcase-summary">
                     <span className="faq-showcase-icon" aria-hidden="true">
                       <Icon />

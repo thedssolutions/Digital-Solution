@@ -21,7 +21,10 @@
       "copyright": "Copyright &copy; 2026 <strong>DS Solution</strong>. All rights reserved.",
       "footer_tagline": "Building websites. Building brands. Growing businesses.",
       "footer_email": "info@thedssolution.com",
-      "footer_phone": "+91 88721 50361"
+      "footer_phone": "+91 88721 50361",
+      "footer_email_secondary": "inquiry@thedssolution.com",
+      "footer_phone_secondary": "+91 9988051081",
+      "footer_phone_tertiary": "+1 (888) 765-2880"
     },
     "navigation_button": {
       "enable": true,

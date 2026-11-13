@@ -62,6 +62,13 @@ export default async function SiteFooter({ config, menu, social, locations }) {
   );
   const phone = footer.phone || config.params.footer_phone;
   const email = footer.email || config.params.footer_email;
+  const secondaryPhone =
+    footer.secondaryPhone || config.params.footer_phone_secondary;
+  const secondaryEmail =
+    footer.secondaryEmail || config.params.footer_email_secondary;
+  const tertiaryPhone =
+    footer.tertiaryPhone || config.params.footer_phone_tertiary;
+  const whatsappPhone = secondaryPhone || phone;
   return (
     <footer className="border-border bg-light relative overflow-hidden border-t">
       {/* soft brand glow */}
@@ -114,7 +121,7 @@ export default async function SiteFooter({ config, menu, social, locations }) {
               })}
               <li>
                 <a
-                  href={`https://wa.me/${phone.replace(/\D/g, "")}?text=Hi%2C%20I%20am%20interested%20in%20your%20services`}
+                  href={`https://wa.me/${whatsappPhone.replace(/\D/g, "")}?text=Hi%2C%20I%20am%20interested%20in%20your%20services`}
                   aria-label="WhatsApp"
                   data-social="whatsapp"
                   target="_blank"
@@ -150,11 +157,33 @@ export default async function SiteFooter({ config, menu, social, locations }) {
                 📞{" "}
                 <a
                   className="hover:text-primary transition-colors"
-                  href={`tel:${phone.replace(/\s/g, "")}`}
+                  href={`tel:${phone.replace(/[^\d+]/g, "")}`}
                 >
                   {phone}
                 </a>
               </li>
+              {tertiaryPhone && (
+                <li>
+                  📞{" "}
+                  <a
+                    className="hover:text-primary transition-colors"
+                    href={`tel:${tertiaryPhone.replace(/[^\d+]/g, "")}`}
+                  >
+                    {tertiaryPhone}
+                  </a>
+                </li>
+              )}
+              {secondaryPhone && (
+                <li>
+                  📞{" "}
+                  <a
+                    className="hover:text-primary transition-colors"
+                    href={`tel:${secondaryPhone.replace(/[^\d+]/g, "")}`}
+                  >
+                    {secondaryPhone}
+                  </a>
+                </li>
+              )}
               <li>
                 ✉️{" "}
                 <a
@@ -164,6 +193,17 @@ export default async function SiteFooter({ config, menu, social, locations }) {
                   {email}
                 </a>
               </li>
+              {secondaryEmail && (
+                <li>
+                  ✉️{" "}
+                  <a
+                    className="hover:text-primary break-all transition-colors"
+                    href={`mailto:${secondaryEmail}`}
+                  >
+                    {secondaryEmail}
+                  </a>
+                </li>
+              )}
               <li>
                 💳{" "}
                 <Link
@@ -176,7 +216,7 @@ export default async function SiteFooter({ config, menu, social, locations }) {
               <li className="text-sm">{footer.hours}</li>
             </ul>
             <a
-              href={`https://wa.me/${phone.replace(/\D/g, "")}?text=Hi%2C%20I%20am%20interested%20in%20your%20services`}
+              href={`https://wa.me/${whatsappPhone.replace(/\D/g, "")}?text=Hi%2C%20I%20am%20interested%20in%20your%20services`}
               target="_blank"
               rel="noopener noreferrer nofollow"
               className="social-brand-link mt-5 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-semibold shadow-sm transition hover:brightness-110"

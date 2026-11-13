@@ -277,6 +277,59 @@ export async function migrateLegacyContent() {
   if (migratedFooter)
     console.log("Imported the initial footer settings into the CMS.");
 
+  const migratedContactDetails = await runOnce(
+    "contact-details-v4",
+    async () => {
+      const contactEntry = markdownEntries.find(
+        (entry) => entry.collection === "contact" && entry.slug === "-index",
+      );
+      if (!contactEntry) throw new Error("The contact page seed is missing.");
+
+      const contactData = parse(contactEntry.frontmatter) || {};
+      if (!Array.isArray(contactData.contact_info?.items)) {
+        throw new Error("The contact page seed has invalid contact details.");
+      }
+
+      await Promise.all([
+        FooterSettings.updateOne(
+          { key: "site-footer" },
+          {
+            $set: {
+              email: footerDefaults.email,
+              phone: footerDefaults.phone,
+              secondaryEmail: footerDefaults.secondaryEmail,
+              secondaryPhone: footerDefaults.secondaryPhone,
+              tertiaryPhone: footerDefaults.tertiaryPhone,
+            },
+          },
+        ),
+        SiteSettings.updateOne(
+          { key: "site" },
+          {
+            $set: {
+              "data.config.params.footer_email":
+                siteSettings.config.params.footer_email,
+              "data.config.params.footer_phone":
+                siteSettings.config.params.footer_phone,
+              "data.config.params.footer_email_secondary":
+                siteSettings.config.params.footer_email_secondary,
+              "data.config.params.footer_phone_secondary":
+                siteSettings.config.params.footer_phone_secondary,
+              "data.config.params.footer_phone_tertiary":
+                siteSettings.config.params.footer_phone_tertiary,
+            },
+          },
+        ),
+        MarkdownContent.updateOne(
+          { collection: "contact", slug: "-index" },
+          { $set: { "data.contact_info": contactData.contact_info } },
+        ),
+      ]);
+    },
+  );
+  if (migratedContactDetails)
+    console.log("Updated the published contact email and phone details.");
+
   const migratedPageSections = await runOnce(
     "managed-page-sections-v2",
     async () => {

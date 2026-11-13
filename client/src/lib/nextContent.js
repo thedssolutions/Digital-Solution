@@ -21,7 +21,6 @@ async function getSectionFromMarkdown(sectionId) {
     sectionId === "faq"
       ? typeof item?.question === "string" && typeof item?.answer === "string"
       : typeof item?.title === "string" &&
-        typeof item?.price === "string" &&
         Array.isArray(item?.images) &&
         item.images.every((image) => typeof image === "string");
   if (
