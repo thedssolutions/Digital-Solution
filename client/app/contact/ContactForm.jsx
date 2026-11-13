@@ -29,8 +29,10 @@ export default function ContactForm() {
 
       form.reset();
       setStatus({
-        type: "success",
-        message: "Message sent! We'll be in touch shortly.",
+        type: result.notificationWarning ? "warning" : "success",
+        message:
+          result.notificationWarning ||
+          "Message sent! We'll be in touch shortly.",
       });
     } catch (error) {
       setStatus({

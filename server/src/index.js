@@ -17,11 +17,14 @@ import markdownContentRoutes from "./routes/markdownContent.js";
 import footerRoutes from "./routes/footer.js";
 import pageSectionRoutes from "./routes/pageSections.js";
 import siteSettingsRoutes from "./routes/siteSettings.js";
+import contactSubmissionRoutes from "./routes/contactSubmissions.js";
 
 const app = express();
-const origins = (
-  process.env.ALLOWED_ORIGINS ?? "https://www.thedssolution.com"
-)
+const defaultOrigins = ["https://www.thedssolution.com"];
+if (process.env.NODE_ENV !== "production") {
+  defaultOrigins.push("http://localhost:3000", "http://localhost:3001");
+}
+const origins = (process.env.ALLOWED_ORIGINS ?? defaultOrigins.join(","))
   .split(",")
   .map((value) => value.trim());
 app.disable("x-powered-by");
@@ -53,6 +56,7 @@ app.use("/api/site-settings", siteSettingsRoutes);
 app.use("/api/blog", blogRoutes);
 app.use("/api/portfolio", portfolioRoutes);
 app.use("/api/testimonials", testimonialRoutes);
+app.use("/api/contact-submissions", contactSubmissionRoutes);
 app.use((error, _req, res, _next) => {
   console.error(error.message);
   res.status(500).json({ error: "Request failed." });

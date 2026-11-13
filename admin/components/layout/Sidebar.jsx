@@ -116,6 +116,7 @@ export default function Sidebar({ onLogout }) {
       <nav className="grid grid-cols-2 gap-1.5 md:grid-cols-1">
         {[
           ["/content-library", "Content Library", "▤"],
+          ["/contact-messages", "Contact Messages", "✉"],
           ["/footer", "Footer", "▱"],
         ].map(([href, label, icon]) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);
