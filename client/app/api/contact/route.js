@@ -78,14 +78,26 @@ export async function POST(request) {
     });
 
     if (!emailResponse.ok) {
+      const responseText = await emailResponse.text();
+      let detail = "";
+      try {
+        const responseBody = JSON.parse(responseText);
+        if (typeof responseBody.message === "string") {
+          detail = responseBody.message;
+        } else if (typeof responseBody.code === "string") {
+          detail = responseBody.code;
+        }
+      } catch {
+        detail = "";
+      }
+      detail = detail.split(brevoApiKey).join("[redacted]").slice(0, 240);
       console.error(
-        `Brevo API error ${emailResponse.status}:`,
-        await emailResponse.text(),
+        `Brevo API error ${emailResponse.status}${detail ? `: ${detail}` : ""}`,
       );
       return json(
         {
           success: false,
-          error: "Failed to send your message. Please try again.",
+          error: `Brevo rejected the email request (HTTP ${emailResponse.status})${detail ? `: ${detail}` : ""}.`,
         },
         502,
       );
