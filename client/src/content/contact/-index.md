@@ -39,7 +39,7 @@ contact_info:
       icon: "FaPhone"
     - type: "address"
       title: "Visit Our Office"
-      detail: "203 Continental Tower, Sector 74, Industrial Area, Phase 8B, Mohali, Punjab 160055"
+      detail: "E237AA, 203 continental tower , sector 74, industrial area , Phase-8b Mohali Punjab 160055."
       link: "https://www.google.com/maps/place/The+Digital+Solutions/@30.7116055,76.6939719,17z"
       icon: "FaCalendarCheck"
 ---
