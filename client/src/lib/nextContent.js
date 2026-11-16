@@ -86,7 +86,7 @@ async function requestContent(collection, slug) {
 
   const response = await fetch(url, {
     headers: { Accept: "application/json" },
-    next: { revalidate: 300 },
+    cache: "no-store",
     signal: AbortSignal.timeout(5000),
   });
   if (!response.ok) throw new Error(`CMS API returned ${response.status}`);

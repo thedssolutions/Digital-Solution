@@ -36,6 +36,7 @@ const links = (value) =>
     : [];
 
 export async function getFooter(_req, res) {
+  res.set("Cache-Control", "no-store");
   const footer = await FooterSettings.findOne({ key: "site-footer" }).lean();
   return res.json({ footer: footer || footerDefaults });
 }

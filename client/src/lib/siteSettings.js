@@ -39,7 +39,7 @@ export const getFooterSettings = cache(async function getFooterSettings() {
 
   const response = await fetch(`${apiUrl}/footer`, {
     headers: { Accept: "application/json" },
-    next: { revalidate: 300 },
+    cache: "no-store",
     signal: AbortSignal.timeout(5000),
   });
   if (!response.ok)

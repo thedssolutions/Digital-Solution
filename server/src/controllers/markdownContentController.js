@@ -27,6 +27,7 @@ export async function listAdminContent(req, res) {
 }
 
 export async function getPublicContent(req, res) {
+  res.set("Cache-Control", "no-store");
   const collection = cleanCollection(req.query.collection);
   if (!collection)
     return res.status(400).json({ error: "A content collection is required." });

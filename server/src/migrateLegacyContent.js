@@ -330,6 +330,47 @@ export async function migrateLegacyContent() {
   if (migratedContactDetails)
     console.log("Updated the published contact email and phone details.");
 
+  const migratedContactAddress = await runOnce(
+    "contact-address-v5",
+    async () => {
+      const contactEntry = markdownEntries.find(
+        (entry) => entry.collection === "contact" && entry.slug === "-index",
+      );
+      if (!contactEntry) throw new Error("The contact page seed is missing.");
+
+      const contactData = parse(contactEntry.frontmatter) || {};
+      const address = contactData.contact_info?.items?.find(
+        (item) => item.type === "address",
+      )?.detail;
+      if (typeof address !== "string" || !address.trim()) {
+        throw new Error("The contact page seed has no office address.");
+      }
+
+      const contactUpdate = await MarkdownContent.updateOne(
+        {
+          collection: "contact",
+          slug: "-index",
+          "data.contact_info.items.type": "address",
+        },
+        {
+          $set: { "data.contact_info.items.$[address].detail": address },
+        },
+        { arrayFilters: [{ "address.type": "address" }] },
+      );
+      if (!contactUpdate.matchedCount) {
+        throw new Error("The published contact address could not be updated.");
+      }
+
+      await FooterSettings.updateOne(
+        { key: "site-footer" },
+        { $set: { address: footerDefaults.address } },
+        { upsert: true },
+      );
+    },
+  );
+  if (migratedContactAddress)
+    console.log("Updated the published contact page and footer addresses.");
+
   const migratedPageSections = await runOnce(
     "managed-page-sections-v2",
     async () => {
