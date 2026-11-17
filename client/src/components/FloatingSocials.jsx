@@ -3,6 +3,7 @@ import {
   FaInstagram,
   FaLinkedinIn,
   FaWhatsapp,
+  FaYoutube,
 } from "react-icons/fa";
 
 // Fixed on the left edge. Hover an icon -> it slides open and shows the name.
@@ -15,6 +16,7 @@ const iconMap = {
     bg: "bg-gradient-to-tr from-[#feda75] via-[#d62976] to-[#4f5bd5]",
   },
   linkedin: { Icon: FaLinkedinIn, bg: "bg-[#0A66C2]" },
+  youtube: { Icon: FaYoutube, bg: "bg-[#FF0000]" },
   whatsapp: { Icon: FaWhatsapp, bg: "bg-[#25D366]" },
 };
 

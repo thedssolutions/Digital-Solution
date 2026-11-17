@@ -48,7 +48,7 @@ export default function PortfolioGallery({ projects }) {
             <span className="portfolio-card-image">
               <img
                 src={project.image}
-                alt=""
+                alt={`${project.title}: ${project.summary}`}
                 loading={index < 4 ? "eager" : "lazy"}
                 decoding="async"
               />

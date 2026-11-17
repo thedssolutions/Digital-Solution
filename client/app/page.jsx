@@ -94,7 +94,7 @@ export default async function HomePage() {
 
   return (
     <div className="home-page">
-      <section className="relative overflow-hidden py-30 lg:pt-40 lg:pb-37 xl:pt-50">
+      <section className="relative overflow-hidden py-16 sm:py-16 md:py-30 lg:pt-40 lg:pb-37 xl:pt-50">
         <div className="relative mx-auto px-8 xl:max-w-330.5!">
           <div className="absolute top-0 left-0 w-full">
             <div className="h-100 w-full -translate-y-10 overflow-hidden">
@@ -106,9 +106,11 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="flex flex-wrap justify-center">
-            <div className="relative mb-20 w-full text-center">
+            <div className="relative mb-10 w-full text-center sm:mb-12 md:mb-20">
               <RotatingHeroHeading />
-              <p className="mx-auto mb-10 lg:w-6/12">{home.banner.content}</p>
+              <p className="mx-auto mb-6 text-sm sm:text-base md:mb-10 lg:w-6/12">
+                {home.banner.content}
+              </p>
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <SmartLink
                   className="home-primary-action inline-block cursor-pointer rounded-full bg-[linear-gradient(0deg,var(--color-primary-light)_0%,var(--color-primary)_100%)] px-8 py-3 font-normal !text-white capitalize transition select-none hover:shadow-[0_0_20px_var(--color-primary-light)] hover:brightness-125 hover:transition-all hover:duration-300 hover:ease-[ease]"
@@ -124,7 +126,7 @@ export default async function HomePage() {
                 </SmartLink>
               </div>
             </div>
-            <div className="w-full">
+            <div className="hidden w-full md:block">
               <div className="flex w-full justify-center perspective-near xl:perspective-dramatic">
                 <VideoShowcase />
               </div>
@@ -263,7 +265,7 @@ export default async function HomePage() {
                       <img
                         className="home-value-prop-icon size-8"
                         src={item.logo}
-                        alt=""
+                        alt={`${item.title} icon`}
                       />
                     </span>
                     <h3 className="text-h5 mb-4">{item.title}</h3>
@@ -298,7 +300,7 @@ export default async function HomePage() {
                     className="border-border bg-light/60 flex items-center gap-4 rounded-2xl border p-5"
                     key={item.title}
                   >
-                    <img className="size-8" src={item.logo} alt="" />
+                    <img className="size-8" src={item.logo} alt={`${item.title} icon`} />
                     <span className="text-text-dark font-semibold">
                       {item.title}
                     </span>

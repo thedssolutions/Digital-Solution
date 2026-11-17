@@ -10,7 +10,10 @@
     "build": "node scripts/themeGenerator.js && next build",
     "start": "next start",
     "check": "tsc --noEmit",
-    "format": "prettier -w ./app ./src/components"
+    "format": "prettier -w ./app ./src/components",
+    "audit:headings": "node scripts/auditHeadings.mjs",
+    "audit:alt": "node scripts/auditAlt.mjs",
+    "audit:emails": "node scripts/auditEmails.mjs"
   },
   "dependencies": {
     "marked": "^18.0.5",

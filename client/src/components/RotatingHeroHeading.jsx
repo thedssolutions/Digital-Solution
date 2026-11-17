@@ -37,7 +37,7 @@ function RotatingService() {
 
 export default function RotatingHeroHeading() {
   return (
-    <h1 className="mx-auto mb-8 text-balance lg:w-9/12">
+    <h1 className="mx-auto mb-4 pt-12 lg:pt-2 lg:mb-8 text-balance lg:w-9/12">
       <span className="block">We help your business grow with</span>
       <span className="block min-h-[1.2em]">
         <RotatingService />

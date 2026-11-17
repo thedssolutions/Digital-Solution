@@ -98,7 +98,7 @@ export function BusinessNeeds({ data }) {
                     <img
                       className="h-12 w-auto object-contain brightness-110 filter dark:invert-0"
                       src={item.image}
-                      alt=""
+                      alt={`${item.title} icon`}
                     />
                   </div>
 
@@ -333,7 +333,7 @@ export function Testimonials({ data }) {
                 <img
                   className="aspect-video w-full object-cover"
                   src={item.poster}
-                  alt=""
+                  alt={`${item.name} testimonial preview`}
                 />
                 <div className="p-6">
                   <p className="text-text-dark mb-5">“{item.content}”</p>

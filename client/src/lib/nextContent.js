@@ -75,22 +75,73 @@ function contentFromEntry(entry) {
   };
 }
 
-async function requestContent(collection, slug) {
-  if (!contentApiUrl) {
-    throw new Error("NEXT_PUBLIC_CMS_API_URL is required to load CMS content.");
+async function readLocalMarkdownEntry(collection, slug) {
+  const filePath = join(process.cwd(), "src", "content", collection, `${slug}.md`);
+  const markdown = await readFile(filePath, "utf8");
+  const frontmatter = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+
+  if (!frontmatter) {
+    const fallback = {
+      title: slug,
+      description: "",
+      draft: false,
+    };
+    return {
+      id: slug,
+      data: fallback,
+      body: markdown.trim(),
+    };
   }
 
-  const url = new URL(`${contentApiUrl}/content`);
-  url.searchParams.set("collection", collection);
-  if (slug !== undefined) url.searchParams.set("slug", slug);
+  const data = parse(frontmatter[1]) ?? {};
+  const body = markdown.slice(frontmatter[0].length).trim();
+  return { id: slug, data, body };
+}
 
-  const response = await fetch(url, {
-    headers: { Accept: "application/json" },
-    cache: "no-store",
-    signal: AbortSignal.timeout(5000),
-  });
-  if (!response.ok) throw new Error(`CMS API returned ${response.status}`);
-  return response.json();
+async function listLocalMarkdownEntries(collection) {
+  const dirPath = join(process.cwd(), "src", "content", collection);
+  const entries = await import("node:fs/promises").then(({ readdir }) =>
+    readdir(dirPath),
+  );
+  return entries
+    .filter((file) => file.endsWith(".md") && file !== "-index.md")
+    .map((file) => file.replace(/\.md$/, ""));
+}
+
+async function requestContent(collection, slug) {
+  if (!contentApiUrl) {
+    return { managed: false, entry: null, entries: [] };
+  }
+
+  try {
+    const url = new URL(`${contentApiUrl}/content`);
+    url.searchParams.set("collection", collection);
+    if (slug !== undefined) url.searchParams.set("slug", slug);
+
+    const response = await fetch(url, {
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) throw new Error(`CMS API returned ${response.status}`);
+    return response.json();
+  } catch (error) {
+    if (slug !== undefined) {
+      try {
+        const entry = await readLocalMarkdownEntry(collection, slug);
+        return { managed: false, entry };
+      } catch {
+        return { managed: false, entry: null, entries: [] };
+      }
+    }
+
+    const entries = await listLocalMarkdownEntries(collection).catch(() => []);
+    return {
+      managed: false,
+      entry: null,
+      entries: entries.map((id) => ({ slug: id, data: {}, body: "" })),
+    };
+  }
 }
 
 export const getContent = cache(async function getContent(collection, id) {
@@ -120,6 +171,13 @@ export async function getContentCollection(collection) {
     !Array.isArray(payload.entries)
   ) {
     throw new Error("CMS returned an invalid content collection.");
+  }
+
+  if (payload.managed === false && payload.entries.length > 0) {
+    const localEntries = await Promise.all(
+      payload.entries.map(async ({ slug }) => readLocalMarkdownEntry(collection, slug)),
+    );
+    return localEntries.filter((document) => !document.data.draft);
   }
 
   return payload.entries

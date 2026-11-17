@@ -92,7 +92,7 @@ export default function StatsShowcase() {
             <img
               className="ss-bg"
               src="/images/about/about-office.webp"
-              alt=""
+              alt="DS Solution office workspace"
               loading="lazy"
             />
             <div className="ss-veil" />

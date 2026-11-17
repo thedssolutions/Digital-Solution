@@ -111,7 +111,7 @@ export default function BlogSearch({
                   <img
                     className="aspect-video w-full object-cover transition duration-300 hover:scale-105"
                     src={post.data.image ?? "/images/blog/post-1.png"}
-                    alt=""
+                    alt={`${post.data.title} cover`}
                     loading="lazy"
                     decoding="async"
                   />

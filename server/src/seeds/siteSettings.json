@@ -145,7 +145,7 @@
       {
         "name": "youtube",
         "icon": "FaYoutube",
-        "link": "https://www.youtube.com/"
+        "link": "https://www.youtube.com/@thedssolution"
       }
     ],
     "floating": [
@@ -160,6 +160,10 @@
       {
         "name": "LinkedIn",
         "link": "https://www.linkedin.com/in/pallavi-thedssolution/"
+      },
+      {
+        "name": "YouTube",
+        "link": "https://www.youtube.com/@thedssolution"
       }
     ]
   },

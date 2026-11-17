@@ -41,7 +41,7 @@ export default async function CareerOpening({ params }) {
               <img
                 className="mb-8 max-h-80 w-full rounded-2xl object-cover"
                 src={job.data.banner_image}
-                alt=""
+                alt={`${job.data.title} banner`}
               />
             )}
             <h1 className="hasHighlight mb-5">{job.data.title}</h1>

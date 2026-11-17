@@ -72,7 +72,7 @@ export default async function CaseStudy({ params }) {
               <img
                 className="w-full rounded-2xl object-cover"
                 src={data.overview.image}
-                alt=""
+                alt={`${data.overview.title} overview image`}
               />
             </article>
           )}
@@ -92,7 +92,7 @@ export default async function CaseStudy({ params }) {
               <img
                 className="w-full rounded-2xl object-cover md:order-1"
                 src={data.solution.image}
-                alt=""
+                alt={`${data.solution.title} solution image`}
               />
               <div>
                 <h2 className="text-h3 mb-5">{data.solution.title}</h2>

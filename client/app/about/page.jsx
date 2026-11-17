@@ -159,7 +159,12 @@ export default async function AboutUsPage() {
                   style={{ "--about-delay": `${index * 70}ms` }}
                 >
                   <span className="bg-primary/10 grid size-12 shrink-0 place-items-center rounded-2xl">
-                    <img src={item.logo} alt="" width={28} height={28} />
+                    <img
+                    src={item.logo}
+                    alt={`${item.title} logo`}
+                    width={28}
+                    height={28}
+                  />
                   </span>
                   <h3 className="text-h6 mb-0">{item.title}</h3>
                 </article>

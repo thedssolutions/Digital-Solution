@@ -2,11 +2,13 @@ import Link from "next/link";
 import { marked } from "marked";
 import { getContent } from "@/lib/nextContent";
 import MarkdownBody from "@/components/MarkdownBody";
+import { linkifyEmails } from "@/lib/utils/linkifyEmails";
 
 export function RichText({ children, className }) {
   const html = marked.parseInline(children ?? "");
+  const safeHtml = linkifyEmails(html);
   return (
-    <span className={className} dangerouslySetInnerHTML={{ __html: html }} />
+    <span className={className} dangerouslySetInnerHTML={{ __html: safeHtml }} />
   );
 }
 

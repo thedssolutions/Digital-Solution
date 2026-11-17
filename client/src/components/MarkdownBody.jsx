@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { linkifyEmails } from "@/lib/utils/linkifyEmails";
 
 export default function MarkdownBody({ html, className = "" }) {
   const router = useRouter();
@@ -34,11 +35,13 @@ export default function MarkdownBody({ html, className = "" }) {
     router.push(href);
   }
 
+  const safeHtml = typeof html === "string" ? linkifyEmails(html) : html;
+
   return (
     <div
       className={`content ${className}`}
       onClick={handleClick}
-      dangerouslySetInnerHTML={{ __html: html }}
+      dangerouslySetInnerHTML={{ __html: safeHtml }}
     />
   );
 }

@@ -49,7 +49,11 @@ export default async function CareersPage() {
                   className="border-border bg-light/60 rounded-2xl border p-6"
                   key={offer.title}
                 >
-                  <img className="mb-5 size-10" src={offer.logo} alt="" />
+                  <img
+                    className="mb-5 size-10"
+                    src={offer.logo}
+                    alt={`${offer.title} icon`}
+                  />
                   <h3 className="text-h5 mb-4">{offer.title}</h3>
                   <ul className="space-y-2">
                     {offer.list.map((item) => (

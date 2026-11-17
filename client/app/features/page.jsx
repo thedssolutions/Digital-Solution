@@ -34,7 +34,7 @@ export default async function FeaturesPage() {
             <img
               className="border-border mx-auto max-h-120 rounded-2xl border object-contain"
               src={data.banner.image}
-              alt=""
+              alt={data.banner.title ?? "Feature showcase"}
             />
           )}
         </div>
@@ -57,7 +57,7 @@ export default async function FeaturesPage() {
                   <img
                     className="mb-5 h-32 w-full object-contain"
                     src={card.image}
-                    alt=""
+                    alt={`${card.title} preview`}
                   />
                   <h3 className="text-h5 mb-3">{card.title}</h3>
                   <p>{card.subtitle}</p>
@@ -94,7 +94,7 @@ export default async function FeaturesPage() {
                 <img
                   className="mx-auto max-h-100 w-full object-contain"
                   src={feature.image}
-                  alt=""
+                  alt={`${feature.title} illustration`}
                 />
               </div>
             ))}

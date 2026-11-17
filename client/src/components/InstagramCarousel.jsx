@@ -193,7 +193,7 @@ export default function InstagramCarousel({ items }) {
                     {item.image && (
                       <img
                         src={item.image}
-                        alt=""
+                        alt={item.title ? `${item.title} preview` : "Instagram reel preview"}
                         className="size-full object-cover"
                         loading="lazy"
                         referrerPolicy="no-referrer"

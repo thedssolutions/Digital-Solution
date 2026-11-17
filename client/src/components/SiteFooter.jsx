@@ -5,6 +5,7 @@ import {
   FaInstagram,
   FaLinkedinIn,
   FaWhatsapp,
+  FaYoutube,
 } from "react-icons/fa";
 import { getFooterSettings } from "@/lib/siteSettings";
 
@@ -12,6 +13,7 @@ const socialIcons = {
   facebook: FaFacebookF,
   instagram: FaInstagram,
   linkedin: FaLinkedinIn,
+  youtube: FaYoutube,
 };
 
 const headingClass =
@@ -58,7 +60,9 @@ export default async function SiteFooter({ config, menu, social, locations }) {
   const footerServices = menu.footer_resource ?? [];
   const footerBottomLinks = footer.legalLinks ?? [];
   const footerSocials = social.floating.filter((item) =>
-    ["facebook", "instagram", "linkedin"].includes(item.name.toLowerCase()),
+    ["facebook", "instagram", "linkedin", "youtube"].includes(
+      item.name.toLowerCase(),
+    ),
   );
   const phone = footer.phone || config.params.footer_phone;
   const email = footer.email || config.params.footer_email;
@@ -135,19 +139,19 @@ export default async function SiteFooter({ config, menu, social, locations }) {
 
           {/* Navigation */}
           <div className="lg:col-span-2">
-            <h4 className={headingClass}>Navigation</h4>
+            <p className={headingClass}>Navigation</p>
             <LinkList links={footerNavigation} />
           </div>
 
           {/* Services */}
           <div className="lg:col-span-2">
-            <h4 className={headingClass}>Services</h4>
+            <p className={headingClass}>Services</p>
             <LinkList links={footerServices} />
           </div>
 
           {/* Direct contact */}
           <div className="col-span-2 lg:col-span-4">
-            <h4 className={headingClass}>Direct Contact</h4>
+            <p className={headingClass}>Direct Contact</p>
             <ul className="text-text space-y-3 text-[15px]">
               <li>
                 📍 <strong className="text-text-dark">Primary Office:</strong>{" "}
@@ -229,16 +233,16 @@ export default async function SiteFooter({ config, menu, social, locations }) {
         {/* ── Locations ── */}
         <div className="border-border mt-10 space-y-7 border-t pt-8 sm:mt-14 sm:space-y-10 sm:pt-10">
           <div>
-            <h4 className={headingClass}>
+            <p className={headingClass}>
               Our Services Are Available In Domestic Locations
-            </h4>
+            </p>
             <LocationPills items={locations.domestic} />
           </div>
 
           <div>
-            <h4 className={headingClass}>
+            <p className={headingClass}>
               Our Services Are Available In International Locations
-            </h4>
+            </p>
             <LocationPills items={locations.international} prefix="🌐 " />
           </div>
 

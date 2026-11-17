@@ -220,7 +220,7 @@ export default async function BlogArticle({ params }) {
                   <img
                     className="blog-author-avatar"
                     src={post.data.author_image}
-                    alt=""
+                    alt={`${post.data.author} profile photo`}
                   />
                 )}
                 <span className="blog-author-name">
@@ -310,7 +310,7 @@ export default async function BlogArticle({ params }) {
                       src={
                         entry.data.image ?? "/images/blog/featured-cover.png"
                       }
-                      alt=""
+                      alt={`${entry.data.title} cover`}
                     />
                   </div>
                   <div className="blog-related-copy">
