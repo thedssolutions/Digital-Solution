@@ -111,13 +111,18 @@
   outline-offset: 3px;
 }
 
+.site-header-nav > .nav-item > .nav-link:focus-visible {
+  outline: none;
+}
+
 .nav-link::after {
   content: "";
   @apply bg-primary absolute bottom-1 left-2 h-0.5 w-0 origin-left transition-all duration-300;
 }
 
 .nav-link:hover::after,
-.nav-link.active::after {
+.nav-link.active::after,
+.site-header-nav > .nav-item > .nav-link:focus-visible::after {
   @apply w-[calc(100%-16px)];
 }
 
