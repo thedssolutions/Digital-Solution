@@ -2,6 +2,7 @@ import Script from "next/script";
 import { Suspense } from "react";
 import { Inter_Tight, Urbanist } from "next/font/google";
 import AsyncFontStylesheet from "@/components/AsyncFontStylesheet";
+import DesktopAnimations from "@/components/DesktopAnimations";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import FloatingSocials from "@/components/FloatingSocials";
@@ -103,18 +104,6 @@ export default async function RootLayout({ children }) {
             <AsyncFontStylesheet href={googleFontUrl} />
           </>
         )}
-        <Script
-          src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"
-          strategy="lazyOnload"
-        />
-        <Script
-          src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"
-          strategy="lazyOnload"
-        />
-        <Script
-          src="https://unpkg.com/lenis@1.3.17/dist/lenis.min.js"
-          strategy="lazyOnload"
-        />
       </head>
       <body>
         <script
@@ -142,12 +131,7 @@ export default async function RootLayout({ children }) {
         <FloatingSocials config={config} social={social} />
         <ChatWidget />
         <Script src="/scripts/main.js" strategy="afterInteractive" />
-        <Script
-          src="/scripts/animations.js"
-          strategy="lazyOnload"
-          type="module"
-          crossOrigin="anonymous"
-        />
+        <DesktopAnimations />
       </body>
     </html>
   );

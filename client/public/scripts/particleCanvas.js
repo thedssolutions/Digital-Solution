@@ -21,14 +21,29 @@ export function sporeCanvas(
 
   canvasElements.forEach((canvas) => {
     const ctx = canvas.getContext("2d");
-    canvas.width = canvasSize;
-    canvas.height = canvasSize;
+    const resizeCanvas = () => {
+      const { width, height } = canvas.getBoundingClientRect();
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+      const backingWidth = Math.max(1, Math.round(width * pixelRatio));
+      const backingHeight = Math.max(1, Math.round(height * pixelRatio));
+      if (canvas.width !== backingWidth) canvas.width = backingWidth;
+      if (canvas.height !== backingHeight) canvas.height = backingHeight;
+      ctx.setTransform(
+        backingWidth / canvasSize,
+        0,
+        0,
+        backingHeight / canvasSize,
+        0,
+        0,
+      );
+    };
+    resizeCanvas();
     const particles = [];
 
     class Particle {
       constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
+        this.x = Math.random() * canvasSize;
+        this.y = Math.random() * canvasSize;
         this.size =
           Math.random() * (particleMaxSize - particleMinSize) + particleMinSize;
         this.speedY =
@@ -46,8 +61,8 @@ export function sporeCanvas(
         this.x += Math.sin(this.y * this.wobbleSpeed) * this.wobble;
 
         if (this.y < -20) {
-          this.y = canvas.height + Math.random() * 20;
-          this.x = Math.random() * canvas.width;
+          this.y = canvasSize + Math.random() * 20;
+          this.x = Math.random() * canvasSize;
           // Optionally, assign a new random color when respawned
           this.color =
             particleColors[Math.floor(Math.random() * particleColors.length)];
@@ -66,24 +81,39 @@ export function sporeCanvas(
       particles.push(new Particle());
     }
 
+    let isVisible = false;
+    let frameId = null;
     function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!isVisible) return;
+      ctx.clearRect(0, 0, canvasSize, canvasSize);
 
       particles.forEach((particle) => {
         particle.update();
         particle.draw();
       });
 
-      requestAnimationFrame(animate);
+      frameId = requestAnimationFrame(animate);
     }
 
-    animate();
-  });
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(resizeCanvas).observe(canvas);
+    } else {
+      window.addEventListener("resize", resizeCanvas);
+    }
 
-  window.addEventListener("resize", () => {
-    canvasElements.forEach((canvas) => {
-      canvas.width = canvasSize;
-      canvas.height = canvasSize;
-    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && frameId === null) {
+          frameId = requestAnimationFrame(animate);
+        } else if (!isVisible && frameId !== null) {
+          cancelAnimationFrame(frameId);
+          frameId = null;
+        }
+      }).observe(canvas);
+    } else {
+      isVisible = true;
+      frameId = requestAnimationFrame(animate);
+    }
   });
 }

@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { headerPages } from "../../config/headerPages";
 import { useAdminAuth } from "../../components/auth/AdminAuthProvider";
 
+const fallbackPage = { path: "/", label: "Home page" };
 const blankSeo = (item) => ({
   path: item.path,
   label: item.label,
@@ -22,25 +22,44 @@ const input =
 export default function SeoManager() {
   const { request } = useAdminAuth();
   const [records, setRecords] = useState([]);
-  const [selectedPath, setSelectedPath] = useState(headerPages[0].path);
-  const [seo, setSeo] = useState(() => blankSeo(headerPages[0]));
+  const [selectedPath, setSelectedPath] = useState(fallbackPage.path);
+  const [seo, setSeo] = useState(() => blankSeo(fallbackPage));
+  const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
   const refresh = useCallback(async () => {
-    const data = await request("/pages/admin");
-    setRecords(data.pages || []);
+    setLoading(true);
+    try {
+      const data = await request("/pages/admin");
+      if (!Array.isArray(data.pages)) {
+        throw new Error("The page catalog returned an invalid response.");
+      }
+      setRecords(data.pages);
+    } finally {
+      setLoading(false);
+    }
   }, [request]);
   useEffect(() => {
     refresh().catch((issue) => setError(issue.message));
   }, [refresh]);
   const selected =
-    headerPages.find((item) => item.path === selectedPath) || headerPages[0];
+    records.find((item) => item.path === selectedPath) ||
+    records[0] ||
+    fallbackPage;
 
   useEffect(() => {
-    const record = records.find((page) => page.path === selected.path);
-    setSeo({ ...blankSeo(selected), ...(record || {}) });
+    if (
+      records.length > 0 &&
+      !records.some((page) => page.path === selectedPath)
+    ) {
+      setSelectedPath(records[0].path);
+    }
+  }, [records, selectedPath]);
+
+  useEffect(() => {
+    setSeo({ ...blankSeo(selected), ...selected });
   }, [selected, records]);
 
   async function save(event) {
@@ -53,10 +72,15 @@ export default function SeoManager() {
         method: "PUT",
         body: JSON.stringify(seo),
       });
-      setRecords((current) => [
-        ...current.filter((page) => page.path !== result.page.path),
-        result.page,
-      ]);
+      setRecords((current) => {
+        const exists = current.some((page) => page.path === result.page.path);
+        const updated = exists
+          ? current.map((page) =>
+              page.path === result.page.path ? result.page : page,
+            )
+          : [...current, result.page];
+        return updated.sort((a, b) => a.path.localeCompare(b.path));
+      });
       setSeo({ ...blankSeo(selected), ...result.page });
       setNotice(`SEO settings saved for ${selected.label}.`);
     } catch (issue) {
@@ -99,7 +123,9 @@ export default function SeoManager() {
             </p>
             <h2 className="mt-1 text-xl font-bold">Page search settings</h2>
             <p className="mt-1 text-sm text-slate-500">
-              {headerPages.length} active client pages are available.
+              {loading
+                ? "Loading pages…"
+                : `${records.length} pages available.`}
             </p>
           </div>
           <div>
@@ -108,6 +134,7 @@ export default function SeoManager() {
               id="seo-page-select"
               className={input}
               value={selectedPath}
+              disabled={loading || records.length === 0}
               onChange={(event) => {
                 setSelectedPath(event.target.value);
                 setError("");
@@ -115,11 +142,11 @@ export default function SeoManager() {
               }}
             >
               <option value="" disabled>
-                Select a page
+                {loading ? "Loading pages…" : "Select a page"}
               </option>
-              {headerPages.map((item) => (
+              {records.map((item) => (
                 <option key={item.path} value={item.path}>
-                  {item.label} · {item.path}
+                  {item.label || item.path} · {item.path}
                 </option>
               ))}
             </select>
@@ -185,7 +212,7 @@ export default function SeoManager() {
           </div>
         </div>
         <button
-          disabled={busy}
+          disabled={busy || loading || records.length === 0}
           className="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
         >
           {busy ? "Saving…" : "Save SEO settings"}

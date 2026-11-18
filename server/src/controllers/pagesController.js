@@ -1,14 +1,40 @@
 import Page from "../models/Page.js";
+import BlogPost from "../models/BlogPost.js";
+import Industry from "../models/Industry.js";
+import MarkdownContent from "../models/MarkdownContent.js";
+import Service from "../models/Service.js";
+import SiteSettings from "../models/SiteSettings.js";
 import pageCatalog from "../pageCatalog.json" with { type: "json" };
 
 const publicFields =
   "path label published title description keywords canonicalUrl ogTitle ogDescription blocks updatedAt";
+const pageDefaults = (page) => ({
+  ...page,
+  published: true,
+  title: "",
+  description: "",
+  keywords: "",
+  canonicalUrl: "",
+  ogTitle: "",
+  ogDescription: "",
+  blocks: [],
+});
 const cleanPath = (value) => {
   const path = String(value ?? "/").trim();
   if (!path.startsWith("/") || path.includes("..") || path.length > 500)
     throw new Error("Path must be a site path such as /about-us.");
   return path.replace(/\/+$/, "") || "/";
 };
+const slugifyLocation = (name) =>
+  name
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+const contentPagePath = ({ collection, slug }) =>
+  collection === "pages"
+    ? `/${slug}`
+    : `/${collection === "about-pages" ? "about" : collection}/${slug}`;
 
 export async function getPublishedPage(req, res) {
   try {
@@ -23,23 +49,52 @@ export async function getPublishedPage(req, res) {
 }
 
 export async function listAdminPages(_req, res) {
-  const pages = await Page.find().sort({ path: 1 }).select(publicFields).lean();
-  const saved = new Set(pages.map((page) => page.path));
-  const catalog = pageCatalog
-    .filter((page) => !saved.has(page.path))
-    .map((page) => ({
-      ...page,
-      published: true,
-      title: "",
-      description: "",
-      keywords: "",
-      canonicalUrl: "",
-      ogTitle: "",
-      ogDescription: "",
-      blocks: [],
-    }));
+  const [pages, blogPosts, industries, services, contentEntries, settings] =
+    await Promise.all([
+      Page.find().sort({ path: 1 }).select(publicFields).lean(),
+      BlogPost.find({ published: true }).select("slug title").lean(),
+      Industry.find({ published: true }).select("slug title").lean(),
+      Service.find({ published: true }).select("slug title").lean(),
+      MarkdownContent.find({
+        collection: { $in: ["about-pages", "careers", "case-study", "pages"] },
+        published: true,
+      })
+        .select("collection slug title data")
+        .lean(),
+      SiteSettings.findOne({ key: "site" }).select("data.locations").lean(),
+    ]);
+  const dynamicPages = [
+    ...blogPosts.map(({ slug, title }) => ({
+      path: `/blog/${slug}`,
+      label: title,
+    })),
+    ...industries.map(({ slug, title }) => ({
+      path: `/industries/${slug}`,
+      label: title,
+    })),
+    ...services.map(({ slug, title }) => ({
+      path: `/services/${slug}`,
+      label: title,
+    })),
+    ...contentEntries.map((entry) => ({
+      path: contentPagePath(entry),
+      label: entry.title || entry.data?.title || entry.slug,
+    })),
+    ...(settings?.data?.locations?.domestic || [])
+      .concat(settings?.data?.locations?.international || [])
+      .filter((name) => typeof name === "string")
+      .map((name) => ({
+        path: `/digital-marketing/${slugifyLocation(name)}`,
+        label: `Digital marketing in ${name}`,
+      })),
+  ];
+  const catalog = [...pageCatalog, ...dynamicPages].map(pageDefaults);
+  const pagesByPath = new Map(catalog.map((page) => [page.path, page]));
+  pages.forEach((page) => pagesByPath.set(page.path, page));
   return res.json({
-    pages: [...pages, ...catalog].sort((a, b) => a.path.localeCompare(b.path)),
+    pages: [...pagesByPath.values()].sort((a, b) =>
+      a.path.localeCompare(b.path),
+    ),
   });
 }
 

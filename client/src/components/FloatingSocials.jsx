@@ -44,7 +44,7 @@ export default function FloatingSocials({ config, social }) {
   return (
     <aside
       aria-label="Social links"
-      className="fixed top-1/2 left-0 z-40 flex -translate-y-1/2 flex-col gap-2"
+      className="fixed top-1/2 left-0 z-40 hidden -translate-y-1/2 flex-col gap-2 md:flex"
     >
       {items.map(({ key, name, href }) => {
         const { Icon, bg } = iconMap[key] ?? iconMap.facebook;

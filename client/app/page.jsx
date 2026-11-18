@@ -66,8 +66,8 @@ const meetTeams = [
 ];
 
 export default async function HomePage() {
-  const { data } = await getContent("homepage", "-index");
   const [
+    { data: home },
     businessNeeds,
     comparison,
     ourStory,
@@ -79,6 +79,7 @@ export default async function HomePage() {
     showcase,
     siteSettings,
   ] = await Promise.all([
+    getContent("homepage", "-index"),
     getContent("sections", "business-needs"),
     getContent("sections", "comparison-row"),
     getContent("sections", "our-story"),
@@ -90,7 +91,6 @@ export default async function HomePage() {
     getPortfolioShowcase(3),
     getSiteSettings(),
   ]);
-  const home = data;
   const latestPosts = posts
     .sort((a, b) => new Date(b.data.date ?? 0) - new Date(a.data.date ?? 0))
     .slice(0, 3);
@@ -103,8 +103,8 @@ export default async function HomePage() {
             <div className="h-100 w-full -translate-y-10 overflow-hidden">
               <canvas
                 className="heroSporeCanvas w-full"
-                width={2000}
-                height={2000}
+                width={800}
+                height={800}
               />
             </div>
           </div>

@@ -101,6 +101,8 @@ import { sporeCanvas } from "./particleCanvas.js";
 
   // Particle spore canvas effect
   function sporesEffect() {
+    if (window.matchMedia("(max-width: 767px)").matches) return;
+
     const targetElementClassName = ".heroSporeCanvas";
     sporeCanvas(
       targetElementClassName,
