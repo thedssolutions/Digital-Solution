@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/Content";
 import { getContent, getContentCollection } from "@/lib/nextContent";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
 export const dynamicParams = false;
 
@@ -15,7 +16,10 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   try {
     const { data } = await getContent("about-pages", slug);
-    return { title: data.title, description: data.description };
+    return getPageMetadata(`/about/${slug}`, {
+      title: data.title,
+      description: data.description,
+    });
   } catch (error) {
     if (error?.code === "ENOENT") return {};
     throw error;

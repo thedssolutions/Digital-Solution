@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/Content";
 import { getLocations, getSiteSettings } from "@/lib/siteSettings";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
-export const metadata = {
-  title: "Service Locations",
-  description:
-    "Domestic and international locations where DS Solution delivers digital marketing, SEO, web development and design services.",
-};
+export async function generateMetadata() {
+  return getPageMetadata("/locations", {
+    title: "Service Locations",
+    description:
+      "Domestic and international locations where DS Solution delivers digital marketing, SEO, web development and design services.",
+  });
+}
 
 const pill =
   "border-border bg-light text-text hover:border-primary hover:bg-primary inline-block rounded-full border px-4 py-1.5 text-sm transition-colors hover:text-on-accent";

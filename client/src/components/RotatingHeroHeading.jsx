@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 
 const services = [
+  "Video & Content",
   "Digital Marketing",
   "Web Development",
   "SEO & Paid Ads",
   "Branding & Design",
   "Social Media",
-  "Video & Content",
 ];
 
 function RotatingService() {

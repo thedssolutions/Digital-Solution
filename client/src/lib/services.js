@@ -13,7 +13,7 @@ export const getServices = cache(async function getServices() {
   const response = await fetch(`${apiUrl}/services`, {
     headers: { Accept: "application/json" },
     next: { revalidate: 300 },
-    signal: AbortSignal.timeout(5000),
+    signal: AbortSignal.timeout(30000),
   });
   if (!response.ok) throw new Error(`Services API returned ${response.status}`);
   const services = getServiceList(await response.json());

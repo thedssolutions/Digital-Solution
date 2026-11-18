@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getServices } from "@/lib/services";
 import { getSiteSettings } from "@/lib/siteSettings";
+import { getPageMetadata } from "@/lib/pageMetadata";
 import { splitServiceContent } from "@/lib/serviceContent";
 import { getServiceFallback } from "@/lib/serviceFallbacks";
 import { serviceTheme } from "@/lib/serviceTheme";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const service = (await getServices()).find((item) => item.slug === slug);
   if (!service) return {};
-  return {
+  return getPageMetadata(`/services/${slug}`, {
     title: service.title,
     description: service.summary,
     alternates: { canonical: `/services/${service.slug}` },
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }) {
       type: "website",
       ...(service.image ? { images: [service.image] } : {}),
     },
-  };
+  });
 }
 
 /* ───────────── shared class strings and helpers ───────────── */

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getContent, getContentCollection } from "@/lib/nextContent";
 import { CallToAction, Markdown } from "@/components/Content";
 import { FAQ } from "@/components/Sections";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
 export const dynamicParams = false;
 
@@ -15,10 +16,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const { data } = await getContent("careers", slug);
-  return {
+  return getPageMetadata(`/careers/${slug}`, {
     title: data.meta_title ?? data.title,
     description: data.description,
-  };
+  });
 }
 
 export default async function CareerOpening({ params }) {

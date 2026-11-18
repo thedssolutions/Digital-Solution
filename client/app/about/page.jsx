@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { getContent } from "@/lib/nextContent";
+import { getPageMetadata } from "@/lib/pageMetadata";
 import { PageHeader, RichText } from "@/components/Content";
 
 export async function generateMetadata() {
   const { data } = await getContent("about", "-index");
-  return {
+  return getPageMetadata("/about", {
     title: data.meta_title ?? data.title,
     description: data.description,
-  };
+  });
 }
 
 export default async function AboutUsPage() {

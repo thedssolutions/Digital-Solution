@@ -203,13 +203,13 @@ export default function InstagramCarousel({ items }) {
                       <video
                         ref={videoRef}
                         key={item.id}
-                        src={item.video}
+                        src={inView ? item.video : undefined}
                         poster={item.image || undefined}
                         className="absolute inset-0 size-full object-cover"
                         muted={muted}
                         playsInline
                         loop={total === 1}
-                        preload="auto"
+                        preload="none"
                         onEnded={next}
                         onTimeUpdate={(e) =>
                           setProgress(

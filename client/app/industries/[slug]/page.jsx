@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getIndustries } from "@/lib/industriesApi";
 import { getServices } from "@/lib/services";
 import { getSiteSettings } from "@/lib/siteSettings";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
 export async function generateStaticParams() {
   return (await getIndustries()).map(({ slug }) => ({ slug }));
@@ -12,10 +13,10 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const industry = (await getIndustries()).find((item) => item.slug === slug);
   if (!industry) return {};
-  return {
+  return getPageMetadata(`/industries/${slug}`, {
     title: `Digital Marketing for ${industry.title}`,
     description: industry.summary,
-  };
+  });
 }
 
 export default async function IndustryDetailPage({ params }) {

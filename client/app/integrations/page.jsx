@@ -1,13 +1,14 @@
 import { getContent } from "@/lib/nextContent";
 import { CallToAction, PageHeader } from "@/components/Content";
 import { FAQ } from "@/components/Sections";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
 export async function generateMetadata() {
   const { data } = await getContent("integrations", "-index");
-  return {
+  return getPageMetadata("/integrations", {
     title: data.meta_title ?? data.title,
     description: data.description,
-  };
+  });
 }
 
 export default async function IntegrationsPage() {

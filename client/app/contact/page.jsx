@@ -2,6 +2,7 @@ import { getContent } from "@/lib/nextContent";
 import { CallToAction, PageHeader } from "@/components/Content";
 import { FAQ } from "@/components/Sections";
 import ContactForm from "./ContactForm";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
 function ContactIcon({ type }) {
   const paths = {
@@ -40,10 +41,10 @@ function ContactIcon({ type }) {
 
 export async function generateMetadata() {
   const { data } = await getContent("contact", "-index");
-  return {
+  return getPageMetadata("/contact", {
     title: data.meta_title ?? data.title,
     description: data.description,
-  };
+  });
 }
 
 export default async function ContactPage() {

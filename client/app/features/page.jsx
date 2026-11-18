@@ -6,13 +6,14 @@ import {
   FAQ,
   TrustedBrands,
 } from "@/components/Sections";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
 export async function generateMetadata() {
   const { data } = await getContent("features", "-index");
-  return {
+  return getPageMetadata("/features", {
     title: data.meta_title ?? data.title,
     description: data.description,
-  };
+  });
 }
 
 export default async function FeaturesPage() {

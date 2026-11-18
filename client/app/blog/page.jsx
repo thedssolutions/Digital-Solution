@@ -5,6 +5,7 @@ import BlogCardMeta from "@/components/BlogCardMeta";
 import { CallToAction, PageHeader, RichText } from "@/components/Content";
 import { getSiteSettings } from "@/lib/siteSettings";
 import BlogSearch from "./BlogSearch";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
 function formatDate(value) {
   if (!value) return "";
@@ -14,10 +15,10 @@ function formatDate(value) {
 
 export async function generateMetadata() {
   const { data } = await getContent("blog", "-index");
-  return {
+  return getPageMetadata("/blog", {
     title: data.meta_title ?? data.title,
     description: data.description,
-  };
+  });
 }
 
 export default async function BlogPage() {

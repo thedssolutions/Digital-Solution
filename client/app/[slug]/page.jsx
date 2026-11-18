@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getContent, getContentCollection } from "@/lib/nextContent";
 import { Markdown, PageHeader } from "@/components/Content";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
 export const dynamicParams = false;
 
@@ -11,11 +12,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const { data } = await getContent("pages", slug);
-  return {
+  return getPageMetadata(`/${slug}`, {
     title: data.meta_title || data.title,
     description: data.description,
     robots: data.draft ? { index: false, follow: false } : undefined,
-  };
+  });
 }
 
 export default async function ContentPage({ params }) {

@@ -148,61 +148,12 @@
         img.src = imgPath;
         img.alt = "Comparison Image";
         img.draggable = false;
+        img.loading = "lazy";
+        img.decoding = "async";
         img.className = "max-h-12";
         container.appendChild(img);
       });
     });
-
-    // Testimonial Videos - play/pause on click
-    const videoContainers = document.querySelectorAll(
-      "[data-testimonial-video]",
-    );
-    videoContainers.forEach((container) => {
-      const video = container.querySelector("video");
-      const toggleBtn = container.querySelector("button");
-      if (!video || !toggleBtn) return;
-
-      toggleBtn.addEventListener("click", () => {
-        if (video.paused) {
-          toggleBtn.setAttribute("aria-label", "Pause Video");
-          toggleBtn.style.opacity = "0";
-          video.play();
-        } else {
-          toggleBtn.setAttribute("aria-label", "Play Video");
-          toggleBtn.classList.add("bg-dark/40");
-          toggleBtn.style.opacity = "1";
-          video.pause();
-        }
-      });
-    });
-
-    // Hero Video Showcase - sound toggle
-    // Note: GSAP animation is handled in animations.js
-    const heroVideoShowcase = document.querySelector(
-      "[data-gsap-video-showcase]",
-    );
-    if (heroVideoShowcase) {
-      const video = heroVideoShowcase.querySelector("video");
-      const toggleBtn = document.getElementById("soundToggle");
-      const mutedIcon = document.getElementById("mutedIcon");
-
-      if (video && toggleBtn && mutedIcon) {
-        toggleBtn.addEventListener("click", () => {
-          video.muted = !video.muted;
-          if (video.muted) {
-            mutedIcon.classList.remove("hidden");
-            toggleBtn.classList.add("bg-dark/40");
-            toggleBtn.style.opacity = "1";
-            toggleBtn.setAttribute("aria-label", "Unmute video");
-          } else {
-            mutedIcon.classList.add("hidden");
-            toggleBtn.classList.remove("bg-dark/40");
-            toggleBtn.style.opacity = "0";
-            toggleBtn.setAttribute("aria-label", "Mute video");
-          }
-        });
-      }
-    }
 
     // Header scroll background handled in SiteHeader.jsx component
     const header = document.querySelector(".header");

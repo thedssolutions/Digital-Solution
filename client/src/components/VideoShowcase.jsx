@@ -1,64 +1,35 @@
+// Cloudinary delivery base for the showcase video.
+const CLOUDINARY = "https://res.cloudinary.com/l8vkwojw/video/upload";
+const CLOUDINARY_VERSION = "v1794888820";
+
+// Poster frame (WebP/AVIF) — Cloudinary picks the best format per browser.
+const POSTER = `${CLOUDINARY}/so_3,w_1280,q_auto,f_auto/${CLOUDINARY_VERSION}/showcase.webp`;
+// Optimized renditions: ~0.33 MB on phones, ~0.96 MB on desktop (vs 19 MB original).
+const SOURCE_SMALL = `${CLOUDINARY}/q_auto,w_480/${CLOUDINARY_VERSION}/showcase.mp4`;
+const SOURCE_LARGE = `${CLOUDINARY}/q_auto,w_1280/${CLOUDINARY_VERSION}/showcase.mp4`;
+
 export default function VideoShowcase() {
   return (
     <div
-      className="relative mx-auto w-full max-w-280 overflow-hidden rounded-4xl"
+      className="relative mx-auto aspect-video w-full max-w-280 overflow-hidden rounded-4xl bg-gradient-to-br from-slate-900 via-slate-800 to-[#164e63]"
       data-gsap-video-showcase
     >
       <video
-        id="videoPlayer"
-        className="aspect-video w-full object-cover"
+        className="absolute inset-0 size-full object-cover"
         autoPlay
         muted
         loop
         playsInline
         preload="metadata"
       >
-        <source src="/showcase.mp4" type="video/mp4" />
+        <source media="(max-width: 767px)" src={SOURCE_SMALL} type="video/mp4" />
+        <source src={SOURCE_LARGE} type="video/mp4" />
         Your browser does not support the video tag.
       </video>
-      <button
-        id="soundToggle"
-        className="home-video-toggle group bg-dark/40 absolute inset-0 grid cursor-pointer place-items-center shadow-lg transition-opacity duration-300"
-        aria-label="Unmute video"
-        type="button"
-      >
-        {/* <span
-          id="mutedIcon"
-          className="relative grid size-24 place-items-center rounded-full bg-white/90 transition-all duration-300 group-hover:scale-125 hover:bg-white"
-        >
-          <span
-            className="border-primary absolute inset-0 size-full scale-90 animate-spin rounded-full border-2 border-solid border-t-transparent border-b-transparent transition-transform duration-300"
-            style={{ animationDuration: "3s" }}
-          />
-          <svg
-            width="36"
-            height="36"
-            className="size-9"
-            fill="none"
-            viewBox="0 0 36 36"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <path
-              d="M20.9108 9.50547C23.3603 10.897 25.2851 11.9905 26.6564 12.9922C28.037 14.0008 29.0582 15.0549 29.4239 16.4448C29.6921 17.4639 29.6921 18.5361 29.4239 19.5552C29.0582 20.9451 28.037 21.9991 26.6564 23.0077C25.2851 24.0094 23.3601 25.1029 20.9109 26.4945C18.5448 27.8386 16.5495 28.9722 15.0348 29.6166C13.508 30.2659 12.1159 30.5952 10.763 30.2118C9.76878 29.9299 8.86412 29.3952 8.13534 28.6599C7.14629 27.6621 6.74927 26.2828 6.56144 24.6231C6.37497 22.9753 6.37499 20.8185 6.375 18.0751V17.9248C6.37499 15.1815 6.37497 13.0246 6.56144 11.3769C6.74927 9.71712 7.14629 8.33789 8.13534 7.34C8.86412 6.60473 9.76878 6.06996 10.763 5.78822C12.1159 5.40485 13.508 5.73401 15.0348 6.38345C16.5495 7.02771 18.5448 8.16123 20.9108 9.50547Z"
-              fill="url(#video-showcase-gradient)"
-            />
-            <defs>
-              <linearGradient
-                id="video-showcase-gradient"
-                x1="18"
-                y1="30.375"
-                x2="18"
-                y2="5.625"
-                gradientUnits="userSpaceOnUse"
-              >
-                <stop stopColor="var(--color-primary-light)" />
-                <stop offset="1" stopColor="var(--color-primary)" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </span> */}
-      </button>
+      <div
+        className="pointer-events-none absolute inset-0 bg-black/35"
+        aria-hidden="true"
+      />
     </div>
   );
 }

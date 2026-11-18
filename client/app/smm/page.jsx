@@ -4,12 +4,15 @@ import HeroBackdrop from "@/components/HeroBackdrop";
 import { getPageSections } from "@/lib/pageSections";
 import { getPortfolioShowcase } from "@/lib/portfolio";
 import { getSiteSettings } from "@/lib/siteSettings";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
-export const metadata = {
-  title: "Social Media Marketing",
-  description:
-    "Social media strategy, creative content, community management and paid campaigns, planned around your business.",
-};
+export async function generateMetadata() {
+  return getPageMetadata("/smm", {
+    title: "Social Media Marketing",
+    description:
+      "Social media strategy, creative content, community management and paid campaigns, planned around your business.",
+  });
+}
 
 export default async function SmmPage() {
   const [{ config }, sections, showcase] = await Promise.all([

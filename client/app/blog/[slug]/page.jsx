@@ -4,6 +4,7 @@ import { marked } from "marked";
 import { getBlogPost, getBlogPosts } from "@/lib/blog";
 import { getContent } from "@/lib/nextContent";
 import { RichText } from "@/components/Content";
+import { getPageMetadata } from "@/lib/pageMetadata";
 import MarkdownBody from "@/components/MarkdownBody";
 import BlogCardMeta from "@/components/BlogCardMeta";
 import { getSiteSettings } from "@/lib/siteSettings";
@@ -135,10 +136,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const { data } = await getBlogPost(slug);
-  return {
+  return getPageMetadata(`/blog/${slug}`, {
     title: data.meta_title ?? data.title,
     description: data.description,
-  };
+  });
 }
 
 export default async function BlogArticle({ params }) {

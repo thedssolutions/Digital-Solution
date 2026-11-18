@@ -2,10 +2,14 @@ import { getContent } from "@/lib/nextContent";
 import { getPortfolioProjects } from "@/lib/portfolio";
 import HeroBackdrop from "@/components/HeroBackdrop";
 import PortfolioGallery from "./PortfolioGallery";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
 export async function generateMetadata() {
   const { data } = await getContent("case-study", "-index");
-  return { title: "Our Work Gallery", description: data.description };
+  return getPageMetadata("/our-portfolio", {
+    title: "Our Work Gallery",
+    description: data.description,
+  });
 }
 
 export default async function PortfolioPage() {

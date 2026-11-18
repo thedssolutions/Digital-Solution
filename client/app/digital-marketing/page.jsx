@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/Content";
 import { getServices } from "@/lib/services";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
-export const metadata = {
-  title: "Digital Marketing",
-  description:
-    "Connected digital marketing services to help businesses reach their audiences and measure progress.",
-};
+export async function generateMetadata() {
+  return getPageMetadata("/digital-marketing", {
+    title: "Digital Marketing",
+    description:
+      "Connected digital marketing services to help businesses reach their audiences and measure progress.",
+  });
+}
 
 export default async function DigitalMarketingPage() {
   const services = await getServices();

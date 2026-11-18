@@ -36,7 +36,7 @@ async function requestBlog(slug) {
   const response = await fetch(url, {
     headers: { Accept: "application/json" },
     next: { revalidate: 300 },
-    signal: AbortSignal.timeout(5000),
+    signal: AbortSignal.timeout(30000),
   });
   if (!response.ok) throw new Error(`Blog API returned ${response.status}`);
   const payload = await response.json();

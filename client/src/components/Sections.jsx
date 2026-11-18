@@ -68,6 +68,16 @@ const comparisonPlatformIcons = {
   zapier: { Icon: SiZapier, color: "#ff4a00" },
 };
 
+// Intrinsic pixel sizes of the funnel icons so the browser can reserve the
+// right space before the image loads (avoids layout shift).
+const funnelIconSizes = {
+  "/images/brands-group-1.png": [378, 173],
+  "/images/brands-group-2.png": [365, 176],
+  "/images/brands-group-3.png": [303, 158],
+  "/images/brands-group-4.png": [260, 163],
+  "/images/brands-group-5.png": [207, 154],
+};
+
 export function BusinessNeeds({ data }) {
   if (!data.enable) return null;
 
@@ -99,6 +109,10 @@ export function BusinessNeeds({ data }) {
                       className="h-12 w-auto object-contain brightness-110 filter dark:invert-0"
                       src={item.image}
                       alt={`${item.title} icon`}
+                      width={funnelIconSizes[item.image]?.[0]}
+                      height={funnelIconSizes[item.image]?.[1]}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
 
@@ -180,6 +194,10 @@ export function Comparison({ data }) {
                             className="max-h-12"
                             src={src}
                             alt={`${item.title} icon`}
+                            width={50}
+                            height={50}
+                            loading="lazy"
+                            decoding="async"
                             key={src}
                           />
                         );

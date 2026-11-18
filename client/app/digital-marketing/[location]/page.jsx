@@ -7,6 +7,7 @@ import {
   getLocations,
   getSiteSettings,
 } from "@/lib/siteSettings";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
 export const dynamicParams = false;
 
@@ -22,10 +23,10 @@ export async function generateMetadata({ params }) {
   const { locations } = await getSiteSettings();
   const place = findLocation(locations, location);
   if (!place) return {};
-  return {
+  return getPageMetadata(`/digital-marketing/${location}`, {
     title: `Digital Marketing Agency in ${place.name}`,
     description: `SEO, Google Ads, Meta Ads, social media, web design and graphic design services for businesses in ${place.name}.`,
-  };
+  });
 }
 
 export default async function LocationPage({ params }) {

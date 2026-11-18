@@ -105,7 +105,6 @@
     .smm-plan-cta-primary,
     .smm-contact-button,
     .service-card-button,
-    .service-detail-primary,
     .services-category-filter-active,
     .service-whatsapp-button,
     .service-call-button,
@@ -327,10 +326,6 @@
   background: #8ab3ff;
   color: #101b33 !important;
 }
-:root:not(.dark) .home-page .home-video-toggle .size-24 {
-  border: 2px solid #4d8bff;
-  background: #8ab3ff;
-}
 :root:not(.dark) .home-page .home-carousel-dot[aria-current="true"] {
   background: var(--ds-primary);
 }
@@ -360,7 +355,6 @@
 :root.dark .home-page .btn-outline:hover,
 :root.dark .home-page .price-toggler-btn.active,
 :root.dark .home-page .home-carousel-control,
-:root.dark .home-page .home-video-toggle .size-24,
 :root.dark .home-page .showcase-lightbox-close {
   border-color: var(--ds-primary);
   background: #1769f5 !important;

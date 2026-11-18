@@ -5,7 +5,7 @@ import { sporeCanvas } from "./particleCanvas.js";
   "use strict";
 
   // Hero Video Showcase: GSAP 3D scroll tilt
-  // On XL: starts scaled 0.8, rotationX 10, top -250 → scrolls to normal
+  // On XL: starts scaled 0.8, rotationX 10, y -250 → scrolls to normal
   // On < XL: starts scaled 0.8, rotationX 15 → scrolls to normal
   function heroVideo() {
     const mm = gsap.matchMedia();
@@ -16,7 +16,7 @@ import { sporeCanvas } from "./particleCanvas.js";
 
     gsapVideoShowcase.forEach((el) => {
       mm.add("(min-width: 1280px)", () => {
-        gsap.set(el, { scale: 0.8, rotationX: 10, top: -250 });
+        gsap.set(el, { scale: 0.8, rotationX: 10, y: -250 });
         gsap.to(el, {
           scrollTrigger: {
             trigger: el,
@@ -27,7 +27,7 @@ import { sporeCanvas } from "./particleCanvas.js";
           },
           scale: 1,
           rotationX: 0,
-          top: 0,
+          y: 0,
           ease: "none",
         });
       });

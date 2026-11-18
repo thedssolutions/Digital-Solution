@@ -2,13 +2,14 @@ import { getContent } from "@/lib/nextContent";
 import { CallToAction, PageHeader, RichText } from "@/components/Content";
 import { FAQ } from "@/components/Sections";
 import PricingPlans from "@/components/PricingPlans";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
 export async function generateMetadata() {
   const { data } = await getContent("pricing", "-index");
-  return {
+  return getPageMetadata("/pricing", {
     title: data.meta_title ?? data.title,
     description: data.description,
-  };
+  });
 }
 
 export default async function PricingPage() {

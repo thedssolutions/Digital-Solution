@@ -9,7 +9,7 @@ export const getIndustries = cache(async function getIndustries() {
   const response = await fetch(`${apiUrl}/industries`, {
     headers: { Accept: "application/json" },
     next: { revalidate: 300 },
-    signal: AbortSignal.timeout(5000),
+    signal: AbortSignal.timeout(30000),
   });
   if (!response.ok)
     throw new Error(`Industries API returned ${response.status}`);

@@ -2,12 +2,15 @@ import Link from "next/link";
 import IndustriesDirectory from "./IndustriesDirectory";
 import HeroBackdrop from "@/components/HeroBackdrop";
 import { getIndustries } from "@/lib/industriesApi";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
-export const metadata = {
-  title: "Industries We Serve",
-  description:
-    "Explore tailored digital growth plans for 89 industries, with searchable sectors and industry-specific playbooks.",
-};
+export async function generateMetadata() {
+  return getPageMetadata("/industries", {
+    title: "Industries We Serve",
+    description:
+      "Explore tailored digital growth plans for 89 industries, with searchable sectors and industry-specific playbooks.",
+  });
+}
 
 export default async function IndustriesPage() {
   const industries = await getIndustries();

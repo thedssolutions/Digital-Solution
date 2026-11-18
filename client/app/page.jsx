@@ -23,12 +23,15 @@ import MeetDigitalSolution from "@/components/MeetDigitalSolution";
 import { getPortfolioShowcase } from "@/lib/portfolio";
 import { getSiteSettings } from "@/lib/siteSettings";
 import { clientVoices } from "@/lib/clientVoices";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
-export const metadata = {
-  title: "Digital Marketing, Websites & SEO",
-  description:
-    "DS Solution helps ambitious businesses grow with digital marketing, website development, branding, SEO and performance campaigns.",
-};
+export async function generateMetadata() {
+  return getPageMetadata("/", {
+    title: "Digital Marketing, Websites & SEO",
+    description:
+      "DS Solution helps ambitious businesses grow with digital marketing, website development, branding, SEO and performance campaigns.",
+  });
+}
 
 function Heading({ children }) {
   return (
@@ -445,6 +448,8 @@ export default async function HomePage() {
                       className="aspect-video w-full object-cover"
                       src={post.data.image ?? "/images/blog/post-1.png"}
                       alt={post.data.title}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </Link>
                   <div className="p-6">

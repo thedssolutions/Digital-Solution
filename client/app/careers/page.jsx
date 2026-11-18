@@ -2,13 +2,14 @@ import Link from "next/link";
 import { getContent, getContentCollection } from "@/lib/nextContent";
 import { CallToAction, PageHeader, RichText } from "@/components/Content";
 import { FAQ } from "@/components/Sections";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
 export async function generateMetadata() {
   const { data } = await getContent("careers", "-index");
-  return {
+  return getPageMetadata("/careers", {
     title: data.meta_title ?? data.title,
     description: data.description,
-  };
+  });
 }
 
 export default async function CareersPage() {

@@ -1,12 +1,15 @@
 import Link from "next/link";
 import LegalDirectory from "./LegalDirectory";
 import { getPageSections } from "@/lib/pageSections";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
-export const metadata = {
-  title: "Legal Support for Businesses",
-  description:
-    "Explore business legal support across intellectual property, business setup, contracts, compliance and advisory.",
-};
+export async function generateMetadata() {
+  return getPageMetadata("/legal", {
+    title: "Legal Support for Businesses",
+    description:
+      "Explore business legal support across intellectual property, business setup, contracts, compliance and advisory.",
+  });
+}
 
 export default async function LegalPage() {
   const sections = await getPageSections("legal");

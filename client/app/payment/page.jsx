@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/Content";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
-export const metadata = {
-  title: "Pay Online",
-  description:
-    "Information for clients making a payment to DS Solution using an approved invoice or payment link.",
-};
+export async function generateMetadata() {
+  return getPageMetadata("/payment", {
+    title: "Pay Online",
+    description:
+      "Information for clients making a payment to DS Solution using an approved invoice or payment link.",
+  });
+}
 
 export default function PaymentPage() {
   return (

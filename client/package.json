@@ -5,6 +5,12 @@
   "author": "DS Solution",
   "license": "MIT",
   "type": "module",
+  "browserslist": [
+    "chrome 111",
+    "edge 111",
+    "firefox 111",
+    "safari 16.4"
+  ],
   "scripts": {
     "dev": "concurrently \"node scripts/themeGenerator.js --watch\" \"next dev\"",
     "build": "node scripts/themeGenerator.js && next build",

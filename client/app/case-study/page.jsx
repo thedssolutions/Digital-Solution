@@ -2,13 +2,14 @@ import Link from "next/link";
 import { getContent, getContentCollection } from "@/lib/nextContent";
 import { CallToAction, PageHeader, RichText } from "@/components/Content";
 import { Testimonials } from "@/components/Sections";
+import { getPageMetadata } from "@/lib/pageMetadata";
 
 export async function generateMetadata() {
   const { data } = await getContent("case-study", "-index");
-  return {
+  return getPageMetadata("/case-study", {
     title: data.meta_title ?? data.title,
     description: data.description,
-  };
+  });
 }
 
 export default async function CaseStudiesPage() {
