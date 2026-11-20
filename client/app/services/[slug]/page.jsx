@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { getServices } from "@/lib/services";
 import { getSiteSettings } from "@/lib/siteSettings";
 import { getPageMetadata } from "@/lib/pageMetadata";
+import JsonLd from "@/components/seo/JsonLd";
+import { getPageSeo, getSeoSettings, parseSchemaJson } from "@/lib/seo";
 import { splitServiceContent } from "@/lib/serviceContent";
 import { getServiceFallback } from "@/lib/serviceFallbacks";
 import { serviceTheme } from "@/lib/serviceTheme";
@@ -840,7 +842,11 @@ export default async function ServiceDetailPage({ params }) {
   const service = services.find((item) => item.slug === slug);
   if (!service) notFound();
 
-  const { config } = await getSiteSettings();
+  const [{ config }, pageSeo, seoSettings] = await Promise.all([
+    getSiteSettings(),
+    getPageSeo(`/services/${slug}`),
+    getSeoSettings(),
+  ]);
   const phone = config.params.footer_phone;
   const phoneLink = phone.replace(/[^+\d]/g, "");
   const phoneDigits = (config.params.footer_phone_secondary || phone).replace(
@@ -903,49 +909,55 @@ export default async function ServiceDetailPage({ params }) {
     : sameCategory.slice(0, 3);
   const categoryName = service.category || "related";
 
-  const baseUrl = (config.site.base_url || "").replace(/\/+$/, "");
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Service",
-        name: service.title,
-        description: service.summary,
-        serviceType: service.category || service.title,
-        url: `${baseUrl}/services/${service.slug}`,
-        provider: {
-          "@type": "Organization",
-          name: "DS Solution",
-          url: baseUrl,
-        },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Services",
-            item: `${baseUrl}/services`,
+  const baseUrl = (seoSettings.siteUrl || config.site.base_url || "").replace(
+    /\/+$/,
+    "",
+  );
+  const pageSchemas = parseSchemaJson(pageSeo?.schemaJson);
+  const serviceSchemas = pageSchemas.length
+    ? []
+    : [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: service.title,
+          description: service.summary,
+          serviceType: service.category || service.title,
+          url: `${baseUrl}/services/${service.slug}`,
+          provider: {
+            "@type": "Organization",
+            name: seoSettings.siteName || "DS Solution",
+            url: baseUrl,
           },
-          { "@type": "ListItem", position: 3, name: service.title },
-        ],
-      },
-    ],
-  };
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Services",
+              item: `${baseUrl}/services`,
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: service.title,
+              item: `${baseUrl}/services/${service.slug}`,
+            },
+          ],
+        },
+      ];
 
   return (
-    <div
-      className="sd-scope min-h-[70vh] pt-28 pb-20 text-text"
-      style={{ "--accent": theme.accent, "--accent-2": theme.accent2 }}
-    >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+    <>
+      {!!serviceSchemas.length && <JsonLd schemas={serviceSchemas} />}
+      <div
+        className="sd-scope min-h-[70vh] pt-28 pb-20 text-text"
+        style={{ "--accent": theme.accent, "--accent-2": theme.accent2 }}
+      >
       <div className="container">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Breadcrumb title={service.title} />
@@ -1056,6 +1068,7 @@ export default async function ServiceDetailPage({ params }) {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

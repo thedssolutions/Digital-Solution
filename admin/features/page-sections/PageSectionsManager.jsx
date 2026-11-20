@@ -125,7 +125,7 @@ export default function PageSectionsManager({ page }) {
         </div>
         {previewPath && (
           <a
-            href={`${(process.env.NEXT_PUBLIC_CLIENT_SITE_URL || "http://localhost:3000").replace(/\/$/, "")}${previewPath}`}
+            href={`${(process.env.NEXT_PUBLIC_CLIENT_SITE_URL || "https://www.thedssolution.com").replace(/\/$/, "")}${previewPath}`}
             target="_blank"
             rel="noreferrer"
             className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold"

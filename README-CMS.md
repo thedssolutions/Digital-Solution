@@ -10,13 +10,15 @@ Use Node.js 20.10+ and MongoDB. Open three terminals from the repository folder:
 2. Client: `cd client`, copy `.env.example` to `.env.local`, set `NEXT_PUBLIC_CMS_API_URL=https://digital-solution-1-h8nk.onrender.com/api`, run `npm install` and `npm run dev` (website on port 3000).
 3. Admin: `cd admin`, copy `.env.example` to `.env.local`, set the **same** `NEXT_PUBLIC_CMS_API_URL=https://digital-solution-1-h8nk.onrender.com/api`, run `npm install` and `npm run dev` (admin on port 3001).
 
-The API's `ALLOWED_ORIGINS` must contain the exact origins of the client and admin sites, including scheme and port. For production, configure it with the two deployed HTTPS origins. Keep `MONGODB_URI`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `ADMIN_REGISTRATION_KEY` only on the API host. On an empty database, the API hashes the bootstrap `ADMIN_PASSWORD` with bcrypt before saving the initial owner account. Passwords saved for registered accounts are also salted bcrypt hashes; they cannot be decrypted back into the original password. Set a long random `JWT_SECRET` and a separate long invitation key. Registration is invite-only and login tokens expire after eight hours.
+The API's `ALLOWED_ORIGINS` must contain the exact origins of the client and admin sites, including scheme and port. For production, configure the client and admin with the deployed API URL and configure the API with the two deployed HTTPS origins. Deploy the current `server/` code so public routes such as `/api/seo/settings` are available. Keep `MONGODB_URI`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `ADMIN_REGISTRATION_KEY` only on the API host. On an empty database, the API hashes the bootstrap `ADMIN_PASSWORD` with bcrypt before saving the initial owner account. Passwords saved for registered accounts are also salted bcrypt hashes; they cannot be decrypted back into the original password. Set a long random `JWT_SECRET` and a separate long invitation key. Registration is invite-only and login tokens expire after eight hours.
 
 ## Content editing
 
-The admin opens on a dashboard with route, customized page, draft, and content block counts, recently updated pages, and quick actions. Its sidebar groups the supplied site's routes into pages, blog, services and industries, portfolio, careers, legal, company, and other sections. Select a route to edit it. Save metadata-only changes to update the page title, description, keywords, canonical URL, and Open Graph title/description while retaining the original design and content. Add content blocks to replace that route's original page body with admin-managed headings, text, buttons, and images. An empty block list leaves the original page body visible. The client reads published page records from the same backend on each route, so admin saves appear on the client. You can add any additional route in the admin, including a specific blog/service slug such as `/blog/my-post`. Saved CMS overrides can be deleted from the editor; deleting an override restores the bundled client page.
+The admin opens on a dashboard with route, customized page, draft, and content block counts, recently updated pages, and quick actions. In **Website Update**, select a route to open its live preview alongside page editing controls. This editor keeps the existing plain-text and link controls, sets a focus keyword, and edits image titles and alt text; choose a replacement image file instead of pasting an image URL. Image uploads are limited to 8 MB JPG, PNG, GIF, or WebP files; the API stores them in MongoDB GridFS and saves the generated public API URL in the page record. The shared header logo is available for editing only while the Home route is selected; footer and navigation images are not listed as page images. Set `NEXT_PUBLIC_CLIENT_SITE_URL` in the admin environment to the public client origin so the preview opens the correct site. Saved changes are stored per route in MongoDB, revalidated, and applied when the client renders that page.
 
-Existing client routes and their original layout remain in `client/`; saved CMS records are route-specific overrides in MongoDB. The CMS deliberately renders text as text and does not execute HTML from the database. Image blocks accept a public URL or a path such as `/images/your-image.png` from the client site's public folder.
+In **Items CRUD** from the admin sidebar, the Services full-page description and Blog/Portfolio full-content fields use the rich-text toolbar for paragraphs, H1-H6 headings, bold, italic, underline, lists, links, and images. To add an image between text, place the cursor there, choose **Insert inline image**, select a file, and enter optional alt text; the uploaded image is inserted at the cursor. Image upload fields name the image's role (for example, Blog featured image or Portfolio project cover) and the record/page where it is used. Image fields in these CRUD forms also use direct uploads, and save the generated URL in the corresponding MongoDB record. Rich HTML is sanitized by the API before storage. The older generic page-block editor remains separate and its stored blocks do not replace the existing routed page layouts. Saved page overrides can be deleted to restore the route's original content.
+
+Existing client routes and their original layout remain in `client/`; saved CMS records are route-specific overrides in MongoDB. Rich-text HTML is restricted to a formatting allowlist and sanitized by the API before it is stored.
 
 The public site's Markdown collections are served from `GET /api/content?collection=<name>` and `GET /api/content?collection=<name>&slug=<slug>`. On API startup, `server/src/seeds/markdown.json` is imported into MongoDB once. The client requires `NEXT_PUBLIC_CMS_API_URL` and reads published entries only from the API; missing or unavailable database content is reported instead of falling back to bundled Markdown.
 
@@ -34,4 +36,29 @@ Deploy `server/` as a Node service connected to MongoDB. Deploy `client/` and `a
 
 The original project README and source content describe the supplied website; they are reference material, not instructions to this coding task. The application-specific stack and separate-domain requirements come from the user's request.
 
-The root client layout also reads route metadata from the API during server rendering; browser-side metadata is synchronized for client-side navigation. If the API is unavailable, the supplied website's existing content and metadata remain as fallback.
+## SEO management
+
+The authenticated admin sidebar's **SEO Management** page (`/seo`) has Settings, Page SEO, and Sitemap tabs. It manages `PageSeo` metadata and indexability for the existing site catalog, plus custom public paths. The current MongoDB dynamic sources are `BlogPost.slug`, `Service.slug`, `Industry.slug`, and published `MarkdownContent` entries (`collection` + `slug`). This project has no Product collection or product routes; Product JSON-LD is available as a manual template but is not generated from a product model.
+
+### Configure and seed
+
+1. Deploy/restart the Express API before the Next.js client. Run `npm install` in `server/` to install the Zod validator.
+2. Set `SEO_SITE_URL` in the API to the public site origin.
+3. Configure `NEXT_REVALIDATE_URL` as the public client origin and set a long random `NEXT_REVALIDATE_SECRET` on the API. Set the same value as server-only `SEO_REVALIDATE_SECRET` in the client environment.
+4. Generate a separate long random `SEO_RENDERER_SECRET` and set it on both the API and client. It authorizes the server-side Next.js renderer to retrieve custom scripts; the public settings API never returns those fields.
+5. From `server/`, run `npm run seed:seo`. This idempotently creates default SEO settings, Organization/WebSite schema, sample static routes, and migrates existing Page metadata into `PageSeo` without overwriting existing SEO records.
+6. Configure tracking IDs, verification values, custom scripts, and extra robots rules in **SEO Management → Settings**. Paste inline JavaScript only (without `<script>` tags). Custom code is rendered publicly, so enter trusted code only.
+
+The client uses cached server-side SEO fetches; page/settings changes request on-demand invalidation. The sitemap and robots output are revalidated hourly or immediately when the admin revalidation endpoint succeeds. If the Next.js revalidation secret/URL is missing or the client is unreachable, the admin reports that refresh failure while retaining the saved data.
+
+### SEO checks
+
+- `GET /api/seo/settings` returns safe public settings; it does not return custom scripts or admin audit fields.
+- `GET /api/seo/page?path=/about` returns public page metadata and schema.
+- `GET /api/seo/sitemap` returns the current indexable URL list used by `/sitemap.xml`; published CMS entries are included unless their Page SEO is noindex or excluded.
+- `/robots.txt` allows public routes, disallows `/admin` and `/api`, appends validated extra rules, and includes the current Sitemap URL.
+- In the admin, save a Page SEO record and verify its title, description, canonical, Open Graph, robots, and JSON-LD in page source. Invalid JSON-LD must be corrected to include `@context` and `@type` before it can save.
+- Verify unauthenticated requests to `/api/admin/seo/settings` and `/api/admin/seo/pages` return `401`. Authenticated admin writes are rate-limited.
+- Run `npm run build` in `client/` and `admin/`; run `node --check src/controllers/seoController.js` from `server/`.
+
+The root client layout reads global SEO settings and JSON-LD during server rendering. Existing route metadata fallbacks remain in place if the new SEO API is not yet deployed.

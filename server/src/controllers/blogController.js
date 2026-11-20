@@ -10,6 +10,7 @@ export default contentController(BlogPost, [
   "data",
   "published",
   "order",
+  "createdAt",
   "updatedAt",
 ], {
   publicListFields: [
@@ -21,6 +22,10 @@ export default contentController(BlogPost, [
     "data",
     "published",
     "order",
+    "createdAt",
     "updatedAt",
   ],
+  sort: { createdAt: -1, _id: -1 },
+  defaultValues: { author: "Admin" },
+  htmlFields: ["content"],
 });

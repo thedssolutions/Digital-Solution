@@ -5,6 +5,7 @@ import Link from "next/link";
 
 const categories = [
   "All",
+  "Digital Marketing",
   "Social Growth",
   "Design & Branding",
   "Viral Content",
@@ -12,7 +13,8 @@ const categories = [
   "Search Engine Rank",
   "Paid Search",
   "Social Acquisition",
-  "Web Engineering",
+  "Web Development",
+  "App Development",
   "Direct Marketing",
   "Retention & CRM",
   "Influencer Growth",

@@ -9,6 +9,7 @@
     "import:services": "node scripts/importWordPressServices.js",
     "sync:about": "node scripts/syncAboutContent.js",
     "sync:portfolio": "node scripts/syncPortfolio.js",
+    "seed:seo": "node scripts/seedSeo.js",
     "update:youtube": "node scripts/updateYoutubeLink.js"
   },
   "dependencies": {
@@ -19,7 +20,10 @@
     "express-rate-limit": "^7.5.0",
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
     "mongoose": "^8.9.5",
-    "yaml": "^2.8.1"
+    "sanitize-html": "^2.17.0",
+    "yaml": "^2.8.1",
+    "zod": "^4.6.7"
   }
 }

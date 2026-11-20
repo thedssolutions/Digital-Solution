@@ -113,6 +113,14 @@ export default function Sidebar({ onLogout }) {
         <span>✦</span>
         <span>Founder Story</span>
       </Link>
+      <Link
+        href="/seo"
+        aria-current={pathname === "/seo" ? "page" : undefined}
+        className={`mx-4 mb-2 flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${pathname === "/seo" ? "bg-indigo-500 text-white" : "text-slate-300 hover:bg-white/10 hover:text-white"}`}
+      >
+        <span>⌕</span>
+        <span>SEO Management</span>
+      </Link>
       <nav className="grid grid-cols-2 gap-1.5 md:grid-cols-1">
         {[
           ["/content-library", "Content Library", "▤"],

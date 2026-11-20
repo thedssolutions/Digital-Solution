@@ -8,6 +8,8 @@ import { getPageMetadata } from "@/lib/pageMetadata";
 import MarkdownBody from "@/components/MarkdownBody";
 import BlogCardMeta from "@/components/BlogCardMeta";
 import { getSiteSettings } from "@/lib/siteSettings";
+import JsonLd from "@/components/seo/JsonLd";
+import { getPageSeo, getSeoSettings, parseSchemaJson } from "@/lib/seo";
 
 export const dynamicParams = true;
 
@@ -151,9 +153,11 @@ export default async function BlogArticle({ params }) {
     if (error?.code === "ENOENT") notFound();
     throw error;
   }
-  const [{ social }, allPosts] = await Promise.all([
+  const [{ config, social }, allPosts, pageSeo, seoSettings] = await Promise.all([
     getSiteSettings(),
     getBlogPosts(),
+    getPageSeo(`/blog/${slug}`),
+    getSeoSettings(),
   ]);
   const related = allPosts.filter((entry) => entry.id !== slug).slice(0, 3);
   const headings = getArticleHeadings(post.body);
@@ -179,9 +183,38 @@ export default async function BlogArticle({ params }) {
     ...(post.data.tags ?? []),
     ...(post.data.categories ?? []),
   ].filter((tag, index, tags) => tags.indexOf(tag) === index);
+  const pageSchemas = parseSchemaJson(pageSeo?.schemaJson);
+  const publishedAt = post.data.date || post.createdAt || post.updatedAt;
+  const modifiedAt = post.updatedAt || publishedAt;
+  const publishedDate = publishedAt ? new Date(publishedAt) : null;
+  const modifiedDate = modifiedAt ? new Date(modifiedAt) : null;
+  const publishedIso =
+    publishedDate && !Number.isNaN(publishedDate.getTime())
+      ? publishedDate.toISOString()
+      : undefined;
+  const modifiedIso =
+    modifiedDate && !Number.isNaN(modifiedDate.getTime())
+      ? modifiedDate.toISOString()
+      : undefined;
+  const canonicalUrl =
+    pageSeo?.canonicalUrl ||
+    `${(seoSettings.siteUrl || config.site.base_url || "").replace(/\/+$/, "")}/blog/${slug}`;
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.data.title,
+    description: post.data.description,
+    ...(post.data.image ? { image: [post.data.image] } : {}),
+    ...(publishedIso ? { datePublished: publishedIso } : {}),
+    ...(modifiedIso ? { dateModified: modifiedIso } : {}),
+    author: { "@type": "Person", name: post.data.author || "Admin" },
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+  };
 
   return (
-    <main className="blog-article-page">
+    <>
+      {!pageSchemas.length && <JsonLd schemas={[articleSchema]} />}
+      <main className="blog-article-page">
       <section className="blog-article-header">
         <div className="container">
           <div className="blog-article-header-inner">
@@ -332,6 +365,7 @@ export default async function BlogArticle({ params }) {
           </div>
         </section>
       )}
-    </main>
+      </main>
+    </>
   );
 }

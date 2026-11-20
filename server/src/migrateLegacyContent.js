@@ -4,6 +4,7 @@ import ContentMigration from "./models/ContentMigration.js";
 import MarkdownContent from "./models/MarkdownContent.js";
 import FooterSettings from "./models/FooterSettings.js";
 import PageSection from "./models/PageSection.js";
+import Page from "./models/Page.js";
 import SiteSettings from "./models/SiteSettings.js";
 import BlogPost from "./models/BlogPost.js";
 import PortfolioProject from "./models/PortfolioProject.js";
@@ -18,6 +19,7 @@ import aboutPages from "./seeds/aboutPages.json" with { type: "json" };
 import portfolioProjects from "./seeds/portfolio.json" with { type: "json" };
 import smmContent from "./seeds/smmContent.json" with { type: "json" };
 import legalContent from "./seeds/legalContent.json" with { type: "json" };
+import { getLivePageCatalog } from "./controllers/pagesController.js";
 
 async function runOnce(key, migrate) {
   if (await ContentMigration.exists({ key })) return false;
@@ -147,6 +149,253 @@ export async function migrateLegacyContent() {
     console.log(
       `Imported ${services.length} legacy services and ${industries.length} industries into the CMS.`,
     );
+
+  const migratedServicePages = await runOnce(
+    "service-directory-pages-v1",
+    async () => {
+      const newServices = services.filter((item) =>
+        ["app-development", "digital-marketing"].includes(item.slug),
+      );
+      await Service.bulkWrite(
+        newServices.map((item) => ({
+          updateOne: {
+            filter: { slug: item.slug },
+            update: {
+              $setOnInsert: {
+                ...item,
+                published: true,
+                order: services.indexOf(item),
+              },
+            },
+            upsert: true,
+          },
+        })),
+        { ordered: false },
+      );
+      await Service.bulkWrite(
+        [
+          { slug: "web-development", category: "Web Development" },
+          { slug: "app-development", category: "App Development" },
+          { slug: "digital-marketing", category: "Digital Marketing" },
+        ].map(({ slug, category }) => ({
+          updateOne: {
+            filter: { slug },
+            update: { $set: { category } },
+          },
+        })),
+        { ordered: false },
+      );
+    },
+  );
+  if (migratedServicePages)
+    console.log("Added App Development and Digital Marketing service pages.");
+
+  const migratedLocalSearchCategory = await runOnce(
+    "local-search-service-category-v1",
+    async () => {
+      const localSeoIndex = services.findIndex(
+        (item) => item.slug === "local-seo",
+      );
+      if (localSeoIndex < 0) {
+        throw new Error("The Local SEO service seed is missing.");
+      }
+
+      const localSeo = services[localSeoIndex];
+      await Service.updateOne(
+        { slug: localSeo.slug },
+        {
+          $setOnInsert: {
+            ...localSeo,
+            published: true,
+            order: localSeoIndex,
+          },
+        },
+        { upsert: true },
+      );
+      await Service.updateOne(
+        { slug: localSeo.slug },
+        { $set: { category: localSeo.category } },
+      );
+    },
+  );
+  if (migratedLocalSearchCategory)
+    console.log("Assigned the Local SEO service to the Local Search category.");
+
+  const migratedServiceFooter = await runOnce(
+    "canonical-service-footer-links-v1",
+    async () => {
+      const settings = await SiteSettings.findOne({ key: "site" }).lean();
+      const footerResources = settings?.data?.menu?.footer_resource;
+      if (!Array.isArray(footerResources)) {
+        throw new Error("The site footer resource links are missing.");
+      }
+
+      const canonicalLinks = {
+        "Digital Marketing": {
+          name: "Digital Marketing",
+          url: "/services/digital-marketing",
+        },
+        "Web Development": {
+          name: "Web Development & Website/UI/UX Design",
+          url: "/services/web-development",
+        },
+        "Website & UI/UX Design": {
+          name: "Web Development & Website/UI/UX Design",
+          url: "/services/web-development",
+        },
+        "SEO & Content": {
+          name: "SEO & Content Services",
+          url: "/services/seo",
+        },
+        "SEO Services": {
+          name: "SEO & Content Services",
+          url: "/services/seo",
+        },
+        "PPC Services": {
+          name: "PPC Services",
+          url: "/services/google-ads",
+        },
+        "Paid Social Ads": {
+          name: "Paid Social Ads",
+          url: "/services/meta-ads",
+        },
+        "Creative Design": {
+          name: "Creative Design",
+          url: "/services/graphic-design",
+        },
+        "Social Media Management": {
+          name: "Social Media Management",
+          url: "/services/social-media-marketing",
+        },
+        "Influencer Marketing": {
+          name: "Influencer Marketing",
+          url: "/services/influencer-marketing",
+        },
+        "App Development": {
+          name: "App Development",
+          url: "/services/app-development",
+        },
+      };
+      const seenCanonicalUrls = new Set();
+      const normalizedResources = [];
+      for (const item of footerResources) {
+        const canonical =
+          item?.name && Object.hasOwn(canonicalLinks, item.name)
+            ? canonicalLinks[item.name]
+            : null;
+        if (!canonical) {
+          normalizedResources.push(item);
+          continue;
+        }
+        if (seenCanonicalUrls.has(canonical.url)) continue;
+        seenCanonicalUrls.add(canonical.url);
+        normalizedResources.push({ ...item, ...canonical });
+      }
+
+      await SiteSettings.updateOne(
+        { key: "site" },
+        { $set: { "data.menu.footer_resource": normalizedResources } },
+      );
+    },
+  );
+  if (migratedServiceFooter)
+    console.log("Updated footer service links to canonical service pages.");
+
+  const migratedLocalSeoFooter = await runOnce(
+    "local-seo-footer-link-v1",
+    async () => {
+      const settings = await SiteSettings.findOne({ key: "site" }).lean();
+      const footerResources = settings?.data?.menu?.footer_resource;
+      if (!Array.isArray(footerResources)) {
+        throw new Error("The site footer resource links are missing.");
+      }
+
+      const localSeoLink = {
+        name: "Local SEO",
+        url: "/services/local-seo",
+      };
+      const normalizedResources = footerResources.filter(
+        (item) =>
+          item?.name !== localSeoLink.name &&
+          item?.name !== "Local Search" &&
+          item?.url !== localSeoLink.url,
+      );
+      const seoIndex = normalizedResources.findIndex(
+        (item) => item?.url === "/services/seo",
+      );
+      normalizedResources.splice(
+        seoIndex < 0 ? normalizedResources.length : seoIndex + 1,
+        0,
+        localSeoLink,
+      );
+
+      await SiteSettings.updateOne(
+        { key: "site" },
+        { $set: { "data.menu.footer_resource": normalizedResources } },
+      );
+    },
+  );
+  if (migratedLocalSeoFooter)
+    console.log("Added the Local SEO page to the footer service links.");
+
+  const migratedInsightsFooter = await runOnce(
+    "remove-insights-footer-link-v1",
+    async () => {
+      const settings = await SiteSettings.findOne({ key: "site" }).lean();
+      const footerResources = settings?.data?.menu?.footer_resource;
+      if (!Array.isArray(footerResources)) {
+        throw new Error("The site footer resource links are missing.");
+      }
+
+      const normalizedResources = footerResources.filter(
+        (item) => item?.name !== "Insights",
+      );
+      await SiteSettings.updateOne(
+        { key: "site" },
+        { $set: { "data.menu.footer_resource": normalizedResources } },
+      );
+    },
+  );
+  if (migratedInsightsFooter)
+    console.log("Removed the Insights link from footer service links.");
+
+  const migratedYoutubeFooterSocial = await runOnce(
+    "youtube-footer-social-link-v1",
+    async () => {
+      const settings = await SiteSettings.findOne({ key: "site" }).lean();
+      const social = settings?.data?.social;
+      if (!Array.isArray(social?.main) || !Array.isArray(social?.floating)) {
+        throw new Error("The site social media links are missing.");
+      }
+
+      const youtubeUrl = "https://www.youtube.com/@thedssolution";
+      let hasMainYoutube = false;
+      const main = social.main.map((item) => {
+        if (item?.name?.toLowerCase() !== "youtube") return item;
+        hasMainYoutube = true;
+        return { ...item, link: youtubeUrl };
+      });
+      if (!hasMainYoutube) {
+        main.push({
+          name: "youtube",
+          icon: "FaYoutube",
+          link: youtubeUrl,
+        });
+      }
+
+      const floating = social.floating.filter(
+        (item) => item?.name?.toLowerCase() !== "youtube",
+      );
+      floating.push({ name: "YouTube", link: youtubeUrl });
+
+      await SiteSettings.updateOne(
+        { key: "site" },
+        { $set: { "data.social.main": main, "data.social.floating": floating } },
+      );
+    },
+  );
+  if (migratedYoutubeFooterSocial)
+    console.log("Added the YouTube channel to footer social links.");
 
   const migratedMarkdown = await runOnce("markdown-content-v2", async () => {
     const operations = markdownEntries.map((entry, order) => {
@@ -533,4 +782,23 @@ export async function migrateLegacyContent() {
   );
   if (migratedLegalContent)
     console.log("Imported legal directory into page sections.");
+
+  const prunedSeoPages = await runOnce(
+    "remove-non-live-seo-pages-v1",
+    async () => {
+      const livePaths = (await getLivePageCatalog()).map(({ path }) => path);
+      if (!livePaths.includes("/") || livePaths.length < 10) {
+        throw new Error("The live SEO page catalog is incomplete; pages were not removed.");
+      }
+
+      const result = await Page.deleteMany({ path: { $nin: livePaths } });
+      if (result.deletedCount) {
+        console.log(
+          `Removed ${result.deletedCount} SEO records for pages not on the site.`,
+        );
+      }
+    },
+  );
+  if (prunedSeoPages)
+    console.log("Pruned SEO records that do not match live website pages.");
 }

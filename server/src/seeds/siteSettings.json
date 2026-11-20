@@ -113,18 +113,25 @@
       { "name": "FAQs", "url": "/faqs" }
     ],
     "footer_resource": [
-      { "name": "Digital Marketing", "url": "/features" },
-      { "name": "Web Development", "url": "/features" },
-      { "name": "SEO & Content", "url": "/features" },
-      { "name": "SEO Services", "url": "/seo-services" },
-      { "name": "PPC Services", "url": "/ppc-services" },
-      { "name": "Paid Social Ads", "url": "/paid-social-ads" },
-      { "name": "Creative Design", "url": "/creatives" },
-      { "name": "Social Media Management", "url": "/social-media-management" },
-      { "name": "Website & UI/UX Design", "url": "/website-and-ui-ux-design" },
-      { "name": "Influencer Marketing", "url": "/influencer-marketing" },
-      { "name": "Insights", "url": "/blog" },
-      { "name": "App Development", "url": "/app-development" }
+      { "name": "Digital Marketing", "url": "/services/digital-marketing" },
+      {
+        "name": "Web Development & Website/UI/UX Design",
+        "url": "/services/web-development"
+      },
+      { "name": "SEO & Content Services", "url": "/services/seo" },
+      { "name": "Local SEO", "url": "/services/local-seo" },
+      { "name": "PPC Services", "url": "/services/google-ads" },
+      { "name": "Paid Social Ads", "url": "/services/meta-ads" },
+      { "name": "Creative Design", "url": "/services/graphic-design" },
+      {
+        "name": "Social Media Management",
+        "url": "/services/social-media-marketing"
+      },
+      {
+        "name": "Influencer Marketing",
+        "url": "/services/influencer-marketing"
+      },
+      { "name": "App Development", "url": "/services/app-development" }
     ],
     "footer_legal": [
       { "name": "Privacy Policy", "url": "/privacy-policy" },

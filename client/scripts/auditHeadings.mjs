@@ -14,7 +14,7 @@ const routes = [
   "/careers",
 ];
 
-const baseUrl = process.env.BASE_URL || "http://localhost:3000";
+const baseUrl = process.env.BASE_URL || "https://www.thedssolution.com";
 
 function getHeadingIssues(html) {
   const headingMatches = [...html.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi)];

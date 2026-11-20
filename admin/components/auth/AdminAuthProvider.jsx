@@ -27,10 +27,12 @@ export function AdminAuthProvider({ children }) {
 
   const request = useCallback(
     async (path, options = {}) => {
+      const isFormData =
+        typeof FormData !== "undefined" && options.body instanceof FormData;
       const response = await fetch(`${API}${path}`, {
         ...options,
         headers: {
-          "Content-Type": "application/json",
+          ...(isFormData ? {} : { "Content-Type": "application/json" }),
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
           ...options.headers,
         },

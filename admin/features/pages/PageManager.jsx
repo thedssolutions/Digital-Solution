@@ -1,10 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAdminAuth } from "../../components/auth/AdminAuthProvider";
 
 const CLIENT_SITE = (
-  process.env.NEXT_PUBLIC_CLIENT_SITE_URL || "http://localhost:3000"
+  process.env.NEXT_PUBLIC_CLIENT_SITE_URL || "https://www.thedssolution.com"
+).replace(/\/$/, "");
+const CLIENT_ORIGIN = new URL(CLIENT_SITE).origin;
+const CMS_API = (
+  process.env.NEXT_PUBLIC_CMS_API_URL || "https://digital-solution-1-h8nk.onrender.com/api"
 ).replace(/\/$/, "");
 const blankPage = (path, label) => ({
   path,
@@ -13,13 +17,17 @@ const blankPage = (path, label) => ({
   title: "",
   description: "",
   keywords: "",
+  focusKeyword: "",
   canonicalUrl: "",
   ogTitle: "",
   ogDescription: "",
   blocks: [],
+  contentEdits: [],
+  imageAlts: [],
 });
 const inputClass =
   "w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-indigo-500";
+const inventoryPageSize = 12;
 const sections = {
   all: {
     title: "Website",
@@ -28,8 +36,8 @@ const sections = {
   },
   aboutPage: {
     title: "About",
-    defaults: ["/about-us", "About us"],
-    matches: (path) => path === "/about-us",
+    defaults: ["/about", "About us"],
+    matches: (path) => path === "/about" || path === "/about-us",
   },
   home: {
     title: "Home",
@@ -95,6 +103,15 @@ export default function PageManager({
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
+  const [pageInventory, setPageInventory] = useState({
+    content: [],
+    images: [],
+  });
+  const [editorTab, setEditorTab] = useState("content");
+  const [inventoryQuery, setInventoryQuery] = useState("");
+  const [inventoryPage, setInventoryPage] = useState(0);
+  const previewFrame = useRef(null);
 
   const refresh = useCallback(async () => {
     const data = await request("/pages/admin");
@@ -112,6 +129,34 @@ export default function PageManager({
       ),
     [pages, query, config, routePath],
   );
+  const previewUrl = useMemo(() => {
+    if (!selected?.path) return "";
+    const url = new URL(selected.path, `${CLIENT_SITE}/`);
+    url.searchParams.set("__page_editor", "1");
+    return url.toString();
+  }, [selected?.path]);
+  const inventoryItems =
+    editorTab === "content" ? pageInventory.content : pageInventory.images;
+  const filteredInventory = useMemo(() => {
+    const search = inventoryQuery.trim().toLowerCase();
+    if (!search) return inventoryItems;
+    return inventoryItems.filter((item) =>
+      [item.tag, item.text, item.href, item.src, item.alt]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase()
+        .includes(search),
+    );
+  }, [inventoryItems, inventoryQuery]);
+  const inventoryPageCount = Math.max(
+    1,
+    Math.ceil(filteredInventory.length / inventoryPageSize),
+  );
+  const currentInventoryPage = Math.min(inventoryPage, inventoryPageCount - 1);
+  const visibleInventory = filteredInventory.slice(
+    currentInventoryPage * inventoryPageSize,
+    (currentInventoryPage + 1) * inventoryPageSize,
+  );
 
   useEffect(() => {
     refresh().catch((issue) => setError(issue.message));
@@ -121,6 +166,44 @@ export default function PageManager({
     else if (selected?._id && !routes.some((page) => page._id === selected._id))
       setSelected(routes[0] || null);
   }, [routes, selected]);
+
+  useEffect(() => {
+    setPageInventory({ content: [], images: [] });
+    setEditorTab("content");
+    setInventoryQuery("");
+    setInventoryPage(0);
+  }, [selected?.path]);
+
+  useEffect(() => {
+    function receiveInventory(event) {
+      if (
+        event.origin !== CLIENT_ORIGIN ||
+        event.source !== previewFrame.current?.contentWindow ||
+        event.data?.type !== "page-editor:inventory" ||
+        event.data.pathname !== selected?.path ||
+        !Array.isArray(event.data.content) ||
+        !Array.isArray(event.data.images)
+      )
+        return;
+      setPageInventory({
+        content: event.data.content,
+        images: event.data.images,
+      });
+    }
+    window.addEventListener("message", receiveInventory);
+    return () => window.removeEventListener("message", receiveInventory);
+  }, [selected?.path]);
+
+  useEffect(() => {
+    previewFrame.current?.contentWindow?.postMessage(
+      {
+        type: "page-editor:preview",
+        contentEdits: selected?.contentEdits || [],
+        imageAlts: selected?.imageAlts || [],
+      },
+      CLIENT_ORIGIN,
+    );
+  }, [selected?.path, selected?.contentEdits, selected?.imageAlts]);
 
   function create() {
     const [defaultPath, defaultLabel] = config.defaults;
@@ -140,6 +223,71 @@ export default function PageManager({
         i === index ? { ...block, [field]: value } : block,
       ),
     }));
+  }
+  function updateContentEdit(item, field, value) {
+    setSelected((current) => {
+      const edits = current.contentEdits || [];
+      const existing = edits.find((edit) => edit.key === item.key);
+      const nextEdit = {
+        key: item.key,
+        type: item.type,
+        text: existing?.text ?? item.text,
+        href: existing?.href ?? item.href ?? "",
+        linkText: existing?.linkText ?? "",
+        ...existing,
+        [field]: value,
+      };
+      return {
+        ...current,
+        contentEdits: [
+          ...edits.filter((edit) => edit.key !== item.key),
+          nextEdit,
+        ],
+      };
+    });
+  }
+  function updateImageAlt(image, field, value) {
+    setSelected((current) => {
+      const images = current.imageAlts || [];
+      const existing = images.find((entry) => entry.key === image.key);
+      const nextImage = { ...image, ...existing, [field]: value };
+      return {
+        ...current,
+        imageAlts: [
+          ...images.filter((entry) => entry.key !== image.key),
+          nextImage,
+        ],
+      };
+    });
+  }
+  async function handleImageUpload(event, onUploaded) {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    input.value = "";
+    if (!file) return;
+    setUploadingImage(true);
+    setError("");
+    setNotice("");
+    try {
+      const formData = new FormData();
+      formData.append("image", file);
+      const result = await request("/pages/admin/images", {
+        method: "POST",
+        body: formData,
+      });
+      onUploaded(new URL(result.url, new URL(CMS_API).origin).toString());
+      setNotice("Image uploaded. Save changes to publish it.");
+    } catch (issue) {
+      setError(issue.message);
+    } finally {
+      setUploadingImage(false);
+    }
+  }
+  function requestInventory() {
+    previewFrame.current?.contentWindow?.postMessage(
+      { type: "page-editor:request-inventory" },
+      CLIENT_ORIGIN,
+    );
   }
   function addBlock(type) {
     setSelected((current) => ({
@@ -164,7 +312,9 @@ export default function PageManager({
       setSelected(data.page);
       await refresh();
       setNotice(
-        "Changes saved. The client page updates when Published is enabled.",
+        data.revalidation?.ok
+          ? "Page content saved and the website cache was refreshed."
+          : `Page content saved, but cache refresh failed: ${data.revalidation?.error || "No revalidation response."}`,
       );
     } catch (issue) {
       setError(issue.message);
@@ -181,10 +331,16 @@ export default function PageManager({
     )
       return;
     try {
-      await request(`/pages/admin/${selected._id}`, { method: "DELETE" });
+      const result = await request(`/pages/admin/${selected._id}`, {
+        method: "DELETE",
+      });
       setSelected(null);
       await refresh();
-      setNotice("Page changes deleted.");
+      setNotice(
+        result.revalidation?.ok
+          ? "Page changes deleted and the website cache was refreshed."
+          : `Page changes deleted, but cache refresh failed: ${result.revalidation?.error || "No revalidation response."}`,
+      );
     } catch (issue) {
       setError(issue.message);
     }
@@ -197,8 +353,8 @@ export default function PageManager({
           <p className="text-sm font-semibold text-indigo-600">Website pages</p>
           <h1 className="mt-1 text-2xl font-bold">{config.title} management</h1>
           <p className="mt-1 text-sm text-slate-500">
-            Add, edit, publish or remove content for this section of the client
-            website.
+            Edit existing page text, links and image alt text while preserving
+            the current website layout.
           </p>
         </div>
         <button
@@ -313,6 +469,22 @@ export default function PageManager({
                     placeholder="/about-us"
                   />
                 </div>
+                <div className="sm:col-span-2">
+                  <label>Focus keyword</label>
+                  <input
+                    className={inputClass}
+                    maxLength={200}
+                    value={selected.focusKeyword || ""}
+                    onChange={(event) =>
+                      update("focusKeyword", event.target.value)
+                    }
+                    placeholder="Main phrase this page should rank for"
+                  />
+                  <p className="mt-1 text-xs text-slate-500">
+                    Use this phrase naturally in the page content and SEO
+                    fields.
+                  </p>
+                </div>
               </div>
             </section>
             {!hideSEO && (
@@ -385,13 +557,284 @@ export default function PageManager({
                 </div>
               </section>
             )}
+            <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
+              <div>
+                <h2 className="text-lg font-bold">Edit page content</h2>
+                <p className="mt-1 text-sm text-slate-500">
+                  Edit existing text and links, replace page images,
+                  and set their alt text and titles without changing the page
+                  layout.
+                </p>
+              </div>
+              <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.2fr)_minmax(300px,0.8fr)]">
+                <iframe
+                  key={selected.path}
+                  ref={previewFrame}
+                  src={previewUrl}
+                  title={`Live preview of ${selected.label}`}
+                  onLoad={requestInventory}
+                  className="h-[620px] w-full rounded-xl border border-slate-200 bg-white"
+                />
+                <div className="min-w-0">
+                  <div className="mb-3 inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">
+                    {[
+                      [
+                        "content",
+                        `Content & links (${pageInventory.content.length})`,
+                      ],
+                      ["images", `Images (${pageInventory.images.length})`],
+                    ].map(([value, label]) => (
+                      <button
+                        key={value}
+                        type="button"
+                        onClick={() => {
+                          setEditorTab(value);
+                          setInventoryQuery("");
+                          setInventoryPage(0);
+                        }}
+                        className={`rounded-lg px-3 py-2 text-xs font-semibold ${
+                          editorTab === value
+                            ? "bg-indigo-600 text-white"
+                            : "text-slate-600 hover:text-slate-900"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                  <input
+                    className={`${inputClass} mb-2`}
+                    value={inventoryQuery}
+                    onChange={(event) => {
+                      setInventoryQuery(event.target.value);
+                      setInventoryPage(0);
+                    }}
+                    placeholder={
+                      editorTab === "content"
+                        ? "Search text or links"
+                        : "Search image filename or alt text"
+                    }
+                    aria-label={
+                      editorTab === "content"
+                        ? "Search page content and links"
+                        : "Search page images"
+                    }
+                  />
+                  <div className="mb-2 flex items-center justify-between gap-2 text-xs text-slate-500">
+                    <span>
+                      {filteredInventory.length
+                        ? `${currentInventoryPage * inventoryPageSize + 1}–${Math.min(
+                            (currentInventoryPage + 1) * inventoryPageSize,
+                            filteredInventory.length,
+                          )} of ${filteredInventory.length}`
+                        : "No matching items"}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        disabled={currentInventoryPage === 0}
+                        onClick={() =>
+                          setInventoryPage((page) => Math.max(0, page - 1))
+                        }
+                        className="rounded border border-slate-200 px-2 py-1 disabled:opacity-40"
+                      >
+                        Previous
+                      </button>
+                      <span>
+                        {currentInventoryPage + 1}/{inventoryPageCount}
+                      </span>
+                      <button
+                        type="button"
+                        disabled={
+                          currentInventoryPage >= inventoryPageCount - 1
+                        }
+                        onClick={() =>
+                          setInventoryPage((page) =>
+                            Math.min(inventoryPageCount - 1, page + 1),
+                          )
+                        }
+                        className="rounded border border-slate-200 px-2 py-1 disabled:opacity-40"
+                      >
+                        Next
+                      </button>
+                    </div>
+                  </div>
+                  <div className="max-h-[570px] space-y-3 overflow-y-auto pr-1">
+                    {editorTab === "content" &&
+                      visibleInventory.map((item) => {
+                        const edit = (selected.contentEdits || []).find(
+                          (entry) => entry.key === item.key,
+                        );
+                        return (
+                          <article
+                            key={item.key}
+                            className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3"
+                          >
+                            <p className="text-xs font-bold uppercase text-indigo-700">
+                              {item.tag}
+                            </p>
+                            <label className="block text-xs font-semibold text-slate-600">
+                              {item.type === "link" ? "Link text" : "Page text"}
+                              <textarea
+                                className={`${inputClass} mt-1`}
+                                rows={2}
+                                value={edit?.text ?? item.text}
+                                onChange={(event) =>
+                                  updateContentEdit(
+                                    item,
+                                    "text",
+                                    event.target.value,
+                                  )
+                                }
+                              />
+                            </label>
+                            <label className="block text-xs font-semibold text-slate-600">
+                              {item.type === "link"
+                                ? "Link URL"
+                                : "Add a link to this text (optional)"}
+                              <input
+                                className={`${inputClass} mt-1`}
+                                value={edit?.href ?? item.href ?? ""}
+                                onChange={(event) =>
+                                  updateContentEdit(
+                                    item,
+                                    "href",
+                                    event.target.value,
+                                  )
+                                }
+                                placeholder="https://example.com or /contact"
+                              />
+                            </label>
+                            {item.type === "text" && (
+                              <label className="block text-xs font-semibold text-slate-600">
+                                Text to link (exact phrase)
+                                <input
+                                  className={`${inputClass} mt-1`}
+                                  value={edit?.linkText ?? ""}
+                                  onChange={(event) =>
+                                    updateContentEdit(
+                                      item,
+                                      "linkText",
+                                      event.target.value,
+                                    )
+                                  }
+                                  placeholder="e.g. challenge assumptions"
+                                />
+                                <span className="mt-1 block font-normal text-slate-500">
+                                  {!edit?.href
+                                    ? "Add a link URL and exact phrase to create a hyperlink."
+                                    : !edit.linkText?.trim()
+                                      ? "Enter the exact phrase you want to make clickable."
+                                      : !(edit.text ?? item.text).includes(
+                                            edit.linkText.trim(),
+                                          )
+                                        ? "This exact phrase is not in the page text."
+                                        : "Only this exact phrase will be clickable."}
+                                </span>
+                              </label>
+                            )}
+                          </article>
+                        );
+                      })}
+                    {editorTab === "images" &&
+                      visibleInventory.map((image) => {
+                        const override = (selected.imageAlts || []).find(
+                          (entry) => entry.key === image.key,
+                        );
+                        const imageSource = override?.src || image.src;
+                        const imagePurpose =
+                          image.label ||
+                          `Page image: ${override?.alt || image.alt || override?.title || image.title || "shown in the live preview"}`;
+                        const source = /^https?:\/\//i.test(imageSource)
+                          ? imageSource
+                          : `${CLIENT_SITE}${imageSource.startsWith("/") ? "" : "/"}${imageSource}`;
+                        return (
+                          <article
+                            key={image.key}
+                            className="grid grid-cols-[72px_minmax(0,1fr)] items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3"
+                          >
+                            <p className="col-span-2 text-xs font-bold text-indigo-700">
+                              Page: {selected.path} · Used as: {imagePurpose}
+                            </p>
+                            <img
+                              src={source}
+                              alt={override?.alt ?? image.alt}
+                              title={override?.title ?? image.title}
+                              className="size-[72px] rounded-lg border border-slate-200 bg-white object-contain"
+                            />
+                            <div className="min-w-0 space-y-2 text-xs font-semibold text-slate-600">
+                              <label className="block">
+                                Image title
+                                <input
+                                  className={`${inputClass} mt-1`}
+                                  maxLength={300}
+                                  value={override?.title ?? image.title ?? ""}
+                                  onChange={(event) =>
+                                    updateImageAlt(
+                                      image,
+                                      "title",
+                                      event.target.value,
+                                    )
+                                  }
+                                  placeholder="Optional image title"
+                                />
+                              </label>
+                              <label className="block">
+                                Alt text
+                                <input
+                                  className={`${inputClass} mt-1`}
+                                  maxLength={500}
+                                  value={override?.alt ?? image.alt}
+                                  onChange={(event) =>
+                                    updateImageAlt(
+                                      image,
+                                      "alt",
+                                      event.target.value,
+                                    )
+                                  }
+                                  placeholder="Describe this image"
+                                />
+                              </label>
+                              <label className="block">
+                                Replace this image on {selected.path}
+                                <input
+                                  className={`${inputClass} mt-1`}
+                                  type="file"
+                                  accept="image/jpeg,image/png,image/gif,image/webp"
+                                  disabled={uploadingImage}
+                                  onChange={(event) =>
+                                    handleImageUpload(event, (url) =>
+                                      updateImageAlt(image, "src", url),
+                                    )
+                                  }
+                                />
+                              </label>
+                              <span className="block truncate font-normal text-slate-400">
+                                {image.src}
+                              </span>
+                            </div>
+                          </article>
+                        );
+                      })}
+                    {filteredInventory.length === 0 && (
+                      <p className="rounded-xl border border-dashed border-slate-300 p-5 text-center text-sm text-slate-500">
+                        {inventoryItems.length === 0
+                          ? "Preview is loading or this page has no matching content."
+                          : "No content matches this search."}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </section>
             <section className="rounded-2xl border border-slate-200 bg-white p-5">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-lg font-bold">Page content</h2>
+                  <h2 className="text-lg font-bold">Legacy content blocks</h2>
                   <p className="mt-1 text-sm text-slate-500">
-                    Build the published page from content blocks. Pages without
-                    blocks show a managed empty state.
+                    These stored blocks do not replace the existing site layout.
+                    Use the live preview above to edit the current page's
+                    content and links.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -490,15 +933,25 @@ export default function PageManager({
                     {block.type === "image" && (
                       <>
                         <div className="mb-3">
-                          <label>Image URL</label>
+                          <label>
+                            Upload image for this page's legacy content block
+                          </label>
                           <input
                             className={inputClass}
-                            value={block.url || ""}
+                            type="file"
+                            accept="image/jpeg,image/png,image/gif,image/webp"
+                            disabled={uploadingImage}
                             onChange={(event) =>
-                              updateBlock(index, "url", event.target.value)
+                              handleImageUpload(event, (url) =>
+                                updateBlock(index, "url", url),
+                              )
                             }
-                            placeholder="/images/photo.png"
                           />
+                          <p className="mt-1 text-xs text-slate-500">
+                            Page: {selected.path}. This image belongs to this
+                            block; legacy blocks do not change the live page
+                            layout.
+                          </p>
                         </div>
                         <div className="mb-3">
                           <label>Alt text</label>
@@ -507,6 +960,16 @@ export default function PageManager({
                             value={block.alt || ""}
                             onChange={(event) =>
                               updateBlock(index, "alt", event.target.value)
+                            }
+                          />
+                        </div>
+                        <div className="mb-3">
+                          <label>Image title</label>
+                          <input
+                            className={inputClass}
+                            value={block.title || ""}
+                            onChange={(event) =>
+                              updateBlock(index, "title", event.target.value)
                             }
                           />
                         </div>

@@ -42,51 +42,43 @@
   "footer_resource": [
     {
       "name": "Digital Marketing",
-      "url": "/features"
+      "url": "/services/digital-marketing"
     },
     {
-      "name": "Web Development",
-      "url": "/features"
+      "name": "Web Development & Website/UI/UX Design",
+      "url": "/services/web-development"
     },
     {
-      "name": "SEO & Content",
-      "url": "/features"
+      "name": "SEO & Content Services",
+      "url": "/services/seo"
     },
     {
-      "name": "SEO Services",
-      "url": "/seo-services"
+      "name": "Local SEO",
+      "url": "/services/local-seo"
     },
     {
       "name": "PPC Services",
-      "url": "/ppc-services"
+      "url": "/services/google-ads"
     },
     {
       "name": "Paid Social Ads",
-      "url": "/paid-social-ads"
+      "url": "/services/meta-ads"
     },
     {
       "name": "Creative Design",
-      "url": "/creatives"
+      "url": "/services/graphic-design"
     },
     {
       "name": "Social Media Management",
-      "url": "/social-media-management"
-    },
-    {
-      "name": "Website & UI/UX Design",
-      "url": "/website-and-ui-ux-design"
+      "url": "/services/social-media-marketing"
     },
     {
       "name": "Influencer Marketing",
-      "url": "/influencer-marketing"
-    },
-    {
-      "name": "Insights",
-      "url": "/blog"
+      "url": "/services/influencer-marketing"
     },
     {
       "name": "App Development",
-      "url": "/app-development"
+      "url": "/services/app-development"
     }
   ],
   "footer_legal": [

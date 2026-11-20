@@ -6,7 +6,7 @@ import Sidebar from "./Sidebar";
 import { usePathname } from "next/navigation";
 
 const CLIENT_SITE = (
-  process.env.NEXT_PUBLIC_CLIENT_SITE_URL || "http://localhost:3000"
+  process.env.NEXT_PUBLIC_CLIENT_SITE_URL || "https://www.thedssolution.com"
 ).replace(/\/$/, "");
 
 export default function AdminShell({ children }) {

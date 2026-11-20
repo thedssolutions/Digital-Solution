@@ -16,8 +16,9 @@ export default function BlogSearch({
   posts,
   featuredPostId,
   socialLinks = [],
+  initialQuery = "",
 }) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery);
   const [currentPage, setCurrentPage] = useState(1);
   const filteredPosts = useMemo(() => {
     const searchTerm = query.trim().toLowerCase();

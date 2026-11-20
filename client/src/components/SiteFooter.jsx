@@ -7,6 +7,7 @@ import {
   FaWhatsapp,
   FaYoutube,
 } from "react-icons/fa";
+import defaultSocial from "@/config/social.json";
 import { getFooterSettings } from "@/lib/siteSettings";
 
 const socialIcons = {
@@ -64,6 +65,15 @@ export default async function SiteFooter({ config, menu, social, locations }) {
       item.name.toLowerCase(),
     ),
   );
+  const defaultYoutube = defaultSocial.floating.find(
+    (item) => item.name.toLowerCase() === "youtube",
+  );
+  if (
+    defaultYoutube &&
+    !footerSocials.some((item) => item.name.toLowerCase() === "youtube")
+  ) {
+    footerSocials.push(defaultYoutube);
+  }
   const phone = footer.phone || config.params.footer_phone;
   const email = footer.email || config.params.footer_email;
   const secondaryPhone =

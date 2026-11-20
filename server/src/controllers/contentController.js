@@ -1,6 +1,17 @@
+import sanitizeRichText from "../utils/sanitizeRichText.js";
+
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-export function contentController(Model, fields, { publicListFields } = {}) {
+export function contentController(
+  Model,
+  fields,
+  {
+    publicListFields,
+    sort = { order: 1, updatedAt: -1 },
+    defaultValues = {},
+    htmlFields = [],
+  } = {},
+) {
   const select = fields.join(" ");
   return {
     list: async (req, res) => {
@@ -11,7 +22,7 @@ export function contentController(Model, fields, { publicListFields } = {}) {
           ? publicListFields.join(" ")
           : select;
       const items = await Model.find(filter)
-        .sort({ order: 1, updatedAt: -1 })
+        .sort(sort)
         .select(selectedFields)
         .lean();
       return res.json({ items });
@@ -31,10 +42,14 @@ export function contentController(Model, fields, { publicListFields } = {}) {
           error:
             "Use a URL slug containing lowercase letters, numbers and hyphens.",
         });
-      const data = {};
+      const data = { ...defaultValues };
       for (const field of fields)
         if (field in body && !["_id", "updatedAt"].includes(field))
-          data[field] = body[field];
+          data[field] = htmlFields.includes(field)
+            ? sanitizeRichText(body[field])
+            : body[field];
+      for (const [field, value] of Object.entries(defaultValues))
+        if (data[field] == null || data[field] === "") data[field] = value;
       data.title = title;
       data.slug = slug;
       try {

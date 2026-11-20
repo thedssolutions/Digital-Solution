@@ -18,7 +18,7 @@ agency_services:
   items:
     - title: "Search Engine Optimization"
       content: "Technical, local and content-led SEO built around relevant search intent and sustainable visibility."
-      link: "/seo-services"
+      link: "/services/seo"
     - title: "Paid Advertising"
       content: "Google, Meta and LinkedIn campaigns planned around your audience, goals and campaign data."
       link: "/ppc-services"

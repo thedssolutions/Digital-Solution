@@ -3,6 +3,84 @@
 // render these with exactly the same components as the imported pages.
 
 const FALLBACKS = {
+  "digital-marketing": {
+    labels: {
+      prose: "Overview",
+      cards: "What we manage",
+      steps: "How we work",
+    },
+    order: ["prose", "cards", "steps"],
+    prose: {
+      title: "One connected plan for your digital growth",
+      html: `<p>Digital marketing works best when each channel supports the same business goal. We connect your website, search visibility, paid campaigns and social presence into a practical plan, with clear priorities and measures for each activity.</p><p>We start with your audience and current performance, then focus effort on the channels that fit your goals and resources. Results are reviewed regularly so the plan can improve as we learn.</p>`,
+    },
+    cards: {
+      items: [
+        { title: "Audience and channel strategy", text: "Choose the channels and messages that fit your customers, goals and budget." },
+        { title: "Search and content", text: "Improve discovery with useful content and practical search optimisation." },
+        { title: "Paid campaign planning", text: "Coordinate campaign goals, landing pages, audiences and budgets across platforms." },
+        { title: "Social media support", text: "Build a recognisable presence with a consistent content and community plan." },
+        { title: "Measurement and reporting", text: "Track meaningful activity, leads and outcomes in a clear reporting rhythm." },
+        { title: "Ongoing optimisation", text: "Use performance reviews to adjust priorities and improve the next round of work." },
+      ],
+    },
+    steps: {
+      items: [
+        { title: "Understand your goals", text: "We learn about your audience, offer, current channels and what success means to your team." },
+        { title: "Set a focused plan", text: "We agree on channel priorities, key activities, owners and useful measures." },
+        { title: "Launch coordinated work", text: "Campaigns and content are delivered with consistent messaging and clear next steps." },
+        { title: "Review and improve", text: "We share results, identify what is working and refine the plan together." },
+      ],
+    },
+    faqs: [
+      { question: "Which digital marketing channels do you cover?", answer: "We can coordinate search, content, paid campaigns, social media and website improvements, based on the channels that fit your goals." },
+      { question: "Can you work with our existing team?", answer: "Yes. We can lead the plan, collaborate with your in-house team, or focus on specific channels and deliverables." },
+      { question: "How do you measure progress?", answer: "We agree on practical measures such as qualified enquiries, campaign outcomes and relevant visibility before work begins." },
+    ],
+    cta: {
+      title: "Ready for a more connected digital marketing plan?",
+      text: "Tell us what you want to improve and we will help you decide where to focus first.",
+    },
+  },
+  "app-development": {
+    labels: {
+      prose: "Overview",
+      cards: "What we build",
+      steps: "How we work",
+    },
+    order: ["prose", "cards", "steps"],
+    prose: {
+      title: "Build an app around the way people actually work",
+      html: `<p>A useful app starts with a clear problem, not a long feature list. We help shape the product, user journeys and technical approach before building a reliable application for your customers or team.</p><p>From an early MVP to an established product, we keep the experience clear, the scope practical and the next steps measurable.</p>`,
+    },
+    cards: {
+      items: [
+        { title: "Product discovery", text: "Clarify user needs, core workflows and the smallest useful first release." },
+        { title: "User experience and interface", text: "Plan accessible screens and journeys for the people who will use the app." },
+        { title: "Web and mobile applications", text: "Build responsive applications suited to your product, audience and delivery goals." },
+        { title: "Integrations and data", text: "Connect the application to the systems and services your workflows depend on." },
+        { title: "Testing and quality", text: "Check key flows, performance and reliability before release." },
+        { title: "Launch and ongoing improvements", text: "Support rollout and use feedback to guide future releases." },
+      ],
+    },
+    steps: {
+      items: [
+        { title: "Discover the product", text: "We map users, needs, constraints and the outcomes the application should support." },
+        { title: "Agree on scope and design", text: "We prioritise features and review the key user journeys before development starts." },
+        { title: "Build and validate", text: "The application is developed in focused stages and tested against agreed requirements." },
+        { title: "Launch and iterate", text: "We support release, gather feedback and plan improvements based on real usage." },
+      ],
+    },
+    faqs: [
+      { question: "Can you help plan the app before development?", answer: "Yes. Product discovery and feature prioritisation are part of the process, so the first release focuses on the most important user needs." },
+      { question: "Do you build web and mobile apps?", answer: "We help choose a web, mobile or responsive approach based on your users, features and budget." },
+      { question: "Can you improve an existing application?", answer: "Yes. We can review the current product, identify usability or reliability issues and plan focused improvements." },
+    ],
+    cta: {
+      title: "Have an app idea or an existing product to improve?",
+      text: "Share the problem you want the application to solve and we will help outline a practical next step.",
+    },
+  },
   /* ─────────────────────────── WhatsApp marketing ─────────────────────────── */
   "whatsapp-marketing": {
     labels: { prose: "Overview", cards: "What's included", steps: "How we work" },

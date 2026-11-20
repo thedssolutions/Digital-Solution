@@ -13,6 +13,14 @@ function formatDate(value) {
   return new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(date);
 }
 
+function getPostTimestamp(post) {
+  for (const value of [post.createdAt, post.updatedAt, post.data.date]) {
+    const timestamp = Date.parse(value ?? "");
+    if (Number.isFinite(timestamp)) return timestamp;
+  }
+  return 0;
+}
+
 export async function generateMetadata() {
   const { data } = await getContent("blog", "-index");
   return getPageMetadata("/blog", {
@@ -21,15 +29,17 @@ export async function generateMetadata() {
   });
 }
 
-export default async function BlogPage() {
+export default async function BlogPage({ searchParams }) {
+  const params = await searchParams;
+  const initialQuery =
+    typeof params?.search === "string" ? params.search : "";
   const [{ data: page }, posts, { social }] = await Promise.all([
     getContent("blog", "-index"),
     getBlogPosts(),
     getSiteSettings(),
   ]);
-  posts.sort((a, b) => new Date(b.data.date ?? 0) - new Date(a.data.date ?? 0));
-  const featuredId = page.page_header?.featured_post;
-  const featured = posts.find((post) => post.id === featuredId) ?? posts[0];
+  posts.sort((a, b) => getPostTimestamp(b) - getPostTimestamp(a));
+  const featured = posts[0];
 
   return (
     <>
@@ -82,6 +92,7 @@ export default async function BlogPage() {
               posts={posts}
               featuredPostId={featured?.id}
               socialLinks={social.floating}
+              initialQuery={initialQuery}
             />
           </div>
         </section>

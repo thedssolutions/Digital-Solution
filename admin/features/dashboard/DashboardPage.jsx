@@ -67,7 +67,7 @@ export default function DashboardPage() {
         </div>
         <a
           href={(
-            process.env.NEXT_PUBLIC_CLIENT_SITE_URL || "http://localhost:3000"
+            process.env.NEXT_PUBLIC_CLIENT_SITE_URL || "https://www.thedssolution.com"
           ).replace(/\/$/, "")}
           target="_blank"
           rel="noreferrer"

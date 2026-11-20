@@ -20,9 +20,12 @@ function toPost(item, { includeContent = false } = {}) {
       title: item.title,
       description: item.summary || data.description || "",
       image: item.image || data.image || "",
-      author: item.author || data.author || "",
+      date: data.date ?? item.createdAt ?? item.updatedAt,
+      author: "Admin",
     },
     body: item.content ?? "",
+    createdAt: item.createdAt ?? null,
+    updatedAt: item.updatedAt ?? null,
   };
 }
 
@@ -35,7 +38,7 @@ async function requestBlog(slug) {
   if (slug) url.searchParams.set("slug", slug);
   const response = await fetch(url, {
     headers: { Accept: "application/json" },
-    next: { revalidate: 300 },
+    cache: "no-store",
     signal: AbortSignal.timeout(30000),
   });
   if (!response.ok) throw new Error(`Blog API returned ${response.status}`);

@@ -10,4 +10,6 @@ export default contentController(PortfolioProject, [
   "published",
   "order",
   "updatedAt",
-]);
+], {
+  htmlFields: ["content"],
+});

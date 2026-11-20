@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import ImageUploadField from "./ImageUploadField";
+import RichTextEditor from "../../components/forms/RichTextEditor";
 
 const definitions = {
   servicesContent: {
@@ -25,26 +27,43 @@ const definitions = {
   },
 };
 const CLIENT_SITE = (
-  process.env.NEXT_PUBLIC_CLIENT_SITE_URL || "http://localhost:3000"
+  process.env.NEXT_PUBLIC_CLIENT_SITE_URL || "https://www.thedssolution.com"
 ).replace(/\/$/, "");
 const labels = {
   summary: "Summary",
   content: "Full content",
-  image: "Image URL",
   price: "Price",
   author: "Author",
   client: "Client",
   quote: "Testimonial quote",
   company: "Company",
 };
-const blank = () => ({
+const imageFieldInfo = {
+  servicesContent: {
+    label: "Service Open Graph image",
+    purpose: "Used as the social sharing preview image for this service page.",
+  },
+  blogContent: {
+    label: "Blog featured image",
+    purpose: "Shown as the featured image on the blog card and article page.",
+  },
+  portfolioContent: {
+    label: "Portfolio project cover image",
+    purpose: "Shown as the cover or thumbnail for this portfolio project.",
+  },
+  testimonialsContent: {
+    label: "Testimonial author photo",
+    purpose: "Shown beside this testimonial quote in testimonial sections.",
+  },
+};
+const blank = (author = "") => ({
   title: "",
   slug: "",
   summary: "",
   content: "",
   image: "",
   price: "",
-  author: "",
+  author,
   client: "",
   quote: "",
   company: "",
@@ -54,8 +73,9 @@ const blank = () => ({
 
 export default function ContentManager({ section, request }) {
   const config = definitions[section];
+  const defaultAuthor = config.endpoint === "blog" ? "Admin" : "";
   const [items, setItems] = useState([]);
-  const [item, setItem] = useState(blank());
+  const [item, setItem] = useState(() => blank(defaultAuthor));
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
@@ -78,7 +98,7 @@ export default function ContentManager({ section, request }) {
         `/${config.endpoint}${item._id ? `/${item._id}` : ""}`,
         { method: item._id ? "PUT" : "POST", body: JSON.stringify(item) },
       );
-      setItem({ ...blank(), ...data.item });
+      setItem({ ...blank(defaultAuthor), ...data.item });
       await refresh();
       setNotice(`${config.title.slice(0, -1)} saved.`);
     } catch (e) {
@@ -91,7 +111,7 @@ export default function ContentManager({ section, request }) {
     if (!item._id || !window.confirm(`Delete “${item.title}”?`)) return;
     try {
       await request(`/${config.endpoint}/${item._id}`, { method: "DELETE" });
-      setItem(blank());
+      setItem(blank(defaultAuthor));
       await refresh();
       setNotice("Content deleted.");
     } catch (e) {
@@ -104,6 +124,14 @@ export default function ContentManager({ section, request }) {
   const previewPath = item.slug
     ? `${config.endpoint === "portfolio" ? "/our-portfolio" : `/${config.endpoint}`}/${item.slug}`
     : "";
+  const imageContext =
+    section === "testimonialsContent"
+      ? `${item.author || "This testimonial"}${item.company ? ` at ${item.company}` : ""} on the site's testimonial sections`
+      : `${item.title || "This item"} (${previewPath || `/${config.endpoint}/[slug]`})`;
+  const richTextImagePurpose =
+    section === "testimonialsContent"
+      ? `inline in the testimonial content for ${imageContext}`
+      : `inline in the full content for ${imageContext}`;
 
   return (
     <div className="grid min-w-0 gap-5 xl:grid-cols-[300px_minmax(0,1fr)]">
@@ -115,7 +143,7 @@ export default function ContentManager({ section, request }) {
           </div>
           <button
             onClick={() => {
-              setItem(blank());
+              setItem(blank(defaultAuthor));
               setNotice("");
               setError("");
             }}
@@ -208,28 +236,42 @@ export default function ContentManager({ section, request }) {
                     : ""
                 }
               >
-                <label>{labels[field]}</label>
-                {field === "content" ||
-                field === "quote" ||
-                field === "summary" ? (
-                  <textarea
-                    rows={field === "content" ? 8 : 3}
-                    maxLength={
-                      field === "content"
-                        ? 30000
-                        : field === "quote"
-                          ? 4000
-                          : 1000
-                    }
-                    value={item[field] || ""}
-                    onChange={(e) => update(field, e.target.value)}
+                {field === "content" ? (
+                  <div className="space-y-1.5">
+                    <label>{labels[field]}</label>
+                    <RichTextEditor
+                      value={item.content || ""}
+                      onChange={(html) => update("content", html)}
+                      request={request}
+                      imagePurpose={richTextImagePurpose}
+                    />
+                  </div>
+                ) : field === "image" ? (
+                  <ImageUploadField
+                    label={imageFieldInfo[section].label}
+                    purpose={`${imageFieldInfo[section].purpose} Record: ${imageContext}.`}
+                    value={item.image || ""}
+                    onChange={(url) => update("image", url)}
+                    request={request}
                   />
                 ) : (
-                  <input
-                    maxLength={field === "image" ? 2000 : 180}
-                    value={item[field] || ""}
-                    onChange={(e) => update(field, e.target.value)}
-                  />
+                  <div className="space-y-1.5">
+                    <label>{labels[field]}</label>
+                    {field === "quote" || field === "summary" ? (
+                      <textarea
+                        rows={3}
+                        maxLength={field === "quote" ? 4000 : 1000}
+                        value={item[field] || ""}
+                        onChange={(e) => update(field, e.target.value)}
+                      />
+                    ) : (
+                      <input
+                        maxLength={180}
+                        value={item[field] || ""}
+                        onChange={(e) => update(field, e.target.value)}
+                      />
+                    )}
+                  </div>
                 )}
               </div>
             ))}

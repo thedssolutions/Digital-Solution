@@ -5,7 +5,7 @@ export const headerPages = [
     path: "/about-us",
     icon: "◉",
     section: "aboutPage",
-    routePath: "/about-us",
+    routePath: "/about",
   },
   {
     label: "Services",

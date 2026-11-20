@@ -17,7 +17,7 @@ const routes = [
   "/legal",
 ];
 
-const baseUrl = process.env.BASE_URL || "http://localhost:3000";
+const baseUrl = process.env.BASE_URL || "https://www.thedssolution.com";
 
 function extractImagesWithMissingAlt(html) {
   const matches = [...html.matchAll(/<img\b[^>]*>/gi)];

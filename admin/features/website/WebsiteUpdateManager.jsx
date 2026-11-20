@@ -7,22 +7,19 @@ import ContentManager from "../catalog/ContentManager";
 import ServiceIndustryManager from "../catalog/ServiceIndustryManager";
 import PageManager from "../pages/PageManager";
 
-export default function WebsiteUpdateManager() {
+export default function WebsiteUpdateManager({
+  initialPath = "/",
+  initialMode = "page",
+}) {
   const { request } = useAdminAuth();
-  const [selectedPath, setSelectedPath] = useState("/");
-  const [mode, setMode] = useState("page");
+  const [selectedPath, setSelectedPath] = useState(() =>
+    headerPages.some((item) => item.path === initialPath) ? initialPath : "/",
+  );
+  const [mode, setMode] = useState(() =>
+    initialMode === "items" ? "items" : "page",
+  );
   const selected =
     headerPages.find((item) => item.path === selectedPath) || headerPages[0];
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const requestedPath = params.get("path");
-    if (headerPages.some((item) => item.path === requestedPath))
-      setSelectedPath(requestedPath);
-    const requestedMode = params.get("mode");
-    if (requestedMode === "page" || requestedMode === "items")
-      setMode(requestedMode);
-  }, []);
 
   const hasCatalog = Boolean(selected.catalog);
   const catalogManager = ["servicesContent", "industriesContent"].includes(

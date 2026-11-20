@@ -6,10 +6,30 @@ import {
   savePage,
 } from "../controllers/pagesController.js";
 import { requireAdmin } from "../middleware/auth.js";
+import rateLimit from "express-rate-limit";
+import {
+  getPageImage,
+  parsePageImageUpload,
+  uploadPageImage,
+} from "../controllers/pageMediaController.js";
 
 const router = Router();
 const wrap = (handler) => (req, res, next) =>
   Promise.resolve(handler(req, res, next)).catch(next);
+const imageUploadLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+router.get("/media/:id", wrap(getPageImage));
+router.post(
+  "/admin/images",
+  requireAdmin,
+  imageUploadLimit,
+  parsePageImageUpload,
+  wrap(uploadPageImage),
+);
 router.get("/", wrap(getPublishedPage));
 router.get("/admin", requireAdmin, wrap(listAdminPages));
 router.put("/admin", requireAdmin, wrap(savePage));

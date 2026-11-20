@@ -28,6 +28,8 @@ const BLOCK_RE =
   /<(h[1-6]|p|ul|ol|figure|table|blockquote)\b[^>]*>[\s\S]*?<\/\1>|<img\b[^>]*>|<hr\b[^>]*>/gi;
 
 const IMG_RE = /<img\b[^>]*>/gi;
+const INLINE_UPLOAD_IMAGE =
+  /\/api\/pages\/media\/[a-f\d]{24}(?:[?#]|$)/i;
 
 // Placeholder / decorative images from the old theme: review avatars, partner
 // logos and icons. Never useful next to real copy.
@@ -84,6 +86,7 @@ function pullImages(html, images) {
   return String(html).replace(IMG_RE, (tag) => {
     const src = (tag.match(/\bsrc\s*=\s*["']([^"']+)["']/i) || [])[1];
     const alt = (tag.match(/\balt\s*=\s*["']([^"']*)["']/i) || [])[1] || "";
+    if (src && INLINE_UPLOAD_IMAGE.test(src)) return tag;
     if (
       src &&
       alt.trim() &&
@@ -117,7 +120,9 @@ function tokenize(html, images) {
       ? "img"
       : (match[1] || "hr").toLowerCase();
     if (isImg) {
-      pullImages(raw, images);
+      const imageHtml = pullImages(raw, images);
+      if (imageHtml)
+        tokens.push({ tag, html: imageHtml, text: "" });
     } else {
       const rest = pullImages(raw, images);
       tokens.push({ tag, html: rest, text: stripTags(rest) });

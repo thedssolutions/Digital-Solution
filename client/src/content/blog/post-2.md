@@ -6,7 +6,7 @@ date: 2025-01-20T05:00:00Z
 image: "/images/blog/post-2.png"
 image_fit: "contain"
 image_caption: "A lead journey moves from attracting and capturing interest to nurturing it into an appointment."
-author: "Theresa Webb"
+author: "Admin"
 author_image: "/images/blog/author-3.png"
 tag: "Funnels"
 read_time: "4 min read"

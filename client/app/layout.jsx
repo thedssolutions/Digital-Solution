@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { headers } from "next/headers";
 import { Suspense } from "react";
 import { Inter_Tight, Urbanist } from "next/font/google";
 import AsyncFontStylesheet from "@/components/AsyncFontStylesheet";
@@ -8,6 +9,16 @@ import SiteFooter from "@/components/SiteFooter";
 import FloatingSocials from "@/components/FloatingSocials";
 import ChatWidget from "@/components/ChatWidget";
 import InstagramReels from "@/components/InstagramReels";
+import JsonLd from "@/components/seo/JsonLd";
+import SeoScripts from "@/components/seo/SeoScripts";
+import PageContentBridge from "@/components/page-editor/PageContentBridge";
+import {
+  getPageContentOverrides,
+  getPageSeo,
+  getSeoRenderSettings,
+  getSeoSettings,
+  parseSchemaJson,
+} from "@/lib/seo";
 import {
   getDarkThemeCss,
   getLocations,
@@ -38,29 +49,82 @@ const selfHostedFonts = {
 };
 
 export async function generateMetadata() {
-  const { config } = await getSiteSettings();
+  const [{ config }, seo] = await Promise.all([
+    getSiteSettings(),
+    getSeoSettings(),
+  ]);
+  const siteUrl = seo.siteUrl || config.site.base_url;
+  const siteName = seo.siteName || "Digital Marketing & Web Development Mohali";
+  const ogImage = seo.defaultOgImage || config.metadata.meta_image;
   return {
-    metadataBase: new URL(config.site.base_url),
+    metadataBase: new URL(siteUrl),
     title: {
-      default: "Digital Marketing & Web Development Mohali",
-      template: "%s | Digital Marketing & Web Development Mohali",
+      default: siteName,
+      template: `%s | ${siteName}`,
     },
     description: config.metadata.meta_description,
     authors: [{ name: config.metadata.meta_author }],
     icons: { icon: "/Dssolution-logo.png" },
     openGraph: {
       type: "website",
-      images: [config.metadata.meta_image],
+      siteName,
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
-      images: [config.metadata.meta_image],
+      images: [ogImage],
+    },
+    verification: {
+      ...(seo.googleSiteVerification
+        ? { google: seo.googleSiteVerification }
+        : {}),
+      ...(seo.bingSiteVerification
+        ? { other: { "msvalidate.01": seo.bingSiteVerification } }
+        : {}),
     },
   };
 }
 
 export default async function RootLayout({ children }) {
-  const { config, theme, menu, social, locations } = await getSiteSettings();
+  const requestHeaders = await headers();
+  const pathname = requestHeaders.get("x-pathname") || "/";
+  const isAdminPath = /^\/admin(?:\/|$)/i.test(pathname);
+  const [siteSettings, seo, customScripts, pageSeo, pageContent] =
+    await Promise.all([
+    getSiteSettings(),
+    getSeoSettings(),
+    isAdminPath ? Promise.resolve(null) : getSeoRenderSettings(),
+    getPageSeo(pathname),
+    getPageContentOverrides(pathname),
+  ]);
+  const { config, theme, menu, social, locations } = siteSettings;
+  const globalSchemas = parseSchemaJson(seo.globalSchemaJson);
+  const pageSchemas = parseSchemaJson(pageSeo?.schemaJson);
+  const siteUrl = seo.siteUrl || config.site.base_url;
+  const siteName = seo.siteName || config.site.name || "DS Solution";
+  const defaultSchemas = globalSchemas.length
+    ? globalSchemas
+    : seo.globalSchemaConfigured
+      ? []
+      : [
+          {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: siteName,
+            url: siteUrl,
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: siteName,
+            url: siteUrl,
+            potentialAction: {
+              "@type": "SearchAction",
+              target: `${siteUrl.replace(/\/+$/, "")}/blog?search={search_term_string}`,
+              "query-input": "required name=search_term_string",
+            },
+          },
+        ];
   const formattedLocations = getLocations(locations);
 
   const fontFamily = theme.fonts?.font_family ?? {};
@@ -93,6 +157,13 @@ export default async function RootLayout({ children }) {
     >
       <head>
         <style>{getDarkThemeCss(theme)}</style>
+        <JsonLd schemas={[...defaultSchemas, ...pageSchemas]} />
+        <SeoScripts
+          settings={seo}
+          customScripts={customScripts || {}}
+          isAdminPath={isAdminPath}
+          position="head"
+        />
         {googleFontUrl && (
           <>
             <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -112,7 +183,19 @@ export default async function RootLayout({ children }) {
               '(() => { const saved = localStorage.getItem("ds-theme"); const theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.classList.toggle("dark", theme === "dark"); document.documentElement.dataset.theme = theme; })();',
           }}
         />
+        <SeoScripts
+          settings={seo}
+          customScripts={customScripts || {}}
+          isAdminPath={isAdminPath}
+          position="body-start"
+        />
         <SiteHeader config={config} menu={menu} />
+        <PageContentBridge
+          key={pathname}
+          pathname={pathname}
+          contentEdits={pageContent.contentEdits}
+          imageAlts={pageContent.imageAlts}
+        />
         <main
           id="main-content"
           className="overflow-x-hidden md:overflow-x-auto"
@@ -132,6 +215,12 @@ export default async function RootLayout({ children }) {
         <ChatWidget />
         <Script src="/scripts/main.js" strategy="afterInteractive" />
         <DesktopAnimations />
+        <SeoScripts
+          settings={seo}
+          customScripts={customScripts || {}}
+          isAdminPath={isAdminPath}
+          position="footer"
+        />
       </body>
     </html>
   );

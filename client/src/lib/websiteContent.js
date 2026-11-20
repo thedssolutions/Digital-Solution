@@ -1,5 +1,18 @@
 export const services = [
   {
+    slug: "digital-marketing",
+    category: "Digital Marketing",
+    icon: "📈",
+    title: "Digital Marketing",
+    summary:
+      "Connect your website, search, social and paid campaigns through one practical growth plan.",
+    capabilities: [
+      "Channel and audience strategy",
+      "Campaign planning and coordinated execution",
+      "Measurement, reporting and ongoing optimisation",
+    ],
+  },
+  {
     slug: "seo",
     category: "Search Engine Rank",
     icon: "🔍",
@@ -54,7 +67,7 @@ export const services = [
   },
   {
     slug: "web-development",
-    category: "Web Engineering",
+    category: "Web Development",
     icon: "💻",
     title: "Web Development",
     summary:
@@ -63,6 +76,19 @@ export const services = [
       "Responsive, accessible page layouts",
       "Content and conversion-focused structure",
       "Performance and quality checks",
+    ],
+  },
+  {
+    slug: "app-development",
+    category: "App Development",
+    icon: "📱",
+    title: "App Development",
+    summary:
+      "Design and build mobile or web applications around your users, workflows and product goals.",
+    capabilities: [
+      "Product discovery and feature planning",
+      "Responsive app design and development",
+      "Testing, launch support and future improvements",
     ],
   },
   {

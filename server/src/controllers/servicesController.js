@@ -14,4 +14,6 @@ export default contentController(Service, [
   "published",
   "order",
   "updatedAt",
-]);
+], {
+  htmlFields: ["content"],
+});

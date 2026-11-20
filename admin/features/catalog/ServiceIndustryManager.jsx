@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import ImageUploadField from "./ImageUploadField";
+import RichTextEditor from "../../components/forms/RichTextEditor";
 
 const definitions = {
   services: {
@@ -27,7 +29,7 @@ const blank = (section) => ({
   published: false,
   order: 0,
   ...(section === "services"
-    ? { price: "", capabilities: [] }
+    ? { price: "", capabilities: [], image: "", content: "" }
     : { number: "", challenge: "", channels: [], samplePlan: "" }),
 });
 const fieldClass =
@@ -320,6 +322,28 @@ export default function ServiceIndustryManager({ section, request }) {
                         update(config.arrayField, event.target.value)
                       }
                     />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <ImageUploadField
+                      label="Service Open Graph image"
+                      purpose={`Used as the social sharing preview image for ${item.title || "this service"} (/services/${item.slug || "[slug]"}). For an image inside the page text, use the inline Image button below.`}
+                      value={item.image || ""}
+                      onChange={(url) => update("image", url)}
+                      request={request}
+                    />
+                  </div>
+                  <div className="sm:col-span-2 space-y-1.5">
+                    <label>Full page description</label>
+                    <RichTextEditor
+                      value={item.content || ""}
+                      onChange={(html) => update("content", html)}
+                      request={request}
+                      imagePurpose={`inline in the full page description for ${item.title || "this service"} (/services/${item.slug || "[slug]"})`}
+                    />
+                    <p className="text-xs text-slate-500">
+                      Use headings, paragraphs, lists, links, and inline images
+                      for this service page.
+                    </p>
                   </div>
                 </>
               ) : (

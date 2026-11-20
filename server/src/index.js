@@ -18,6 +18,7 @@ import footerRoutes from "./routes/footer.js";
 import pageSectionRoutes from "./routes/pageSections.js";
 import siteSettingsRoutes from "./routes/siteSettings.js";
 import contactSubmissionRoutes from "./routes/contactSubmissions.js";
+import seoRoutes from "./routes/seo.js";
 
 const app = express();
 const isProduction = process.env.NODE_ENV === "production";
@@ -26,7 +27,7 @@ const defaultOrigins = [
   "https://digital-solution-admin.vercel.app",
 ];
 if (!isProduction) {
-  defaultOrigins.push("http://localhost:3000", "http://localhost:3001");
+  defaultOrigins.push("https://www.thedssolution.com", "http://localhost:3001");
 }
 const configuredOrigins = (process.env.ALLOWED_ORIGINS ?? "")
   .split(",")
@@ -65,6 +66,7 @@ app.use("/api/blog", blogRoutes);
 app.use("/api/portfolio", portfolioRoutes);
 app.use("/api/testimonials", testimonialRoutes);
 app.use("/api/contact-submissions", contactSubmissionRoutes);
+app.use("/api", seoRoutes);
 app.use((error, _req, res, _next) => {
   console.error(error.message);
   res.status(500).json({ error: "Request failed." });

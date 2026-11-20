@@ -4,7 +4,7 @@ meta_title: "The All-In-One Shift - Blog"
 description: "Instead of paying for 5 different clunky tools, local businesses are moving to unified software."
 date: 2025-01-20T05:00:00Z
 image: "/images/blog/featured-cover.png"
-author: "Theresa Webb"
+author: "Admin"
 author_image: "/images/blog/author-1.png"
 tag: "Popular"
 read_time: "5 min read"
