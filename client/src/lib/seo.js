@@ -8,6 +8,7 @@ const emptyScripts = {
   customFooterScripts: "",
 };
 let rendererWarningShown = false;
+let rendererUnavailableWarningShown = false;
 let legacySeoWarningShown = false;
 
 async function getJson(url, options, label) {
@@ -147,7 +148,7 @@ export const getSeoRenderSettings = cache(
       }
       return emptyScripts;
     }
-    const payload = await getJson(
+    const response = await fetch(
       `${apiUrl}/internal/seo/render-settings`,
       {
         headers: {
@@ -157,8 +158,21 @@ export const getSeoRenderSettings = cache(
         next: { revalidate: 300, tags: ["seo-settings"] },
         signal: AbortSignal.timeout(10000),
       },
-      "SEO renderer settings API",
     );
+    if (response.status === 503) {
+      if (!rendererUnavailableWarningShown) {
+        console.error(
+          "SEO renderer settings API returned 503; custom SEO scripts are disabled.",
+        );
+        rendererUnavailableWarningShown = true;
+      }
+      return emptyScripts;
+    }
+    if (!response.ok)
+      throw new Error(
+        `SEO renderer settings API returned ${response.status}.`,
+      );
+    const payload = await response.json();
     if (!payload || typeof payload !== "object" || Array.isArray(payload))
       throw new Error(
         "SEO renderer settings API returned an invalid response.",
