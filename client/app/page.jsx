@@ -303,7 +303,11 @@ export default async function HomePage() {
                     className="border-border bg-light/60 flex items-center gap-4 rounded-2xl border p-5"
                     key={item.title}
                   >
-                    <img className="size-8" src={item.logo} alt={`${item.title} icon`} />
+                    <img
+                      className="size-8"
+                      src={item.logo}
+                      alt={`${item.title} icon`}
+                    />
                     <span className="text-text-dark font-semibold">
                       {item.title}
                     </span>
@@ -402,7 +406,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* {home.pricing.enable && (
+      {home.pricing.enable && (
         <section
           className="relative my-0 rounded-[36px] bg-transparent py-16 lg:rounded-[80px] xl:py-38"
           id="pricing"
@@ -426,7 +430,7 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
-      )} */}
+      )}
 
       {latestPosts.length > 0 && (
         <section className="relative py-16 xl:py-19">

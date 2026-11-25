@@ -19,7 +19,10 @@ function MagnifyIcon() {
 
 // Grid of the real images lifted out of the imported copy. Clicking one opens a
 // lightbox that can be stepped through with the arrow keys or buttons.
-export default function ServiceGallery({ images, title = "Inside this service" }) {
+export default function ServiceGallery({
+  images,
+  title = "Inside this service",
+}) {
   const [openIndex, setOpenIndex] = useState(-1);
   const isOpen = openIndex >= 0;
   const total = images.length;
@@ -67,7 +70,7 @@ export default function ServiceGallery({ images, title = "Inside this service" }
                 type="button"
                 onClick={() => setOpenIndex(index)}
                 aria-label={`Open image ${index + 1} of ${total}`}
-                className={`sd-gallery-item group relative block size-full overflow-hidden rounded-2xl border border-border bg-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                className={`sd-gallery-item group border-border bg-light focus-visible:outline-primary relative block size-full overflow-hidden rounded-2xl border focus-visible:outline-2 focus-visible:outline-offset-2 ${
                   featured ? "min-h-64" : ""
                 }`}
               >

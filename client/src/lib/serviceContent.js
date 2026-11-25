@@ -28,12 +28,12 @@ const BLOCK_RE =
   /<(h[1-6]|p|ul|ol|figure|table|blockquote)\b[^>]*>[\s\S]*?<\/\1>|<img\b[^>]*>|<hr\b[^>]*>/gi;
 
 const IMG_RE = /<img\b[^>]*>/gi;
-const INLINE_UPLOAD_IMAGE =
-  /\/api\/pages\/media\/[a-f\d]{24}(?:[?#]|$)/i;
+const INLINE_UPLOAD_IMAGE = /\/api\/pages\/media\/[a-f\d]{24}(?:[?#]|$)/i;
 
 // Placeholder / decorative images from the old theme: review avatars, partner
 // logos and icons. Never useful next to real copy.
-const JUNK_IMG = /(testi|avartar|avatar|galery|gallery|parner|partner|logo|icon)/i;
+const JUNK_IMG =
+  /(testi|avartar|avatar|galery|gallery|parner|partner|logo|icon)/i;
 
 // Copy fixes for typos and leftover names in the imported pages.
 const TEXT_FIXES = [
@@ -57,7 +57,9 @@ export function stripTags(html = "") {
   return String(html)
     .replace(/<[^>]*>/g, " ")
     .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCharCode(parseInt(code, 16)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, code) =>
+      String.fromCharCode(parseInt(code, 16)),
+    )
     .replace(/&nbsp;/gi, " ")
     .replace(/&amp;/gi, "&")
     .replace(/&quot;/gi, '"')
@@ -116,13 +118,10 @@ function tokenize(html, images) {
     if (match.index > last) pushLoose(html.slice(last, match.index));
     const raw = match[0];
     const isImg = raw.toLowerCase().startsWith("<img");
-    const tag = isImg
-      ? "img"
-      : (match[1] || "hr").toLowerCase();
+    const tag = isImg ? "img" : (match[1] || "hr").toLowerCase();
     if (isImg) {
       const imageHtml = pullImages(raw, images);
-      if (imageHtml)
-        tokens.push({ tag, html: imageHtml, text: "" });
+      if (imageHtml) tokens.push({ tag, html: imageHtml, text: "" });
     } else {
       const rest = pullImages(raw, images);
       tokens.push({ tag, html: rest, text: stripTags(rest) });
@@ -261,7 +260,10 @@ function buildSection(raw, index) {
   }
 
   // 2) Cards: two or more <h3>/<h4> blocks, each with its own text.
-  if (blocks.filter((block) => block.tag === "h3" || block.tag === "h4").length >= 2) {
+  if (
+    blocks.filter((block) => block.tag === "h3" || block.tag === "h4").length >=
+    2
+  ) {
     const intro = [];
     const cards = [];
     let current = null;

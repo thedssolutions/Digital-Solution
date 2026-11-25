@@ -619,7 +619,7 @@ export default function SeoManager() {
           <div>
             <h2 className="text-xl font-bold">Site information</h2>
             <p className="mt-1 text-sm text-slate-500">
-              These values provide default canonical, Open Graph and verification metadata.
+              These values provide default canonical, Open Graph and verification metadata. Paste a verification token or its full meta tag.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">

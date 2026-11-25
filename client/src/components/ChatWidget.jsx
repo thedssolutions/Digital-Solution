@@ -66,12 +66,12 @@ export default function ChatWidget() {
           aria-label="Chat with AI"
           className="border-border bg-body absolute right-0 bottom-16 flex h-[min(25rem,calc(100vh-7rem))] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border shadow-2xl"
         >
-          <header className="bg-primary flex items-center justify-between px-4 py-3 text-on-accent">
+          <header className="bg-primary text-on-accent flex items-center justify-between px-4 py-3">
             <div>
-              <p className="mb-0 text-sm font-bold text-on-accent">
+              <p className="text-on-accent mb-0 text-sm font-bold">
                 DS Solution AI
               </p>
-              <p className="mb-0 text-xs text-on-accent">
+              <p className="text-on-accent mb-0 text-xs">
                 Usually replies in seconds
               </p>
             </div>
@@ -79,7 +79,7 @@ export default function ChatWidget() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close chat"
-              className="grid size-8 place-items-center rounded-full text-xl text-on-accent hover:bg-white/15"
+              className="text-on-accent grid size-8 place-items-center rounded-full text-xl hover:bg-white/15"
             >
               ×
             </button>
@@ -97,7 +97,7 @@ export default function ChatWidget() {
                 }
               >
                 <p
-                  className={`mb-0 max-w-[85%] rounded-2xl px-3.5 py-2 text-sm leading-relaxed whitespace-pre-wrap ${m.role === "user" ? "bg-primary rounded-br-sm text-on-accent" : "bg-light text-text-dark rounded-bl-sm"}`}
+                  className={`mb-0 max-w-[85%] rounded-2xl px-3.5 py-2 text-sm leading-relaxed whitespace-pre-wrap ${m.role === "user" ? "bg-primary text-on-accent rounded-br-sm" : "bg-light text-text-dark rounded-bl-sm"}`}
                 >
                   {m.content}
                 </p>
@@ -145,7 +145,7 @@ export default function ChatWidget() {
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="bg-primary rounded-full px-4 py-2 text-sm font-semibold text-on-accent disabled:opacity-50"
+              className="bg-primary text-on-accent rounded-full px-4 py-2 text-sm font-semibold disabled:opacity-50"
             >
               Send
             </button>
@@ -158,7 +158,7 @@ export default function ChatWidget() {
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close chat" : "Chat with AI"}
         aria-expanded={open}
-        className="bg-primary group flex h-14 items-center overflow-hidden rounded-full text-on-accent shadow-xl transition-[width] duration-300 hover:w-44 focus-visible:w-44"
+        className="bg-primary group text-on-accent flex h-14 items-center overflow-hidden rounded-full shadow-xl transition-[width] duration-300 hover:w-44 focus-visible:w-44"
         style={{ width: open ? undefined : "3.5rem" }}
       >
         <span className="grid size-14 shrink-0 place-items-center text-2xl">

@@ -4,12 +4,7 @@ function InlineCode({ id, code }) {
   if (!code?.trim()) return null;
   if (/<\/script\b/i.test(code))
     throw new Error(`SEO script "${id}" contains a closing script tag.`);
-  return (
-    <script
-      id={id}
-      dangerouslySetInnerHTML={{ __html: code }}
-    />
-  );
+  return <script id={id} dangerouslySetInnerHTML={{ __html: code }} />;
 }
 
 export default function SeoScripts({
@@ -22,10 +17,7 @@ export default function SeoScripts({
 
   if (position === "head")
     return (
-      <InlineCode
-        id="seo-custom-head"
-        code={customScripts.customHeadScripts}
-      />
+      <InlineCode id="seo-custom-head" code={customScripts.customHeadScripts} />
     );
 
   if (position === "body-start")

@@ -21,7 +21,7 @@ plans:
     is_featured: false
     button:
       enable: true
-      label: "Start Free Trial"
+      label: "Contact Now"
       link: "/contact"
     description: "The core necessities for organizing your leads and capturing more business."
     features:
@@ -44,7 +44,7 @@ plans:
     offer_text: Most Popular
     button:
       enable: true
-      label: "Start Free Trial"
+      label: "Contact Now"
       link: "/contact"
     description: "Everything you need to put your business growth on complete autopilot."
     features:
@@ -66,7 +66,7 @@ plans:
     is_featured: false
     button:
       enable: true
-      label: "Start Free Trial"
+      label: "Contact Now"
       link: "/contact"
     description: "Total control and advanced tools to scale multiple locations seamlessly."
     features:

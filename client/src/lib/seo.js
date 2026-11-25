@@ -148,17 +148,14 @@ export const getSeoRenderSettings = cache(
       }
       return emptyScripts;
     }
-    const response = await fetch(
-      `${apiUrl}/internal/seo/render-settings`,
-      {
-        headers: {
-          Accept: "application/json",
-          "x-seo-renderer-secret": secret,
-        },
-        next: { revalidate: 300, tags: ["seo-settings"] },
-        signal: AbortSignal.timeout(10000),
+    const response = await fetch(`${apiUrl}/internal/seo/render-settings`, {
+      headers: {
+        Accept: "application/json",
+        "x-seo-renderer-secret": secret,
       },
-    );
+      next: { revalidate: 300, tags: ["seo-settings"] },
+      signal: AbortSignal.timeout(10000),
+    });
     if (response.status === 503) {
       if (!rendererUnavailableWarningShown) {
         console.error(
@@ -169,9 +166,7 @@ export const getSeoRenderSettings = cache(
       return emptyScripts;
     }
     if (!response.ok)
-      throw new Error(
-        `SEO renderer settings API returned ${response.status}.`,
-      );
+      throw new Error(`SEO renderer settings API returned ${response.status}.`);
     const payload = await response.json();
     if (!payload || typeof payload !== "object" || Array.isArray(payload))
       throw new Error(

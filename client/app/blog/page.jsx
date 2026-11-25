@@ -31,8 +31,7 @@ export async function generateMetadata() {
 
 export default async function BlogPage({ searchParams }) {
   const params = await searchParams;
-  const initialQuery =
-    typeof params?.search === "string" ? params.search : "";
+  const initialQuery = typeof params?.search === "string" ? params.search : "";
   const [{ data: page }, posts, { social }] = await Promise.all([
     getContent("blog", "-index"),
     getBlogPosts(),

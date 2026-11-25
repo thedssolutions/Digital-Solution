@@ -29,7 +29,7 @@ export default async function AboutUsPage() {
         <section className="section about-reveal pt-0">
           <div className="container">
             <div className="border-border bg-light relative overflow-hidden rounded-[2rem] border p-5 sm:p-8 lg:p-12">
-              <div className="pointer-events-none absolute -top-32 -right-20 size-96 rounded-full bg-primary/10 blur-3xl" />
+              <div className="bg-primary/10 pointer-events-none absolute -top-32 -right-20 size-96 rounded-full blur-3xl" />
               <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_0.95fr] lg:gap-16">
                 <div className="about-reveal about-reveal-delay-1 order-2 lg:order-1">
                   <p className="text-primary mb-4 text-xs font-bold tracking-[0.18em] uppercase">
@@ -65,7 +65,7 @@ export default async function AboutUsPage() {
                         fetchPriority="high"
                       />
                     </div>
-                    <div className="border-border bg-body absolute -bottom-5 right-3 max-w-[calc(100%-1.5rem)] rounded-2xl border px-5 py-4 shadow-xl sm:right-0 sm:translate-x-1/5">
+                    <div className="border-border bg-body absolute right-3 -bottom-5 max-w-[calc(100%-1.5rem)] rounded-2xl border px-5 py-4 shadow-xl sm:right-0 sm:translate-x-1/5">
                       <span className="text-text-light block text-xs">
                         Our approach
                       </span>
@@ -104,7 +104,7 @@ export default async function AboutUsPage() {
           <div className="container">
             <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
               <div className="relative">
-                <div className="absolute -inset-3 -z-10 rounded-[2rem] bg-primary/10 blur-xl" />
+                <div className="bg-primary/10 absolute -inset-3 -z-10 rounded-[2rem] blur-xl" />
                 <img
                   className="aspect-[16/10] w-full rounded-[2rem] object-cover shadow-xl"
                   src={mission.image}
@@ -161,11 +161,11 @@ export default async function AboutUsPage() {
                 >
                   <span className="bg-primary/10 grid size-12 shrink-0 place-items-center rounded-2xl">
                     <img
-                    src={item.logo}
-                    alt={`${item.title} logo`}
-                    width={28}
-                    height={28}
-                  />
+                      src={item.logo}
+                      alt={`${item.title} logo`}
+                      width={28}
+                      height={28}
+                    />
                   </span>
                   <h3 className="text-h6 mb-0">{item.title}</h3>
                 </article>
@@ -183,7 +183,7 @@ export default async function AboutUsPage() {
       <section className="section pt-0">
         <div className="container">
           <div className="about-reveal border-border bg-light relative overflow-hidden rounded-[2rem] border px-6 py-12 text-center sm:px-10 sm:py-16">
-            <div className="pointer-events-none absolute -top-32 left-1/2 size-80 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
+            <div className="bg-primary/10 pointer-events-none absolute -top-32 left-1/2 size-80 -translate-x-1/2 rounded-full blur-3xl" />
             <div className="relative mx-auto max-w-3xl">
               <p className="text-primary mb-3 text-xs font-bold tracking-[0.18em] uppercase">
                 Your next chapter

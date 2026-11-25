@@ -8,7 +8,10 @@ export function RichText({ children, className }) {
   const html = marked.parseInline(children ?? "");
   const safeHtml = linkifyEmails(html);
   return (
-    <span className={className} dangerouslySetInnerHTML={{ __html: safeHtml }} />
+    <span
+      className={className}
+      dangerouslySetInnerHTML={{ __html: safeHtml }}
+    />
   );
 }
 

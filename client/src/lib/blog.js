@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { getContent, getContentCollection } from "@/lib/nextContent";
 
 const apiUrl = process.env.NEXT_PUBLIC_CMS_API_URL?.replace(/\/+$/, "");
 
@@ -31,16 +32,23 @@ function toPost(item, { includeContent = false } = {}) {
 
 async function requestBlog(slug) {
   if (!apiUrl) {
-    throw new Error("NEXT_PUBLIC_CMS_API_URL is required to load blog posts.");
+    console.warn("Blog API URL is not configured; using local blog content.");
+    return slug ? [await getContent("blog", slug)] : getContentCollection("blog");
   }
 
   const url = new URL(`${apiUrl}/blog`);
   if (slug) url.searchParams.set("slug", slug);
-  const response = await fetch(url, {
-    headers: { Accept: "application/json" },
-    cache: "no-store",
-    signal: AbortSignal.timeout(30000),
-  });
+  let response;
+  try {
+    response = await fetch(url, {
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch {
+    console.warn("Blog API is unavailable; using local blog content.");
+    return slug ? [await getContent("blog", slug)] : getContentCollection("blog");
+  }
   if (!response.ok) throw new Error(`Blog API returned ${response.status}`);
   const payload = await response.json();
   if (!Array.isArray(payload?.items)) {

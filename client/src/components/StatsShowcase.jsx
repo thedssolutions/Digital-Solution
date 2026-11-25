@@ -50,7 +50,9 @@ export default function StatsShowcase() {
   const reduce = useRef(false);
 
   useEffect(() => {
-    reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    reduce.current = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
       threshold: 0.35,
     });
@@ -78,7 +80,10 @@ export default function StatsShowcase() {
   const cur = STATS[active];
 
   return (
-    <section className="ss-section relative py-10 xl:py-14" aria-label="Our numbers">
+    <section
+      className="ss-section relative py-10 xl:py-14"
+      aria-label="Our numbers"
+    >
       <div className="mx-auto px-8 xl:max-w-330.5!">
         <div
           className="ss-shell"
@@ -100,7 +105,10 @@ export default function StatsShowcase() {
             <div className="ss-badge" aria-label="Your Digital Growth Partner">
               <svg viewBox="0 0 120 120" aria-hidden="true">
                 <defs>
-                  <path id="ss-circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
+                  <path
+                    id="ss-circ"
+                    d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"
+                  />
                 </defs>
                 <text>
                   <textPath href="#ss-circ">
@@ -124,8 +132,10 @@ export default function StatsShowcase() {
                 />
               </svg>
               <div className="ss-figure" key={active}>
-                <span className="ss-big">{n}</span>
-                <sup>{cur.suffix}</sup>
+                <span className="ss-number">
+                  <span className="ss-big">{n}</span>
+                  <sup>{cur.suffix}</sup>
+                </span>
               </div>
             </div>
           </div>
@@ -174,7 +184,9 @@ export default function StatsShowcase() {
                     <i
                       key={`p${active}`}
                       className={paused ? "ss-prog paused" : "ss-prog"}
-                      onAnimationEnd={() => setActive((x) => (x + 1) % STATS.length)}
+                      onAnimationEnd={() =>
+                        setActive((x) => (x + 1) % STATS.length)
+                      }
                     />
                   )}
                 </div>

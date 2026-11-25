@@ -19,9 +19,7 @@ export default function ServiceRail({ items, label = "On this page" }) {
       (entries) => {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
-          );
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (visible[0]) setActive(visible[0].target.id);
       },
       { rootMargin: "-22% 0px -62% 0px", threshold: 0 },
@@ -52,9 +50,9 @@ export default function ServiceRail({ items, label = "On this page" }) {
   return (
     <nav
       aria-label={label}
-      className="sd-rail sticky top-16 z-30 -mx-8 bg-body/90 px-8 py-2 backdrop-blur lg:top-28 lg:z-auto lg:mx-0 lg:self-start lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none"
+      className="sd-rail bg-body/90 sticky top-16 z-30 -mx-8 px-8 py-2 backdrop-blur lg:top-28 lg:z-auto lg:mx-0 lg:self-start lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none"
     >
-      <p className="mb-3 hidden text-xs font-semibold tracking-[0.18em] text-text-light uppercase lg:block">
+      <p className="text-text-light mb-3 hidden text-xs font-semibold tracking-[0.18em] uppercase lg:block">
         {label}
       </p>
       <ul className="sd-rail-list flex gap-2 overflow-x-auto pb-1 lg:max-h-[calc(100vh-9rem)] lg:flex-col lg:gap-1 lg:overflow-y-auto lg:pb-0">

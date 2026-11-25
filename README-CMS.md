@@ -47,7 +47,7 @@ The authenticated admin sidebar's **SEO Management** page (`/seo`) has Settings,
 3. Configure `NEXT_REVALIDATE_URL` as the public client origin and set a long random `NEXT_REVALIDATE_SECRET` on the API. Set the same value as server-only `SEO_REVALIDATE_SECRET` in the client environment.
 4. Generate a separate long random `SEO_RENDERER_SECRET` and set it on both the API and client. It authorizes the server-side Next.js renderer to retrieve custom scripts; the public settings API never returns those fields.
 5. From `server/`, run `npm run seed:seo`. This idempotently creates default SEO settings, Organization/WebSite schema, sample static routes, and migrates existing Page metadata into `PageSeo` without overwriting existing SEO records.
-6. Configure tracking IDs, verification values, custom scripts, and extra robots rules in **SEO Management → Settings**. Paste inline JavaScript only (without `<script>` tags). Custom code is rendered publicly, so enter trusted code only.
+6. Configure tracking IDs, verification values, custom scripts, and extra robots rules in **SEO Management → Settings**. Search Console verification accepts either the token or its provider meta tag. Paste inline JavaScript only (without `<script>` tags). Custom code is rendered publicly, so enter trusted code only.
 
 The client uses cached server-side SEO fetches; page/settings changes request on-demand invalidation. The sitemap and robots output are revalidated hourly or immediately when the admin revalidation endpoint succeeds. If the Next.js revalidation secret/URL is missing or the client is unreachable, the admin reports that refresh failure while retaining the saved data.
 
@@ -59,6 +59,6 @@ The client uses cached server-side SEO fetches; page/settings changes request on
 - `/robots.txt` allows public routes, disallows `/admin` and `/api`, appends validated extra rules, and includes the current Sitemap URL.
 - In the admin, save a Page SEO record and verify its title, description, canonical, Open Graph, robots, and JSON-LD in page source. Invalid JSON-LD must be corrected to include `@context` and `@type` before it can save.
 - Verify unauthenticated requests to `/api/admin/seo/settings` and `/api/admin/seo/pages` return `401`. Authenticated admin writes are rate-limited.
-- Run `npm run build` in `client/` and `admin/`; run `node --check src/controllers/seoController.js` from `server/`.
+- Run `npm run build` in `client/` and `admin/`; run `node --check src/controllers/seoController.js` and `node --test test/seoVerification.test.js` from `server/`.
 
 The root client layout reads global SEO settings and JSON-LD during server rendering. Existing route metadata fallbacks remain in place if the new SEO API is not yet deployed.

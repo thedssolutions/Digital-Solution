@@ -150,7 +150,7 @@ export default function BlogSearch({
               aria-label="Blog pages"
             >
               <button
-                className="border-border text-text-dark rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
+                className="border-border text-text-dark hover:border-primary hover:text-primary rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage((page) => page - 1)}
                 type="button"
@@ -161,7 +161,7 @@ export default function BlogSearch({
                 Page {currentPage} of {pageCount}
               </span>
               <button
-                className="border-border text-text-dark rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
+                className="border-border text-text-dark hover:border-primary hover:text-primary rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                 disabled={currentPage === pageCount}
                 onClick={() => setCurrentPage((page) => page + 1)}
                 type="button"

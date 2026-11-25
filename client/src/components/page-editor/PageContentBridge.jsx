@@ -154,22 +154,16 @@ export default function PageContentBridge({
       });
       const headerLogos = pathname === "/" ? allHeaderLogos : [];
       const seenImageKeys = new Set();
-      const images = [
-        ...main.querySelectorAll("img"),
-        ...headerLogos,
-      ]
+      const images = [...main.querySelectorAll("img"), ...headerLogos]
         .map((image) => {
           const isHeaderLogo = allHeaderLogos.includes(image);
           const sourceCandidates = isHeaderLogo
             ? [image.dataset.pageImageOriginalSrc]
-            : [
-                image.getAttribute("src"),
-                image.dataset.src,
-                image.currentSrc,
-              ];
+            : [image.getAttribute("src"), image.dataset.src, image.currentSrc];
           const src = sourceCandidates.find(
             (candidate) =>
-              candidate && !/^(?:data|blob|javascript|vbscript):/i.test(candidate),
+              candidate &&
+              !/^(?:data|blob|javascript|vbscript):/i.test(candidate),
           );
           if (!src) return null;
           const occurrence = imageOccurrences.get(src) || 0;

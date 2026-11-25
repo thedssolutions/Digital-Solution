@@ -19,7 +19,7 @@
 }
 
 .navbar-nav > .nav-item > .nav-link {
-  @apply whitespace-nowrap text-on-accent;
+  @apply text-on-accent whitespace-nowrap;
 }
 
 .dark .navbar-nav > .nav-item > .nav-link {

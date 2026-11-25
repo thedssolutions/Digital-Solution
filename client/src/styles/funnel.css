@@ -102,7 +102,8 @@
   font-size: clamp(6rem, 11vw, 9rem);
   font-weight: 900;
   line-height: 1;
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--ds-primary) 48%, transparent);
+  -webkit-text-stroke: 1px
+    color-mix(in srgb, var(--ds-primary) 48%, transparent);
   pointer-events: none;
   user-select: none;
 }

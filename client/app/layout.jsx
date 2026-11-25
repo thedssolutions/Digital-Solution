@@ -1,7 +1,7 @@
 import Script from "next/script";
 import { headers } from "next/headers";
 import { Suspense } from "react";
-import { Inter_Tight, Urbanist } from "next/font/google";
+import { Inter, Inter_Tight, Space_Grotesk, Urbanist } from "next/font/google";
 import AsyncFontStylesheet from "@/components/AsyncFontStylesheet";
 import DesktopAnimations from "@/components/DesktopAnimations";
 import SiteHeader from "@/components/SiteHeader";
@@ -41,6 +41,18 @@ const urbanist = Urbanist({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-urbanist",
+});
+
+const portfolioInter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const portfolioSpaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-space-grotesk",
 });
 
 const selfHostedFonts = {
@@ -91,12 +103,12 @@ export default async function RootLayout({ children }) {
   const isAdminPath = /^\/admin(?:\/|$)/i.test(pathname);
   const [siteSettings, seo, customScripts, pageSeo, pageContent] =
     await Promise.all([
-    getSiteSettings(),
-    getSeoSettings(),
-    isAdminPath ? Promise.resolve(null) : getSeoRenderSettings(),
-    getPageSeo(pathname),
-    getPageContentOverrides(pathname),
-  ]);
+      getSiteSettings(),
+      getSeoSettings(),
+      isAdminPath ? Promise.resolve(null) : getSeoRenderSettings(),
+      getPageSeo(pathname),
+      getPageContentOverrides(pathname),
+    ]);
   const { config, theme, menu, social, locations } = siteSettings;
   const globalSchemas = parseSchemaJson(seo.globalSchemaJson);
   const pageSchemas = parseSchemaJson(pageSeo?.schemaJson);
@@ -133,7 +145,10 @@ export default async function RootLayout({ children }) {
   const remainingGoogleFamilies = [];
   for (const [name, value] of Object.entries(fontFamily)) {
     if (name.endsWith("_type")) continue;
-    const family = value.replace(/\+/g, " ").replace(/:[^:]+/g, "").trim();
+    const family = value
+      .replace(/\+/g, " ")
+      .replace(/:[^:]+/g, "")
+      .trim();
     const local = selfHostedFonts[family];
     const fallback = fontFamily[`${name}_type`] || "sans-serif";
     if (local) {
@@ -152,7 +167,11 @@ export default async function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={[...fontClassNames].join(" ")}
+      className={[
+        ...fontClassNames,
+        portfolioInter.variable,
+        portfolioSpaceGrotesk.variable,
+      ].join(" ")}
       style={{ ...getThemeVariables(theme), ...fontVariables }}
     >
       <head>

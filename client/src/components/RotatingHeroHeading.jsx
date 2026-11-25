@@ -27,7 +27,7 @@ function RotatingService() {
   return (
     <span
       key={activeIndex}
-      className="hero-service-name inline-block text-[0.68em] text-primary sm:text-[0.84em] lg:text-[1em]"
+      className="hero-service-name text-primary inline-block text-[0.68em] sm:text-[0.84em] lg:text-[1em]"
       aria-hidden="true"
     >
       {services[activeIndex]}
@@ -37,7 +37,7 @@ function RotatingService() {
 
 export default function RotatingHeroHeading() {
   return (
-    <h1 className="mx-auto mb-4 pt-12 lg:pt-2 lg:mb-8 text-balance lg:w-9/12">
+    <h1 className="mx-auto mb-4 pt-12 text-balance lg:mb-8 lg:w-9/12 lg:pt-2">
       <span className="block">We help your business grow with</span>
       <span className="block min-h-[1.2em]">
         <RotatingService />

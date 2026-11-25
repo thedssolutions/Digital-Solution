@@ -25,7 +25,7 @@
 }
 
 .btn-outline {
-  @apply border-text text-text-light hover:bg-primary hover:border-primary border-[1.5px] bg-transparent transition-all duration-300 hover:text-on-accent;
+  @apply border-text text-text-light hover:bg-primary hover:border-primary hover:text-on-accent border-[1.5px] bg-transparent transition-all duration-300;
 }
 .btn-outline:hover {
   box-shadow: 0px 0px 15px var(--color-primary);

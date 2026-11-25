@@ -50,7 +50,10 @@ export default function MeetDigitalSolution() {
   }, []);
 
   return (
-    <section className="md-section relative py-16 xl:py-19" aria-labelledby="md-title">
+    <section
+      className="md-section relative py-16 xl:py-19"
+      aria-labelledby="md-title"
+    >
       <div className="mx-auto px-8 xl:max-w-330.5!">
         <h2 id="md-title" className="md-title">
           Meet <span>Digital Solution</span>

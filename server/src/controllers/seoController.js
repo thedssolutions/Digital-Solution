@@ -8,6 +8,7 @@ import PageSeo from "../models/PageSeo.js";
 import Service from "../models/Service.js";
 import SeoSettings from "../models/SeoSettings.js";
 import SiteSettings from "../models/SiteSettings.js";
+import { normalizeVerificationValue } from "../lib/seoVerification.js";
 import { getLivePageCatalog } from "./pagesController.js";
 
 const schemaLimit = 50000;
@@ -67,6 +68,17 @@ const urlField = (max = 2000) =>
     .refine(
       (value) => !value || isHttpUrl(value),
       "Enter a valid absolute HTTP or HTTPS URL.",
+    );
+
+const verificationField = (metaName) =>
+  z
+    .string()
+    .trim()
+    .max(300)
+    .transform((value) => normalizeVerificationValue(value, metaName))
+    .refine(
+      (value) => !/[<>]/.test(value),
+      "Paste the verification token or its matching meta tag.",
     );
 
 function isHttpUrl(value) {
@@ -149,8 +161,8 @@ const settingsInputSchema = z
       .max(32)
       .refine((value) => !value || /^\d{5,20}$/.test(value), "Enter a valid Meta Pixel ID.")
       .optional(),
-    googleSiteVerification: z.string().trim().max(300).optional(),
-    bingSiteVerification: z.string().trim().max(300).optional(),
+    googleSiteVerification: verificationField("google-site-verification").optional(),
+    bingSiteVerification: verificationField("msvalidate.01").optional(),
     customHeadScripts: scriptField.optional(),
     customBodyStartScripts: scriptField.optional(),
     customFooterScripts: scriptField.optional(),
@@ -209,8 +221,14 @@ function safeSettings(settings) {
     ga4MeasurementId: settings.ga4MeasurementId,
     gtmContainerId: settings.gtmContainerId,
     metaPixelId: settings.metaPixelId,
-    googleSiteVerification: settings.googleSiteVerification,
-    bingSiteVerification: settings.bingSiteVerification,
+    googleSiteVerification: normalizeVerificationValue(
+      settings.googleSiteVerification ?? "",
+      "google-site-verification",
+    ),
+    bingSiteVerification: normalizeVerificationValue(
+      settings.bingSiteVerification ?? "",
+      "msvalidate.01",
+    ),
     robotsExtraRules: settings.robotsExtraRules,
     globalSchemaJson: settings.globalSchemaJson,
   };

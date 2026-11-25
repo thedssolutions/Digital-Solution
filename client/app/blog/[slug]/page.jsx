@@ -153,12 +153,13 @@ export default async function BlogArticle({ params }) {
     if (error?.code === "ENOENT") notFound();
     throw error;
   }
-  const [{ config, social }, allPosts, pageSeo, seoSettings] = await Promise.all([
-    getSiteSettings(),
-    getBlogPosts(),
-    getPageSeo(`/blog/${slug}`),
-    getSeoSettings(),
-  ]);
+  const [{ config, social }, allPosts, pageSeo, seoSettings] =
+    await Promise.all([
+      getSiteSettings(),
+      getBlogPosts(),
+      getPageSeo(`/blog/${slug}`),
+      getSeoSettings(),
+    ]);
   const related = allPosts.filter((entry) => entry.id !== slug).slice(0, 3);
   const headings = getArticleHeadings(post.body);
   let headingIndex = 0;
@@ -215,156 +216,156 @@ export default async function BlogArticle({ params }) {
     <>
       {!pageSchemas.length && <JsonLd schemas={[articleSchema]} />}
       <main className="blog-article-page">
-      <section className="blog-article-header">
-        <div className="container">
-          <div className="blog-article-header-inner">
-            <div className="blog-article-topline">
-              <Link className="blog-back-link" href="/blog">
-                <span aria-hidden="true">←</span> Back to blog
-              </Link>
-              {(post.data.tag ?? post.data.categories?.[0]) && (
-                <span className="blog-article-category">
-                  {post.data.tag ?? post.data.categories[0]}
-                </span>
-              )}
-              {post.data.read_time && (
-                <span className="blog-article-reading-time">
-                  <span aria-hidden="true">◷</span> {post.data.read_time}
-                </span>
-              )}
-            </div>
-            {articleTags.length > 0 && (
-              <div className="blog-article-tags" aria-label="Article topics">
-                {articleTags.map((tag) => (
-                  <span key={tag}>#{tag}</span>
-                ))}
-              </div>
-            )}
-            <div className="blog-article-heading">
-              <h1>
-                <RichText>{post.data.title}</RichText>
-              </h1>
-              {post.data.description && (
-                <p className="blog-article-description">
-                  {post.data.description}
-                </p>
-              )}
-              <div className="blog-article-meta">
-                {post.data.author_image && (
-                  <img
-                    className="blog-author-avatar"
-                    src={post.data.author_image}
-                    alt={`${post.data.author} profile photo`}
-                  />
-                )}
-                <span className="blog-author-name">
-                  Posted by {post.data.author}
-                </span>
-                {post.data.date && (
-                  <>
-                    <span className="blog-meta-separator" aria-hidden="true">
-                      ·
-                    </span>
-                    <time dateTime={new Date(post.data.date).toISOString()}>
-                      {formatDate(post.data.date)}
-                    </time>
-                  </>
+        <section className="blog-article-header">
+          <div className="container">
+            <div className="blog-article-header-inner">
+              <div className="blog-article-topline">
+                <Link className="blog-back-link" href="/blog">
+                  <span aria-hidden="true">←</span> Back to blog
+                </Link>
+                {(post.data.tag ?? post.data.categories?.[0]) && (
+                  <span className="blog-article-category">
+                    {post.data.tag ?? post.data.categories[0]}
+                  </span>
                 )}
                 {post.data.read_time && (
-                  <>
-                    <span className="blog-meta-separator" aria-hidden="true">
-                      ·
-                    </span>
-                    <span>{post.data.read_time}</span>
-                  </>
+                  <span className="blog-article-reading-time">
+                    <span aria-hidden="true">◷</span> {post.data.read_time}
+                  </span>
                 )}
               </div>
-              <BlogCardMeta
-                className="blog-article-author-social"
-                socialLinks={social.floating}
-              />
-            </div>
-            <figure
-              className={`blog-featured-image ${post.data.image_fit === "contain" ? "blog-featured-image--contain" : ""}`}
-            >
-              <img
-                src={post.data.image ?? "/images/blog/featured-cover.png"}
-                alt={post.data.image_alt ?? post.data.title}
-              />
-              {post.data.image_caption && (
-                <figcaption>{post.data.image_caption}</figcaption>
-              )}
-            </figure>
-          </div>
-        </div>
-      </section>
-      <section className="blog-article-content-section">
-        <div className="container">
-          <div
-            className={`blog-article-layout ${headings.length > 1 ? "has-toc" : ""}`}
-          >
-            {headings.length > 1 && (
-              <nav className="blog-article-toc" aria-label="In this article">
-                <h2>In this article</h2>
-                <ol>
-                  {headings.map((heading) => (
-                    <li key={heading.id}>
-                      <a href={`#${heading.id}`}>{heading.title}</a>
-                    </li>
+              {articleTags.length > 0 && (
+                <div className="blog-article-tags" aria-label="Article topics">
+                  {articleTags.map((tag) => (
+                    <span key={tag}>#{tag}</span>
                   ))}
-                </ol>
-              </nav>
-            )}
-            <article className="blog-article-body">
-              <MarkdownBody
-                html={articleHtml}
-                className="blog-article-content"
-              />
-            </article>
-          </div>
-          <div className="blog-article-bottom-nav">
-            <Link className="blog-back-link" href="/blog">
-              <span aria-hidden="true">←</span> Back to all articles
-            </Link>
-          </div>
-        </div>
-      </section>
-      {related.length > 0 && (
-        <section className="blog-related-section">
-          <div className="container">
-            <div className="blog-related-heading">
-              <span>KEEP READING</span>
-              <h2>Read more articles</h2>
-            </div>
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {related.map((entry) => (
-                <article className="blog-related-card" key={entry.id}>
-                  <div className="blog-related-image" aria-hidden="true">
+                </div>
+              )}
+              <div className="blog-article-heading">
+                <h1>
+                  <RichText>{post.data.title}</RichText>
+                </h1>
+                {post.data.description && (
+                  <p className="blog-article-description">
+                    {post.data.description}
+                  </p>
+                )}
+                <div className="blog-article-meta">
+                  {post.data.author_image && (
                     <img
-                      src={
-                        entry.data.image ?? "/images/blog/featured-cover.png"
-                      }
-                      alt={`${entry.data.title} cover`}
+                      className="blog-author-avatar"
+                      src={post.data.author_image}
+                      alt={`${post.data.author} profile photo`}
                     />
-                  </div>
-                  <div className="blog-related-copy">
-                    <h3>{entry.data.title}</h3>
-                    <p>{entry.data.description}</p>
-                    <Link href={`/blog/${entry.id}`}>
-                      Read article <span aria-hidden="true">→</span>
-                    </Link>
-                    <BlogCardMeta
-                      className="border-border mt-4 border-t pt-4"
-                      author={entry.data.author}
-                      socialLinks={social.floating}
-                    />
-                  </div>
-                </article>
-              ))}
+                  )}
+                  <span className="blog-author-name">
+                    Posted by {post.data.author}
+                  </span>
+                  {post.data.date && (
+                    <>
+                      <span className="blog-meta-separator" aria-hidden="true">
+                        ·
+                      </span>
+                      <time dateTime={new Date(post.data.date).toISOString()}>
+                        {formatDate(post.data.date)}
+                      </time>
+                    </>
+                  )}
+                  {post.data.read_time && (
+                    <>
+                      <span className="blog-meta-separator" aria-hidden="true">
+                        ·
+                      </span>
+                      <span>{post.data.read_time}</span>
+                    </>
+                  )}
+                </div>
+                <BlogCardMeta
+                  className="blog-article-author-social"
+                  socialLinks={social.floating}
+                />
+              </div>
+              <figure
+                className={`blog-featured-image ${post.data.image_fit === "contain" ? "blog-featured-image--contain" : ""}`}
+              >
+                <img
+                  src={post.data.image ?? "/images/blog/featured-cover.png"}
+                  alt={post.data.image_alt ?? post.data.title}
+                />
+                {post.data.image_caption && (
+                  <figcaption>{post.data.image_caption}</figcaption>
+                )}
+              </figure>
             </div>
           </div>
         </section>
-      )}
+        <section className="blog-article-content-section">
+          <div className="container">
+            <div
+              className={`blog-article-layout ${headings.length > 1 ? "has-toc" : ""}`}
+            >
+              {headings.length > 1 && (
+                <nav className="blog-article-toc" aria-label="In this article">
+                  <h2>In this article</h2>
+                  <ol>
+                    {headings.map((heading) => (
+                      <li key={heading.id}>
+                        <a href={`#${heading.id}`}>{heading.title}</a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )}
+              <article className="blog-article-body">
+                <MarkdownBody
+                  html={articleHtml}
+                  className="blog-article-content"
+                />
+              </article>
+            </div>
+            <div className="blog-article-bottom-nav">
+              <Link className="blog-back-link" href="/blog">
+                <span aria-hidden="true">←</span> Back to all articles
+              </Link>
+            </div>
+          </div>
+        </section>
+        {related.length > 0 && (
+          <section className="blog-related-section">
+            <div className="container">
+              <div className="blog-related-heading">
+                <span>KEEP READING</span>
+                <h2>Read more articles</h2>
+              </div>
+              <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                {related.map((entry) => (
+                  <article className="blog-related-card" key={entry.id}>
+                    <div className="blog-related-image" aria-hidden="true">
+                      <img
+                        src={
+                          entry.data.image ?? "/images/blog/featured-cover.png"
+                        }
+                        alt={`${entry.data.title} cover`}
+                      />
+                    </div>
+                    <div className="blog-related-copy">
+                      <h3>{entry.data.title}</h3>
+                      <p>{entry.data.description}</p>
+                      <Link href={`/blog/${entry.id}`}>
+                        Read article <span aria-hidden="true">→</span>
+                      </Link>
+                      <BlogCardMeta
+                        className="border-border mt-4 border-t pt-4"
+                        author={entry.data.author}
+                        socialLinks={social.floating}
+                      />
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
       </main>
     </>
   );

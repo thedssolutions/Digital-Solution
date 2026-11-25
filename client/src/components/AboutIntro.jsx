@@ -242,7 +242,9 @@ export default function AboutIntro() {
                     <i
                       key={`${tab}`}
                       className={paused ? "ai-prog paused" : "ai-prog"}
-                      onAnimationEnd={() => setTab((x) => (x + 1) % TABS.length)}
+                      onAnimationEnd={() =>
+                        setTab((x) => (x + 1) % TABS.length)
+                      }
                     />
                   )}
                 </button>

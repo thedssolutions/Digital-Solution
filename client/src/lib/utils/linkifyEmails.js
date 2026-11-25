@@ -34,7 +34,9 @@ export function linkifyEmails(input) {
       continue;
     }
 
-    const match = input.slice(i).match(/[A-Z0-9._%+\-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+    const match = input
+      .slice(i)
+      .match(/[A-Z0-9._%+\-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
     if (match && match.index === 0) {
       const email = match[0];
       result += `<a href="mailto:${email}" class="mailto-link">${email}</a>`;

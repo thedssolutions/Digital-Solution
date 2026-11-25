@@ -49,10 +49,10 @@ export async function getPortfolioShowcase(maxRows) {
         visibleProjects
           .slice(index * rowSize, index * rowSize + rowSize)
           .map((project) => ({
-        id: project.slug,
-        image: project.image,
-        industry: project.title,
-        title: project.summary,
+            id: project.slug,
+            image: project.image,
+            industry: project.title,
+            title: project.summary,
           })),
     ),
   };

@@ -76,7 +76,13 @@ function contentFromEntry(entry) {
 }
 
 async function readLocalMarkdownEntry(collection, slug) {
-  const filePath = join(process.cwd(), "src", "content", collection, `${slug}.md`);
+  const filePath = join(
+    process.cwd(),
+    "src",
+    "content",
+    collection,
+    `${slug}.md`,
+  );
   const markdown = await readFile(filePath, "utf8");
   const frontmatter = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
 
@@ -110,7 +116,21 @@ async function listLocalMarkdownEntries(collection) {
 
 async function requestContent(collection, slug) {
   if (!contentApiUrl) {
-    return { managed: false, entry: null, entries: [] };
+    if (slug !== undefined) {
+      try {
+        const entry = await readLocalMarkdownEntry(collection, slug);
+        return { managed: false, entry };
+      } catch {
+        return { managed: false, entry: null, entries: [] };
+      }
+    }
+
+    const entries = await listLocalMarkdownEntries(collection).catch(() => []);
+    return {
+      managed: false,
+      entry: null,
+      entries: entries.map((id) => ({ slug: id, data: {}, body: "" })),
+    };
   }
 
   try {
@@ -175,7 +195,9 @@ export async function getContentCollection(collection) {
 
   if (payload.managed === false && payload.entries.length > 0) {
     const localEntries = await Promise.all(
-      payload.entries.map(async ({ slug }) => readLocalMarkdownEntry(collection, slug)),
+      payload.entries.map(async ({ slug }) =>
+        readLocalMarkdownEntry(collection, slug),
+      ),
     );
     return localEntries.filter((document) => !document.data.draft);
   }

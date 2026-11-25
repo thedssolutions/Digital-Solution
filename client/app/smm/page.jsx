@@ -94,14 +94,17 @@ export default async function SmmPage() {
               your goals.
             </p>
             <div className="smm-hero-actions">
-              <a href="#smm-plans" className="smm-primary-link">
+              <a
+                href="#smm-plans"
+                className="smm-primary-link text-white! transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02]"
+              >
                 Explore monthly plans <span aria-hidden="true">↓</span>
               </a>
               <a
                 href={`https://wa.me/${phoneDigits}?text=${message}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="smm-secondary-link"
+                className="smm-secondary-link hover:text-primary transition-colors duration-300"
               >
                 Chat on WhatsApp <span aria-hidden="true">↗</span>
               </a>
@@ -183,39 +186,63 @@ export default async function SmmPage() {
 
       <section className="smm-plans section" id="smm-plans">
         <div className="container">
-          <div className="smm-section-heading">
-            <span className="smm-section-kicker">SIMPLE MONTHLY PLANS</span>
-            <h2>{plansSection.data.heading}</h2>
-            <p>{plansSection.data.description}</p>
+          <div className="mb-10 max-w-2xl">
+            <span className="text-primary mb-4 block text-xs font-bold tracking-[0.18em] uppercase">
+              SIMPLE MONTHLY PLANS
+            </span>
+            <h2 className="text-text-dark mb-4 text-3xl leading-tight font-bold tracking-tight lg:text-5xl">
+              {plansSection.data.heading}
+            </h2>
+            <p className="text-text max-w-xl leading-7">
+              {plansSection.data.description}
+            </p>
           </div>
-          <div className="smm-plan-grid">
+          <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
             {plans.map((plan) => (
               <article
-                className={`smm-plan-card ${plan.popular ? "smm-plan-popular" : ""}`}
+                className={`relative flex min-h-[520px] flex-col rounded-3xl border p-7 transition duration-300 ${
+                  plan.popular
+                    ? "border-primary ring-primary/20 bg-white shadow-[0_18px_50px_-32px_var(--color-primary)] ring-1 dark:bg-white/5"
+                    : "border-border bg-white/70 shadow-[0_12px_35px_-30px_rgba(15,23,42,0.45)] dark:bg-white/5"
+                }`}
                 key={plan.name}
               >
                 {plan.popular && (
-                  <span className="smm-popular-label">
+                  <span className="bg-primary text-on-accent absolute top-5 right-5 rounded-full px-3 py-1.5 text-[10px] font-bold tracking-wider uppercase">
                     {plan.offerText || "MOST POPULAR"}
                   </span>
                 )}
-                <span className="smm-plan-name">{plan.name}</span>
-                <p className="smm-plan-description">{plan.description}</p>
+                <h3 className="text-text-dark mb-3 pr-28 text-xl font-bold">
+                  {plan.name}
+                </h3>
+                <p className="text-text mb-8 min-h-[48px] text-sm leading-6">
+                  {plan.description}
+                </p>
                 <Link
                   href={`/contact?plan=${encodeURIComponent(plan.name)}`}
                   className={
                     plan.popular
-                      ? "smm-plan-cta smm-plan-cta-primary"
-                      : "smm-plan-cta"
+                      ? "bg-primary text-on-accent mb-8 flex min-h-12 items-center justify-between rounded-xl px-5 text-sm font-bold no-underline transition hover:brightness-110"
+                      : "border-border text-text-dark hover:border-primary hover:text-primary mb-8 flex min-h-12 items-center justify-between rounded-xl border px-5 text-sm font-bold no-underline transition"
                   }
                 >
                   Choose {plan.name} <span aria-hidden="true">→</span>
                 </Link>
-                <span className="smm-plan-includes">IN THIS PLAN</span>
-                <ul>
+                <span className="text-text-dark mb-4 text-xs font-bold tracking-[0.12em] uppercase">
+                  IN THIS PLAN
+                </span>
+                <ul className="mt-0 space-y-3.5">
                   {plan.features.map((feature) => (
-                    <li key={feature}>
-                      <i aria-hidden="true">✓</i>
+                    <li
+                      className="text-text flex items-start gap-3 text-sm leading-6"
+                      key={feature}
+                    >
+                      <i
+                        className="bg-primary/10 text-primary flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-bold not-italic"
+                        aria-hidden="true"
+                      >
+                        ✓
+                      </i>
                       {feature}
                     </li>
                   ))}
@@ -228,6 +255,70 @@ export default async function SmmPage() {
             requirements. Paid media spend, where applicable, is agreed
             separately.
           </p> */}
+        </div>
+      </section>
+
+      <section className="py-12 lg:py-16">
+        <div className="container">
+          <h2 className="text-text-dark mb-6 text-xl font-bold lg:text-2xl">
+            Compare plans side by side
+          </h2>
+          <div className="border-border overflow-hidden rounded-3xl border bg-white/70 shadow-[0_18px_50px_-38px_rgba(15,23,42,0.35)] dark:bg-white/5">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[700px] border-collapse text-center">
+                <thead>
+                  <tr className="border-border border-b">
+                    <th className="w-[44%] px-6 py-5 text-left" />
+                    {plans.map((plan) => (
+                      <th
+                        className="text-text-dark border-border border-l px-5 py-5 text-base font-bold"
+                        key={plan.name}
+                      >
+                        {plan.name}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="text-text text-sm">
+                  {[
+                    ["Social platforms", ["2", "3", "4"]],
+                    ["Posts each month", ["12", "20", "30"]],
+                    ["Edited reels", ["3", "8", "12"]],
+                    ["Festival creatives", ["1", "3", "6"]],
+                    ["Meta Ads", ["–", "Setup", "Management"]],
+                    ["Google Business Profile support", ["–", "–", "✓"]],
+                    [
+                      "Reporting and calls",
+                      [
+                        "Monthly report",
+                        "Monthly strategy call",
+                        "Weekly update",
+                      ],
+                    ],
+                  ].map(([label, values], index) => (
+                    <tr
+                      className={`border-border ${index === 6 ? "" : "border-b"}`}
+                      key={label}
+                    >
+                      <th className="text-text px-6 py-4 text-left font-normal">
+                        {label}
+                      </th>
+                      {values.map((value, columnIndex) => (
+                        <td
+                          className={`text-primary border-border border-l px-5 py-4 ${
+                            columnIndex === 1 ? "font-semibold" : ""
+                          }`}
+                          key={`${label}-${columnIndex}`}
+                        >
+                          {value}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
 

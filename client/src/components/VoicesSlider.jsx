@@ -32,7 +32,8 @@ export default function VoicesSlider({ voices }) {
 
   if (!total) return null;
 
-  const go = (delta) => setIndex((current) => (current + delta + total) % total);
+  const go = (delta) =>
+    setIndex((current) => (current + delta + total) % total);
 
   return (
     <div
@@ -52,25 +53,25 @@ export default function VoicesSlider({ voices }) {
               key={`${voice.name}-${voice.content.slice(0, 18)}`}
               className="w-full shrink-0 px-1"
             >
-              <blockquote className="flex h-full flex-col rounded-3xl border border-border bg-light p-7 sm:p-9">
+              <blockquote className="border-border bg-light flex h-full flex-col rounded-3xl border p-7 sm:p-9">
                 <span
                   aria-hidden="true"
                   className="sd-accent-text text-5xl leading-none"
                 >
                   “
                 </span>
-                <p className="mt-2 flex-1 text-lg leading-relaxed text-text">
+                <p className="text-text mt-2 flex-1 text-lg leading-relaxed">
                   {voice.content}
                 </p>
-                <figcaption className="mt-6 flex items-center gap-3 border-t border-border pt-5">
+                <figcaption className="border-border mt-6 flex items-center gap-3 border-t pt-5">
                   <span className="sd-accent-bg grid size-11 shrink-0 place-items-center rounded-full text-sm font-bold">
                     {initials(voice.name)}
                   </span>
                   <span>
-                    <span className="block font-semibold text-text-dark">
+                    <span className="text-text-dark block font-semibold">
                       {voice.name}
                     </span>
-                    <span className="block text-xs text-text-light">
+                    <span className="text-text-light block text-xs">
                       {voice.designation}
                     </span>
                   </span>
@@ -92,7 +93,7 @@ export default function VoicesSlider({ voices }) {
               aria-current={dotIndex === index ? "true" : undefined}
               className={`sd-dot ${
                 dotIndex === index ? "is-active" : ""
-              } focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
+              } focus-visible:outline-primary focus-visible:outline-2 focus-visible:outline-offset-2`}
             />
           ))}
         </div>
@@ -101,7 +102,7 @@ export default function VoicesSlider({ voices }) {
             type="button"
             onClick={() => go(-1)}
             aria-label="Previous testimonial"
-            className="grid size-10 place-items-center rounded-full border border-border text-lg text-text-dark transition hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="border-border text-text-dark hover:border-primary hover:text-primary focus-visible:outline-primary grid size-10 place-items-center rounded-full border text-lg transition focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             ‹
           </button>
@@ -109,7 +110,7 @@ export default function VoicesSlider({ voices }) {
             type="button"
             onClick={() => go(1)}
             aria-label="Next testimonial"
-            className="grid size-10 place-items-center rounded-full border border-border text-lg text-text-dark transition hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="border-border text-text-dark hover:border-primary hover:text-primary focus-visible:outline-primary grid size-10 place-items-center rounded-full border text-lg transition focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             ›
           </button>

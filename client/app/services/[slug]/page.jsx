@@ -168,7 +168,7 @@ function SectionHeading({ id, eyebrow, title, center = false }) {
 
 function Breadcrumb({ title }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-4 text-sm text-text-light">
+    <nav aria-label="Breadcrumb" className="text-text-light mb-4 text-sm">
       <ol className="flex flex-wrap items-center gap-2">
         <li>
           <Link className="hover:text-primary" href="/">
@@ -182,7 +182,7 @@ function Breadcrumb({ title }) {
           </Link>
         </li>
         <li aria-hidden="true">/</li>
-        <li aria-current="page" className="font-semibold text-text-dark">
+        <li aria-current="page" className="text-text-dark font-semibold">
           {title}
         </li>
       </ol>
@@ -232,9 +232,7 @@ function Highlights({ items, onDark }) {
         <li
           key={item}
           className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${
-            onDark
-              ? "border-[#fff]/30 bg-[#fff]/12 text-[#fff]"
-              : "sd-chip"
+            onDark ? "border-[#fff]/30 bg-[#fff]/12 text-[#fff]" : "sd-chip"
           }`}
         >
           {item}
@@ -286,7 +284,15 @@ function HeroMeta({ price, emails, onDark }) {
   );
 }
 
-function Hero({ service, theme, cover, capabilities, whatsappHref, phoneLink, emails }) {
+function Hero({
+  service,
+  theme,
+  cover,
+  capabilities,
+  whatsappHref,
+  phoneLink,
+  emails,
+}) {
   const media = cover ? (
     <img
       src={cover}
@@ -318,7 +324,10 @@ function Hero({ service, theme, cover, capabilities, whatsappHref, phoneLink, em
         />
         <div className="relative max-w-3xl p-7 sm:p-12 lg:p-16">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#fff]/30 bg-[#fff]/15 px-3 py-1 text-xs font-semibold tracking-[0.16em] text-[#fff] uppercase">
-            <i aria-hidden="true" className="size-1.5 rounded-full bg-current" />
+            <i
+              aria-hidden="true"
+              className="size-1.5 rounded-full bg-current"
+            />
             {service.category || "Our services"}
           </span>
           <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-balance text-[#fff] sm:text-5xl">
@@ -344,9 +353,12 @@ function Hero({ service, theme, cover, capabilities, whatsappHref, phoneLink, em
   return (
     <section
       id="service-overview"
-      className="sd-accent-border relative isolate scroll-mt-28 overflow-hidden rounded-[2rem] border bg-light p-6 shadow-sm sm:p-10 lg:p-12"
+      className="sd-accent-border bg-light relative isolate scroll-mt-28 overflow-hidden rounded-[2rem] border p-6 shadow-sm sm:p-10 lg:p-12"
     >
-      <div aria-hidden="true" className="sd-accent-bg absolute inset-x-0 top-0 h-1.5" />
+      <div
+        aria-hidden="true"
+        className="sd-accent-bg absolute inset-x-0 top-0 h-1.5"
+      />
       <div
         aria-hidden="true"
         className="sd-glow pointer-events-none absolute -top-24 -right-16 size-80 rounded-full opacity-60 blur-2xl"
@@ -354,7 +366,10 @@ function Hero({ service, theme, cover, capabilities, whatsappHref, phoneLink, em
       <div className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <span className={eyebrowPill}>
-            <i aria-hidden="true" className="size-1.5 rounded-full bg-current" />
+            <i
+              aria-hidden="true"
+              className="size-1.5 rounded-full bg-current"
+            />
             {service.category || "Our services"}
           </span>
           <div className="mt-6 flex items-start gap-4">
@@ -364,12 +379,12 @@ function Hero({ service, theme, cover, capabilities, whatsappHref, phoneLink, em
             >
               {service.icon || "✦"}
             </span>
-            <h1 className="text-4xl font-extrabold tracking-tight text-balance text-text-dark sm:text-5xl">
+            <h1 className="text-text-dark text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">
               {service.title}
             </h1>
           </div>
           {service.summary && (
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text">
+            <p className="text-text mt-6 max-w-2xl text-lg leading-relaxed">
               {service.summary}
             </p>
           )}
@@ -398,7 +413,7 @@ function CardGrid({ cards, bento }) {
             className={`group relative flex flex-col overflow-hidden rounded-2xl border p-6 transition duration-200 hover:-translate-y-1 ${
               featured
                 ? "sd-accent-bg sd-accent-ring border-transparent hover:shadow-xl sm:col-span-2"
-                : `${panelClass} hover:shadow-lg hover:shadow-primary/10`
+                : `${panelClass} hover:shadow-primary/10 hover:shadow-lg`
             }`}
           >
             <span
@@ -416,10 +431,7 @@ function CardGrid({ cards, bento }) {
               {card.title}
             </h3>
             {card.html && (
-              <MarkdownBody
-                html={card.html}
-                className={bodyClass(featured)}
-              />
+              <MarkdownBody html={card.html} className={bodyClass(featured)} />
             )}
             <span
               aria-hidden="true"
@@ -438,19 +450,19 @@ function CardGrid({ cards, bento }) {
 
 function CardRows({ cards }) {
   return (
-    <ul className="sd-accent-border overflow-hidden rounded-3xl border bg-light">
+    <ul className="sd-accent-border bg-light overflow-hidden rounded-3xl border">
       {cards.map((card, cardIndex) => (
         <li
           key={`${card.title}-${cardIndex}`}
           className={`sd-hover-tint grid gap-3 p-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-start sm:gap-6 ${
-            cardIndex ? "border-t border-border" : ""
+            cardIndex ? "border-border border-t" : ""
           }`}
         >
           <span className="sd-accent-text text-3xl font-extrabold tabular-nums sm:w-14">
             {pad(cardIndex + 1)}
           </span>
           <div className="min-w-0">
-            <h3 className="text-lg font-semibold text-text-dark">
+            <h3 className="text-text-dark text-lg font-semibold">
               {card.title}
             </h3>
             {card.html && (
@@ -477,14 +489,14 @@ function StepsCards({ steps }) {
         >
           <span
             aria-hidden="true"
-            className="absolute -top-3 right-4 text-7xl font-extrabold text-text-dark/5"
+            className="text-text-dark/5 absolute -top-3 right-4 text-7xl font-extrabold"
           >
             {step.number}
           </span>
           <span className="sd-accent-bg relative grid size-11 place-items-center rounded-xl text-sm font-bold">
             {step.number}
           </span>
-          <h3 className="relative mt-5 text-xl font-semibold text-text-dark">
+          <h3 className="text-text-dark relative mt-5 text-xl font-semibold">
             {step.title}
           </h3>
           {step.html && (
@@ -503,13 +515,10 @@ function StepsTimeline({ steps }) {
   return (
     <ol className="sd-timeline relative">
       {steps.map((step) => (
-        <li
-          key={step.number}
-          className="relative pb-6 pl-16 last:pb-0"
-        >
+        <li key={step.number} className="relative pb-6 pl-16 last:pb-0">
           <span className="sd-timeline-dot">{step.number}</span>
-          <div className="rounded-2xl border border-border bg-light p-5 transition hover:border-[color:var(--sd-accent)] hover:shadow-md sm:p-6">
-            <h3 className="text-lg font-semibold text-text-dark">
+          <div className="border-border bg-light rounded-2xl border p-5 transition hover:border-[color:var(--sd-accent)] hover:shadow-md sm:p-6">
+            <h3 className="text-text-dark text-lg font-semibold">
               {step.title}
             </h3>
             {step.html && (
@@ -550,7 +559,7 @@ function ProseSection({ section, headingId, twoCol }) {
       className="scroll-mt-28 pt-16 sm:pt-20"
       aria-labelledby={headingId}
     >
-      <div className="rounded-3xl border border-border bg-light p-6 sm:p-10">
+      <div className="border-border bg-light rounded-3xl border p-6 sm:p-10">
         {section.title && (
           <SectionHeading
             id={headingId}
@@ -667,7 +676,7 @@ function Capabilities({ capabilities }) {
             <span className="sd-chip grid size-11 place-items-center rounded-xl text-sm font-bold">
               {pad(index + 1)}
             </span>
-            <h3 className="mt-5 text-xl font-semibold text-text-dark">
+            <h3 className="text-text-dark mt-5 text-xl font-semibold">
               {capability}
             </h3>
           </li>
@@ -679,7 +688,10 @@ function Capabilities({ capabilities }) {
 
 function Process() {
   return (
-    <section className="scroll-mt-28 pt-16 sm:pt-20" aria-labelledby="process-heading">
+    <section
+      className="scroll-mt-28 pt-16 sm:pt-20"
+      aria-labelledby="process-heading"
+    >
       <SectionHeading
         id="process-heading"
         eyebrow="How we work"
@@ -691,7 +703,7 @@ function Process() {
             <span className="sd-accent-bg grid size-11 place-items-center rounded-xl text-sm font-bold">
               {step.number}
             </span>
-            <h3 className="mt-5 text-xl font-semibold text-text-dark">
+            <h3 className="text-text-dark mt-5 text-xl font-semibold">
               {step.title}
             </h3>
             <p className={bodyClass(false)}>{step.text}</p>
@@ -717,16 +729,19 @@ function Faq({ faqs }) {
         <h2 id="faq-heading" className={`${h2Class} mt-4`}>
           Good to know
         </h2>
-        <span aria-hidden="true" className="sd-accent-bg mt-4 block h-1 w-16 rounded-full" />
+        <span
+          aria-hidden="true"
+          className="sd-accent-bg mt-4 block h-1 w-16 rounded-full"
+        />
       </div>
       <div className="space-y-3">
         {faqs.map((faq) => (
           <details
             key={faq.question}
-            className="sd-accent-border group rounded-2xl border bg-light open:shadow-md"
+            className="sd-accent-border group bg-light rounded-2xl border open:shadow-md"
           >
             <summary
-              className={`flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 font-semibold text-text-dark marker:content-none [&::-webkit-details-marker]:hidden ${focusClass}`}
+              className={`text-text-dark flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 font-semibold marker:content-none [&::-webkit-details-marker]:hidden ${focusClass}`}
             >
               {faq.question}
               <span
@@ -736,7 +751,7 @@ function Faq({ faqs }) {
                 +
               </span>
             </summary>
-            <p className="px-5 pb-5 leading-relaxed text-text">{faq.answer}</p>
+            <p className="text-text px-5 pb-5 leading-relaxed">{faq.answer}</p>
           </details>
         ))}
       </div>
@@ -812,10 +827,10 @@ function RelatedServices({ eyebrow, title, items }) {
             >
               {item.icon || "✦"}
             </span>
-            <h3 className="mt-5 text-lg font-semibold text-text-dark">
+            <h3 className="text-text-dark mt-5 text-lg font-semibold">
               {item.title}
             </h3>
-            <p className="mt-2 flex-1 text-sm leading-relaxed text-text">
+            <p className="text-text mt-2 flex-1 text-sm leading-relaxed">
               {item.summary}
             </p>
             <span className="sd-accent-text mt-5 flex items-center justify-between text-xs font-semibold tracking-wider uppercase">
@@ -876,12 +891,11 @@ export default async function ServiceDetailPage({ params }) {
   const capabilities = Array.isArray(service.capabilities)
     ? service.capabilities
     : [];
-  const faqs =
-    fallback?.faqs?.length
-      ? fallback.faqs
-      : Array.isArray(service.faqs) && service.faqs.length
-        ? service.faqs
-        : defaultFaqs;
+  const faqs = fallback?.faqs?.length
+    ? fallback.faqs
+    : Array.isArray(service.faqs) && service.faqs.length
+      ? service.faqs
+      : defaultFaqs;
 
   const theme = serviceTheme(service.slug, service.category);
   const voices = pickVoices(theme.voiceOffset, 6);
@@ -955,119 +969,121 @@ export default async function ServiceDetailPage({ params }) {
     <>
       {!!serviceSchemas.length && <JsonLd schemas={serviceSchemas} />}
       <div
-        className="sd-scope min-h-[70vh] pt-28 pb-20 text-text"
+        className="sd-scope text-text min-h-[70vh] pt-28 pb-20"
         style={{ "--accent": theme.accent, "--accent-2": theme.accent2 }}
       >
-      <div className="container">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Breadcrumb title={service.title} />
-          <Link
-            href="/services"
-            className={`mb-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold text-text-dark transition hover:border-primary hover:text-primary ${focusClass}`}
-          >
-            <span aria-hidden="true">←</span> Close &amp; Go Back
-          </Link>
-        </div>
+        <div className="container">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Breadcrumb title={service.title} />
+            <Link
+              href="/services"
+              className={`border-border text-text-dark hover:border-primary hover:text-primary mb-4 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition ${focusClass}`}
+            >
+              <span aria-hidden="true">←</span> Close &amp; Go Back
+            </Link>
+          </div>
 
-        <Hero
-          service={service}
-          theme={theme}
-          cover={cover}
-          capabilities={capabilities}
-          whatsappHref={whatsappHref}
-          phoneLink={phoneLink}
-          emails={emails}
-        />
+          <Hero
+            service={service}
+            theme={theme}
+            cover={cover}
+            capabilities={capabilities}
+            whatsappHref={whatsappHref}
+            phoneLink={phoneLink}
+            emails={emails}
+          />
 
-        <div className="mt-10 lg:mt-16 lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14">
-          <ServiceRail items={navItems} />
+          <div className="mt-10 lg:mt-16 lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14">
+            <ServiceRail items={navItems} />
 
-          <div className="min-w-0">
-            {images.length > 0 && (
+            <div className="min-w-0">
+              {images.length > 0 && (
+                <section
+                  id="service-gallery"
+                  className="scroll-mt-28 pt-10 sm:pt-14 lg:pt-0"
+                  aria-labelledby="service-gallery-heading"
+                >
+                  <SectionHeading
+                    id="service-gallery-heading"
+                    eyebrow="Gallery"
+                    title="See the work"
+                  />
+                  <ServiceGallery images={images} />
+                </section>
+              )}
+
+              {hasBody ? (
+                sections.map((section, index) => (
+                  <ContentSection
+                    key={section.id}
+                    section={section}
+                    index={index}
+                    theme={theme}
+                    first={index === 0 && images.length === 0}
+                  />
+                ))
+              ) : (
+                <>
+                  <Capabilities capabilities={capabilities} />
+                  <Process />
+                </>
+              )}
+
               <section
-                id="service-gallery"
-                className="scroll-mt-28 pt-10 sm:pt-14 lg:pt-0"
-                aria-labelledby="service-gallery-heading"
+                id="service-results"
+                className="scroll-mt-28 pt-16 sm:pt-20"
+                aria-labelledby="service-results-heading"
               >
                 <SectionHeading
-                  id="service-gallery-heading"
-                  eyebrow="Gallery"
-                  title="See the work"
+                  id="service-results-heading"
+                  eyebrow="Track record"
+                  title="Numbers we are proud of"
                 />
-                <ServiceGallery images={images} />
+                <StatsRow />
               </section>
-            )}
 
-            {hasBody ? (
-              sections.map((section, index) => (
-                <ContentSection
-                  key={section.id}
-                  section={section}
-                  index={index}
-                  theme={theme}
-                  first={index === 0 && images.length === 0}
+              <section
+                id="service-voices"
+                className="scroll-mt-28 pt-16 sm:pt-20"
+                aria-labelledby="service-voices-heading"
+              >
+                <SectionHeading
+                  id="service-voices-heading"
+                  eyebrow="Client voices"
+                  title="What working with us feels like"
                 />
-              ))
-            ) : (
-              <>
-                <Capabilities capabilities={capabilities} />
-                <Process />
-              </>
-            )}
+                <VoicesSlider voices={voices} />
+              </section>
 
-            <section
-              id="service-results"
-              className="scroll-mt-28 pt-16 sm:pt-20"
-              aria-labelledby="service-results-heading"
-            >
-              <SectionHeading
-                id="service-results-heading"
-                eyebrow="Track record"
-                title="Numbers we are proud of"
-              />
-              <StatsRow />
-            </section>
+              <Faq faqs={faqs} />
 
-            <section
-              id="service-voices"
-              className="scroll-mt-28 pt-16 sm:pt-20"
-              aria-labelledby="service-voices-heading"
-            >
-              <SectionHeading
-                id="service-voices-heading"
-                eyebrow="Client voices"
-                title="What working with us feels like"
-              />
-              <VoicesSlider voices={voices} />
-            </section>
-
-            <Faq faqs={faqs} />
-
-            <CallToAction
-              title={cta?.title || `Ready to get started with ${service.title}?`}
-              text={
-                cta?.text ||
-                "Tell us about your goals and we will suggest the right plan, timeline and next steps."
-              }
-              whatsappHref={whatsappHref}
-              phoneLink={phoneLink}
-              emails={emails}
-            />
-
-            {relatedServices.length > 0 && (
-              <RelatedServices
-                eyebrow={`Explore ${categoryName} services`}
+              <CallToAction
                 title={
-                  service.isCategoryOverview
-                    ? `Find the right ${categoryName} support`
-                    : `More ${categoryName} services`
+                  cta?.title || `Ready to get started with ${service.title}?`
                 }
-                items={relatedServices}
+                text={
+                  cta?.text ||
+                  "Tell us about your goals and we will suggest the right plan, timeline and next steps."
+                }
+                whatsappHref={whatsappHref}
+                phoneLink={phoneLink}
+                emails={emails}
               />
-            )}
+
+              {relatedServices.length > 0 && (
+                <RelatedServices
+                  eyebrow={`Explore ${categoryName} services`}
+                  title={
+                    service.isCategoryOverview
+                      ? `Find the right ${categoryName} support`
+                      : `More ${categoryName} services`
+                  }
+                  items={relatedServices}
+                />
+              )}
+            </div>
           </div>
         </div>
-      </div>
       </div>
     </>
   );

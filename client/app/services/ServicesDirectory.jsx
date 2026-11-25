@@ -114,7 +114,7 @@ export default function ServicesDirectory({ services: initialServices }) {
               </span>
             </span>
             <h2 className="service-card-title">{service.title}</h2>
-            <p className="service-card-summary text-white/80 text-sm leading-6">
+            <p className="service-card-summary text-sm leading-6 text-white/80">
               {service.summary}
             </p>
             <span className="service-card-divider" aria-hidden="true" />
