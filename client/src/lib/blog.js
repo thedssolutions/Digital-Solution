@@ -33,7 +33,9 @@ function toPost(item, { includeContent = false } = {}) {
 async function requestBlog(slug) {
   if (!apiUrl) {
     console.warn("Blog API URL is not configured; using local blog content.");
-    return slug ? [await getContent("blog", slug)] : getContentCollection("blog");
+    return slug
+      ? [await getContent("blog", slug)]
+      : getContentCollection("blog");
   }
 
   const url = new URL(`${apiUrl}/blog`);
@@ -47,7 +49,9 @@ async function requestBlog(slug) {
     });
   } catch {
     console.warn("Blog API is unavailable; using local blog content.");
-    return slug ? [await getContent("blog", slug)] : getContentCollection("blog");
+    return slug
+      ? [await getContent("blog", slug)]
+      : getContentCollection("blog");
   }
   if (!response.ok) throw new Error(`Blog API returned ${response.status}`);
   const payload = await response.json();

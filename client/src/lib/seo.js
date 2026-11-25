@@ -1,7 +1,14 @@
 import { cache } from "react";
 import { getSiteSettings } from "./siteSettings.js";
+import config from "@/config/config.json";
 
 const apiUrl = process.env.NEXT_PUBLIC_CMS_API_URL?.replace(/\/+$/, "");
+const localSeoSettings = {
+  siteUrl: config.site.base_url,
+  siteName: config.site.title,
+  defaultOgImage: config.metadata.meta_image,
+  globalSchemaJson: "[]",
+};
 const emptyScripts = {
   customHeadScripts: "",
   customBodyStartScripts: "",
@@ -19,164 +26,206 @@ async function getJson(url, options, label) {
 }
 
 export const getSeoSettings = cache(async function getSeoSettings() {
-  if (!apiUrl) throw new Error("NEXT_PUBLIC_CMS_API_URL is required for SEO.");
-  const response = await fetch(`${apiUrl}/seo/settings`, {
-    headers: { Accept: "application/json" },
-    next: { revalidate: 300, tags: ["seo-settings"] },
-    signal: AbortSignal.timeout(10000),
-  });
-  if (response.status === 404) {
-    if (!legacySeoWarningShown) {
-      console.warn(
-        "SEO settings API returned 404; using legacy CMS defaults until the updated API is deployed.",
-      );
-      legacySeoWarningShown = true;
-    }
-    const { config } = await getSiteSettings();
-    return {
-      siteUrl: config.site.base_url,
-      siteName: config.site.name || "DS Solution",
-      defaultOgImage: config.metadata.meta_image || "",
-      globalSchemaJson: "[]",
-    };
+  if (!apiUrl) {
+    console.warn("CMS URL is not configured; using local SEO settings.");
+    return localSeoSettings;
   }
-  if (!response.ok)
-    throw new Error(`SEO settings API returned ${response.status}.`);
-  const payload = await response.json();
-  if (!payload || typeof payload !== "object" || Array.isArray(payload))
-    throw new Error("SEO settings API returned an invalid response.");
-  return payload;
+
+  try {
+    const response = await fetch(`${apiUrl}/seo/settings`, {
+      headers: { Accept: "application/json" },
+      next: { revalidate: 300, tags: ["seo-settings"] },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (response.status === 404) {
+      if (!legacySeoWarningShown) {
+        console.warn(
+          "SEO settings API returned 404; using legacy CMS defaults until the updated API is deployed.",
+        );
+        legacySeoWarningShown = true;
+      }
+      const { config: siteConfig } = await getSiteSettings();
+      return {
+        ...localSeoSettings,
+        siteUrl: siteConfig.site.base_url,
+        siteName: siteConfig.site.name || config.site.title,
+        defaultOgImage:
+          siteConfig.metadata.meta_image || config.metadata.meta_image,
+      };
+    }
+    if (!response.ok)
+      throw new Error(`SEO settings API returned ${response.status}.`);
+    const payload = await response.json();
+    if (!payload || typeof payload !== "object" || Array.isArray(payload))
+      throw new Error("SEO settings API returned an invalid response.");
+    return payload;
+  } catch (error) {
+    console.warn("SEO settings unavailable; using local defaults.", error);
+    return localSeoSettings;
+  }
 });
 
 export const getPageSeo = cache(async function getPageSeo(path) {
-  if (!apiUrl) throw new Error("NEXT_PUBLIC_CMS_API_URL is required for SEO.");
   if (/^\/(?:admin|api|_next|private|internal)(?:\/|$)/i.test(path))
     return null;
-  const url = new URL(`${apiUrl}/seo/page`);
-  url.searchParams.set("path", path);
-  const options = {
-    headers: { Accept: "application/json" },
-    next: {
-      revalidate: 300,
-      tags: ["seo-pages", `seo-page:${path}`],
-    },
-    signal: AbortSignal.timeout(10000),
-  };
-  let response = await fetch(url, options);
-  if (response.status === 404) {
-    const legacyUrl = new URL(`${apiUrl}/pages`);
-    legacyUrl.searchParams.set("path", path);
-    response = await fetch(legacyUrl, options);
-    if (!response.ok)
-      throw new Error(`Legacy page metadata API returned ${response.status}.`);
-    const legacy = await response.json();
-    if (!legacy?.page) return null;
-    return {
-      path: legacy.page.path,
-      label: legacy.page.label || "",
-      metaTitle: legacy.page.title || "",
-      metaDescription: legacy.page.description || "",
-      canonicalUrl: legacy.page.canonicalUrl || "",
-      ogTitle: legacy.page.ogTitle || "",
-      ogDescription: legacy.page.ogDescription || "",
-      ogImage: "",
-      noindex: false,
-      includeInSitemap: true,
-      schemaJson: "[]",
+  if (!apiUrl) return null;
+
+  try {
+    const url = new URL(`${apiUrl}/seo/page`);
+    url.searchParams.set("path", path);
+    const options = {
+      headers: { Accept: "application/json" },
+      next: {
+        revalidate: 300,
+        tags: ["seo-pages", `seo-page:${path}`],
+      },
+      signal: AbortSignal.timeout(5000),
     };
+    let response = await fetch(url, options);
+    if (response.status === 404) {
+      const legacyUrl = new URL(`${apiUrl}/pages`);
+      legacyUrl.searchParams.set("path", path);
+      response = await fetch(legacyUrl, options);
+      if (!response.ok)
+        throw new Error(
+          `Legacy page metadata API returned ${response.status}.`,
+        );
+      const legacy = await response.json();
+      if (!legacy?.page) return null;
+      return {
+        path: legacy.page.path,
+        label: legacy.page.label || "",
+        metaTitle: legacy.page.title || "",
+        metaDescription: legacy.page.description || "",
+        canonicalUrl: legacy.page.canonicalUrl || "",
+        ogTitle: legacy.page.ogTitle || "",
+        ogDescription: legacy.page.ogDescription || "",
+        ogImage: "",
+        noindex: false,
+        includeInSitemap: true,
+        schemaJson: "[]",
+      };
+    }
+    if (!response.ok)
+      throw new Error(`Page SEO API returned ${response.status}.`);
+    const payload = await response.json();
+    if (
+      !payload ||
+      typeof payload !== "object" ||
+      !("seo" in payload) ||
+      (payload.seo !== null &&
+        (typeof payload.seo !== "object" || Array.isArray(payload.seo)))
+    ) {
+      throw new Error("Page SEO API returned an invalid response.");
+    }
+    return payload.seo;
+  } catch (error) {
+    console.warn(
+      `Page SEO unavailable for ${path}; using page defaults.`,
+      error,
+    );
+    return null;
   }
-  if (!response.ok)
-    throw new Error(`Page SEO API returned ${response.status}.`);
-  const payload = await response.json();
-  if (
-    !payload ||
-    typeof payload !== "object" ||
-    !("seo" in payload) ||
-    (payload.seo !== null &&
-      (typeof payload.seo !== "object" || Array.isArray(payload.seo)))
-  ) {
-    throw new Error("Page SEO API returned an invalid response.");
-  }
-  return payload.seo;
 });
 
 export const getPageContentOverrides = cache(
   async function getPageContentOverrides(path) {
-    if (!apiUrl)
-      throw new Error("NEXT_PUBLIC_CMS_API_URL is required for page content.");
     if (/^\/(?:admin|api|_next|private|internal)(?:\/|$)/i.test(path))
       return { contentEdits: [], imageAlts: [] };
-    const url = new URL(`${apiUrl}/pages`);
-    url.searchParams.set("path", path);
-    const response = await fetch(url, {
-      headers: { Accept: "application/json" },
-      next: { revalidate: 300, tags: ["page-content", `page-content:${path}`] },
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!response.ok)
-      throw new Error(`Page content API returned ${response.status}.`);
-    const payload = await response.json();
-    if (!payload || !("page" in payload))
-      throw new Error("Page content API returned an invalid response.");
-    const page = payload.page;
-    if (page === null || page?.published === false)
+    if (!apiUrl) return { contentEdits: [], imageAlts: [] };
+    try {
+      const url = new URL(`${apiUrl}/pages`);
+      url.searchParams.set("path", path);
+      const response = await fetch(url, {
+        headers: { Accept: "application/json" },
+        next: {
+          revalidate: 300,
+          tags: ["page-content", `page-content:${path}`],
+        },
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!response.ok)
+        throw new Error(`Page content API returned ${response.status}.`);
+      const payload = await response.json();
+      if (!payload || !("page" in payload))
+        throw new Error("Page content API returned an invalid response.");
+      const page = payload.page;
+      if (page === null || page?.published === false)
+        return { contentEdits: [], imageAlts: [] };
+      if (
+        !page ||
+        typeof page !== "object" ||
+        (page.contentEdits !== undefined &&
+          !Array.isArray(page.contentEdits)) ||
+        (page.imageAlts !== undefined && !Array.isArray(page.imageAlts))
+      ) {
+        throw new Error("Page content API returned invalid edit data.");
+      }
+      return {
+        contentEdits: page.contentEdits || [],
+        imageAlts: page.imageAlts || [],
+      };
+    } catch (error) {
+      console.warn(
+        `Page content overrides unavailable for ${path}; using defaults.`,
+        error,
+      );
       return { contentEdits: [], imageAlts: [] };
-    if (
-      !page ||
-      typeof page !== "object" ||
-      (page.contentEdits !== undefined && !Array.isArray(page.contentEdits)) ||
-      (page.imageAlts !== undefined && !Array.isArray(page.imageAlts))
-    ) {
-      throw new Error("Page content API returned invalid edit data.");
     }
-    return {
-      contentEdits: page.contentEdits || [],
-      imageAlts: page.imageAlts || [],
-    };
   },
 );
 
 export const getSeoRenderSettings = cache(
   async function getSeoRenderSettings() {
     const secret = process.env.SEO_RENDERER_SECRET;
-    if (!secret) {
+    if (!secret || !apiUrl) {
       if (!rendererWarningShown) {
         console.error(
-          "SEO_RENDERER_SECRET is not configured; custom SEO scripts are disabled.",
+          "SEO renderer configuration is incomplete; custom SEO scripts are disabled.",
         );
         rendererWarningShown = true;
       }
       return emptyScripts;
     }
-    const response = await fetch(`${apiUrl}/internal/seo/render-settings`, {
-      headers: {
-        Accept: "application/json",
-        "x-seo-renderer-secret": secret,
-      },
-      next: { revalidate: 300, tags: ["seo-settings"] },
-      signal: AbortSignal.timeout(10000),
-    });
-    if (response.status === 503) {
-      if (!rendererUnavailableWarningShown) {
-        console.error(
-          "SEO renderer settings API returned 503; custom SEO scripts are disabled.",
-        );
-        rendererUnavailableWarningShown = true;
+    try {
+      const response = await fetch(`${apiUrl}/internal/seo/render-settings`, {
+        headers: {
+          Accept: "application/json",
+          "x-seo-renderer-secret": secret,
+        },
+        next: { revalidate: 300, tags: ["seo-settings"] },
+        signal: AbortSignal.timeout(5000),
+      });
+      if (response.status === 503) {
+        if (!rendererUnavailableWarningShown) {
+          console.error(
+            "SEO renderer settings API returned 503; custom SEO scripts are disabled.",
+          );
+          rendererUnavailableWarningShown = true;
+        }
+        return emptyScripts;
       }
+      if (!response.ok)
+        throw new Error(
+          `SEO renderer settings API returned ${response.status}.`,
+        );
+      const payload = await response.json();
+      if (!payload || typeof payload !== "object" || Array.isArray(payload))
+        throw new Error(
+          "SEO renderer settings API returned an invalid response.",
+        );
+      return {
+        customHeadScripts: payload.customHeadScripts || "",
+        customBodyStartScripts: payload.customBodyStartScripts || "",
+        customFooterScripts: payload.customFooterScripts || "",
+      };
+    } catch (error) {
+      console.error(
+        "SEO renderer settings unavailable; custom scripts are disabled.",
+        error,
+      );
       return emptyScripts;
     }
-    if (!response.ok)
-      throw new Error(`SEO renderer settings API returned ${response.status}.`);
-    const payload = await response.json();
-    if (!payload || typeof payload !== "object" || Array.isArray(payload))
-      throw new Error(
-        "SEO renderer settings API returned an invalid response.",
-      );
-    return {
-      customHeadScripts: payload.customHeadScripts || "",
-      customBodyStartScripts: payload.customBodyStartScripts || "",
-      customFooterScripts: payload.customFooterScripts || "",
-    };
   },
 );
 

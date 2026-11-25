@@ -1,54 +1,80 @@
 import { cache } from "react";
+import config from "@/config/config.json";
+import menu from "@/config/menu.json";
+import social from "@/config/social.json";
+import theme from "@/config/theme.json";
+import { domesticLocations, internationalLocations } from "@/lib/footerData";
 
 const apiUrl = process.env.NEXT_PUBLIC_CMS_API_URL?.replace(/\/+$/, "");
+const localSettings = {
+  config,
+  theme,
+  menu,
+  social,
+  locations: {
+    domestic: domesticLocations.map(({ name }) => name),
+    international: internationalLocations.map(({ name }) => name),
+  },
+};
 
 export const getSiteSettings = cache(async function getSiteSettings() {
   if (!apiUrl) {
-    throw new Error(
-      "NEXT_PUBLIC_CMS_API_URL is required to load site settings.",
+    console.warn("CMS URL is not configured; using local site settings.");
+    return localSettings;
+  }
+
+  try {
+    const response = await fetch(`${apiUrl}/site-settings`, {
+      headers: { Accept: "application/json" },
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok)
+      throw new Error(`Site settings API returned ${response.status}`);
+
+    const settings = await response.json();
+    if (
+      !settings?.config ||
+      !settings?.theme ||
+      !settings?.menu ||
+      !settings?.social ||
+      !settings?.locations
+    ) {
+      throw new Error("CMS returned incomplete site settings.");
+    }
+    return settings;
+  } catch (error) {
+    console.warn(
+      "Site settings unavailable; using local site settings.",
+      error,
     );
+    return localSettings;
   }
-
-  const response = await fetch(`${apiUrl}/site-settings`, {
-    headers: { Accept: "application/json" },
-    next: { revalidate: 300 },
-    signal: AbortSignal.timeout(30000),
-  });
-  if (!response.ok)
-    throw new Error(`Site settings API returned ${response.status}`);
-
-  const settings = await response.json();
-  if (
-    !settings?.config ||
-    !settings?.theme ||
-    !settings?.menu ||
-    !settings?.social ||
-    !settings?.locations
-  ) {
-    throw new Error("CMS returned incomplete site settings.");
-  }
-  return settings;
 });
 
 export const getFooterSettings = cache(async function getFooterSettings() {
   if (!apiUrl) {
-    throw new Error(
-      "NEXT_PUBLIC_CMS_API_URL is required to load footer settings.",
-    );
+    console.warn("CMS URL is not configured; using local footer settings.");
+    return {};
   }
 
-  const response = await fetch(`${apiUrl}/footer`, {
-    headers: { Accept: "application/json" },
-    cache: "no-store",
-    signal: AbortSignal.timeout(30000),
-  });
-  if (!response.ok)
-    throw new Error(`Footer settings API returned ${response.status}`);
-  const payload = await response.json();
-  if (!payload?.footer || typeof payload.footer !== "object") {
-    throw new Error("CMS returned invalid footer settings.");
+  try {
+    const response = await fetch(`${apiUrl}/footer`, {
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok)
+      throw new Error(`Footer settings API returned ${response.status}`);
+    const payload = await response.json();
+    if (!payload?.footer || typeof payload.footer !== "object") {
+      throw new Error("CMS returned invalid footer settings.");
+    }
+    return payload.footer;
+  } catch (error) {
+    console.warn("Footer settings unavailable; using local defaults.", error);
+    return {};
   }
-  return payload.footer;
 });
 
 const kebabCase = (value) => value.replace(/_/g, "-");

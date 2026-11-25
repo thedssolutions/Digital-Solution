@@ -4,31 +4,42 @@ export const getPortfolioProjects = cache(
   async function getPortfolioProjects() {
     const apiUrl = process.env.NEXT_PUBLIC_CMS_API_URL?.replace(/\/+$/, "");
     if (!apiUrl) {
-      throw new Error(
-        "NEXT_PUBLIC_CMS_API_URL is required to load portfolio projects.",
+      console.warn(
+        "CMS URL is not configured; portfolio showcase is disabled.",
       );
+      return [];
     }
 
-    const response = await fetch(`${apiUrl}/portfolio`, {
-      headers: { Accept: "application/json" },
-      next: { revalidate: 300 },
-      signal: AbortSignal.timeout(30000),
-    });
-    if (!response.ok)
-      throw new Error(`Portfolio API returned ${response.status}`);
-    const payload = await response.json();
-    if (
-      !Array.isArray(payload?.items) ||
-      payload.items.some(
-        (item) =>
-          typeof item.slug !== "string" ||
-          typeof item.title !== "string" ||
-          typeof item.image !== "string",
-      )
-    ) {
-      throw new Error("Portfolio API returned an invalid projects collection.");
+    try {
+      const response = await fetch(`${apiUrl}/portfolio`, {
+        headers: { Accept: "application/json" },
+        next: { revalidate: 300 },
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!response.ok)
+        throw new Error(`Portfolio API returned ${response.status}`);
+      const payload = await response.json();
+      if (
+        !Array.isArray(payload?.items) ||
+        payload.items.some(
+          (item) =>
+            typeof item.slug !== "string" ||
+            typeof item.title !== "string" ||
+            typeof item.image !== "string",
+        )
+      ) {
+        throw new Error(
+          "Portfolio API returned an invalid projects collection.",
+        );
+      }
+      return payload.items;
+    } catch (error) {
+      console.warn(
+        "Portfolio unavailable; disabling campaign showcase.",
+        error,
+      );
+      return [];
     }
-    return payload.items;
   },
 );
 
