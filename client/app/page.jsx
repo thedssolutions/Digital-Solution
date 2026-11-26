@@ -20,7 +20,7 @@ import BlogCardMeta from "@/components/BlogCardMeta";
 import AboutIntro from "@/components/AboutIntro";
 import StatsShowcase from "@/components/StatsShowcase";
 import MeetDigitalSolution from "@/components/MeetDigitalSolution";
-import { getPortfolioShowcase } from "@/lib/portfolio";
+import { getAdsCampaignShowcase } from "@/lib/portfolio";
 import { getSiteSettings } from "@/lib/siteSettings";
 import { clientVoices } from "@/lib/clientVoices";
 import { getPageMetadata } from "@/lib/pageMetadata";
@@ -88,7 +88,7 @@ export default async function HomePage() {
     getContent("sections", "faq"),
     getContent("pricing", "-index"),
     getBlogPosts(),
-    getPortfolioShowcase(3),
+    getAdsCampaignShowcase(3),
     getSiteSettings(),
   ]);
   const latestPosts = posts

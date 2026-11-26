@@ -10,11 +10,9 @@ const PAGE_SIZE = 100;
 const pageSections = [
   { id: "services", label: "Services", icon: "◇" },
   { id: "digital-marketing", label: "Digital Marketing", icon: "◈" },
-  { id: "features", label: "Features", icon: "✦" },
   { id: "blog", label: "Blog", icon: "✎" },
   { id: "industries", label: "Industries", icon: "▥" },
-  { id: "case-studies", label: "Case studies", icon: "▧" },
-  { id: "careers", label: "Careers", icon: "◉" },
+  { id: "portfolio", label: "Portfolio", icon: "▧" },
   { id: "about", label: "About", icon: "◎" },
   { id: "other", label: "Other pages", icon: "▦" },
 ];
@@ -72,12 +70,10 @@ function pageSection(path) {
   if (/^\/digital-marketing(?:\/|$)/.test(normalizedPath))
     return "digital-marketing";
   if (/^\/services?(?:\/|$)/.test(normalizedPath)) return "services";
-  if (/^\/features(?:\/|$)/.test(normalizedPath)) return "features";
   if (/^\/blogs?(?:\/|$)/.test(normalizedPath)) return "blog";
   if (/^\/industries(?:\/|$)/.test(normalizedPath)) return "industries";
-  if (/^\/case-studies?(?:\/|$)/.test(normalizedPath))
-    return "case-studies";
-  if (/^\/careers(?:\/|$)/.test(normalizedPath)) return "careers";
+  if (/^\/(?:our-portfolio|portfolio)(?:\/|$)/.test(normalizedPath))
+    return "portfolio";
   if (/^\/about(?:\/|$)/.test(normalizedPath)) return "about";
   return "other";
 }
@@ -266,7 +262,6 @@ export default function SeoManager() {
   const [search, setSearch] = useState("");
   const [selectedSection, setSelectedSection] = useState("");
   const [selectedPath, setSelectedPath] = useState("");
-  const [isAddingPage, setIsAddingPage] = useState(false);
   const [pageForm, setPageForm] = useState(blankPage);
   const [pageSaving, setPageSaving] = useState(false);
   const [sitemap, setSitemap] = useState(null);
@@ -402,15 +397,7 @@ export default function SeoManager() {
 
   function choosePage(item) {
     setSelectedPath(item.path);
-    setIsAddingPage(false);
     setPageForm(formPage(item));
-    setFeedback(null);
-  }
-
-  function addPage() {
-    setSelectedPath("");
-    setIsAddingPage(true);
-    setPageForm({ ...blankPage });
     setFeedback(null);
   }
 
@@ -499,7 +486,6 @@ export default function SeoManager() {
       setPageForm(saved);
       setSelectedPath(saved.path);
       setSelectedSection(pageSection(saved.path));
-      setIsAddingPage(false);
       setSearch("");
       await loadPages();
       setFeedback(
@@ -528,7 +514,6 @@ export default function SeoManager() {
         { method: "DELETE" },
       );
       setSelectedPath("");
-      setIsAddingPage(false);
       setPageForm({ ...blankPage });
       await loadPages();
       setFeedback(
@@ -743,12 +728,9 @@ export default function SeoManager() {
               <p className="mt-1 text-sm text-slate-500">
                 {pagesLoading
                   ? "Loading pages…"
-                  : `${pages.length} pages and custom paths`}
+                  : `${pages.length} live website pages`}
               </p>
             </div>
-            <button type="button" className={primaryButton} onClick={addPage}>
-              Add page path
-            </button>
           </div>
           <div className="grid gap-5 xl:grid-cols-[minmax(280px,0.8fr)_minmax(0,1.5fr)]">
             <section className="h-fit rounded-2xl border border-slate-200 bg-white p-4">
@@ -769,7 +751,6 @@ export default function SeoManager() {
                   onClick={() => {
                     setSelectedSection("");
                     setSelectedPath("");
-                    setIsAddingPage(false);
                     setPageForm({ ...blankPage });
                     setSearch("");
                   }}
@@ -797,7 +778,6 @@ export default function SeoManager() {
                       onClick={() => {
                         setSelectedSection(section.id);
                         setSelectedPath("");
-                        setIsAddingPage(false);
                         setPageForm({ ...blankPage });
                       }}
                       className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-left text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
@@ -849,7 +829,7 @@ export default function SeoManager() {
               </div>
             </section>
 
-            {selectedPath || isAddingPage ? (
+            {selectedPath ? (
               <form
               onSubmit={savePage}
               className="min-w-0 space-y-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"
@@ -882,9 +862,7 @@ export default function SeoManager() {
                     required
                     maxLength={500}
                     value={pageForm.path}
-                    onChange={(event) => updatePage("path", event.target.value)}
-                    placeholder="/example-page"
-                    disabled={Boolean(pageForm._id)}
+                    readOnly
                   />
                 </label>
                 <label className={labelStyle}>

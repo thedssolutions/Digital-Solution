@@ -122,7 +122,7 @@ export default function ContentManager({ section, request }) {
     setItem((current) => ({ ...current, [field]: value }));
   }
   const previewPath = item.slug
-    ? `${config.endpoint === "portfolio" ? "/our-portfolio" : `/${config.endpoint}`}/${item.slug}`
+    ? `${config.endpoint === "portfolio" ? "/portfolio" : `/${config.endpoint}`}/${item.slug}`
     : "";
   const imageContext =
     section === "testimonialsContent"

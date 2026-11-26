@@ -42,7 +42,7 @@ export default function DashboardPage() {
   const drafts = pages.filter((page) => page._id && !page.published).length;
   const recordsByPath = new Map(pages.map((page) => [page.path, page]));
   const stats = [
-    ["Active header pages", headerPages.length, "Available to manage"],
+    ["Main client sections", headerPages.length, "All live routes are in Website Update"],
     ["Updated pages", updatedPages, "Content saved in CMS"],
     ["Draft pages", drafts, "Not visible to visitors"],
     ["Services", counts.services, "Published and draft items"],
@@ -127,9 +127,9 @@ export default function DashboardPage() {
       </section>
       <section className="rounded-2xl border border-slate-200 bg-white p-5">
         <div className="mb-4">
-          <h2 className="font-bold">Active client pages</h2>
+          <h2 className="font-bold">Main client sections</h2>
           <p className="mt-1 text-sm text-slate-500">
-            {headerPages.length} header links · choose a card to manage
+            {headerPages.length} primary sections · open All website pages for every live route
           </p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">

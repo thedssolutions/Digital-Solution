@@ -31,22 +31,18 @@ const inventoryPageSize = 12;
 const sections = {
   all: {
     title: "Website",
-    defaults: ["/new-page", "New page"],
     matches: () => true,
   },
   aboutPage: {
     title: "About",
-    defaults: ["/about", "About us"],
     matches: (path) => path === "/about" || path === "/about-us",
   },
   home: {
     title: "Home",
-    defaults: ["/", "Home page"],
     matches: (path) => path === "/",
   },
   about: {
     title: "About",
-    defaults: ["/about-us", "About us"],
     matches: (path) =>
       ["/about", "/about-us"].some(
         (prefix) => path === prefix || path.startsWith(`${prefix}/`),
@@ -54,25 +50,21 @@ const sections = {
   },
   industry: {
     title: "Industry",
-    defaults: ["/industries/new-industry", "New industry"],
     matches: (path) =>
       path === "/industries" || path.startsWith("/industries/"),
   },
   legal: {
     title: "Legal",
-    defaults: ["/privacy-policy", "Privacy policy"],
     matches: (path) =>
       path === "/legal" ||
       path.startsWith("/legal/") ||
       [
         "/privacy-policy",
-        "/term-and-condition",
         "/cancellation-and-refund-policy",
       ].includes(path),
   },
   smm: {
     title: "SMM",
-    defaults: ["/smm", "Social media management"],
     matches: (path) =>
       ["/smm", "/social-media-management"].some(
         (prefix) => path === prefix || path.startsWith(`${prefix}/`),
@@ -80,7 +72,6 @@ const sections = {
   },
   contact: {
     title: "Contact",
-    defaults: ["/contact-us", "Contact us"],
     matches: (path) =>
       ["/contact", "/contact-us"].some(
         (prefix) => path === prefix || path.startsWith(`${prefix}/`),
@@ -91,7 +82,6 @@ const sections = {
 export default function PageManager({
   section,
   routePath = "",
-  routeLabel = "",
   hideSEO = false,
   hideList = false,
 }) {
@@ -205,14 +195,6 @@ export default function PageManager({
     );
   }, [selected?.path, selected?.contentEdits, selected?.imageAlts]);
 
-  function create() {
-    const [defaultPath, defaultLabel] = config.defaults;
-    const path = routePath || defaultPath;
-    const label = routeLabel || defaultLabel;
-    setSelected(blankPage(path, label));
-    setError("");
-    setNotice("");
-  }
   function update(field, value) {
     setSelected((current) => ({ ...current, [field]: value }));
   }
@@ -357,12 +339,6 @@ export default function PageManager({
             the current website layout.
           </p>
         </div>
-        <button
-          onClick={create}
-          className="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
-        >
-          ＋ Add {config.title.toLowerCase()} page
-        </button>
       </div>
       {(error || notice) && (
         <p
@@ -421,7 +397,7 @@ export default function PageManager({
               ))}
               {!routes.length && (
                 <p className="px-2 py-6 text-center text-sm text-slate-400">
-                  No matching routes. Add a page to get started.
+                  No matching live website pages.
                 </p>
               )}
             </div>
@@ -463,9 +439,8 @@ export default function PageManager({
                   <label>Client page URL</label>
                   <input
                     required
-                    readOnly={Boolean(routePath)}
+                    readOnly
                     value={selected.path}
-                    onChange={(event) => update("path", event.target.value)}
                     placeholder="/about-us"
                   />
                 </div>

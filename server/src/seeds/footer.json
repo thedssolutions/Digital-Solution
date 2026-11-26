@@ -27,8 +27,8 @@
       "url": "/industries"
     },
     {
-      "name": "Our Work",
-      "url": "/our-portfolio"
+      "name": "Portfolio",
+      "url": "/portfolio"
     },
     {
       "name": "Blog",
@@ -73,10 +73,6 @@
     {
       "name": "Privacy Policy",
       "url": "/privacy-policy"
-    },
-    {
-      "name": "Terms and Conditions",
-      "url": "/term-and-condition"
     },
     {
       "name": "Cancellation and Refund Policy",

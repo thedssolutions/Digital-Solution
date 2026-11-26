@@ -13,6 +13,17 @@ function isCurrent(url, pathname) {
   return pathname === url || pathname === `${url}/`;
 }
 
+function normalizeMainMenu(items) {
+  return items.map((item) => {
+    if (
+      item.name?.trim().toLowerCase() === "our work" ||
+      item.url === "/our-portfolio"
+    )
+      return { ...item, name: "Portfolio", url: "/portfolio" };
+    return item;
+  });
+}
+
 function ThemeToggle({ isDark, onToggle }) {
   return (
     <button
@@ -55,6 +66,7 @@ export default function SiteHeader({ config, menu }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const menuButtonRef = useRef(null);
   const closeButtonRef = useRef(null);
+  const mainMenu = normalizeMainMenu(menu.main);
 
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains("dark"));
@@ -123,7 +135,7 @@ export default function SiteHeader({ config, menu }) {
         </div>
 
         <ul className="site-header-nav navbar-nav bg-light/90 order-3 hidden w-full flex-col rounded-2xl px-6 py-6 backdrop-blur-lg lg:order-1 lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-x-0 lg:rounded-full lg:px-1 lg:py-0">
-          {menu.main.map((item) => {
+          {mainMenu.map((item) => {
             const active = item.children?.some((child) =>
               isActive(child.url, pathname),
             )
@@ -275,7 +287,7 @@ export default function SiteHeader({ config, menu }) {
         </div>
         <nav className="flex-1 overflow-y-auto px-6 py-4" aria-label="Main">
           <ul className="space-y-1">
-            {menu.main.map((item) => (
+            {mainMenu.map((item) => (
               <li className="border-border/70 border-b py-2" key={item.name}>
                 <Link
                   href={item.url}

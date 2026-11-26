@@ -26,10 +26,10 @@ Booking and other integrations may require their own server environment variable
 
 ## Services API
 
-The services directory reads `GET /api/services`. By default, this endpoint serves the bundled service list from `src/lib/websiteContent.js`, so the site works before a backend exists. When the backend is ready, set `SERVICES_API_URL` in the server environment (for example, Vercel Project Settings) to its GET endpoint. Add `SERVICES_API_TOKEN` if it requires a bearer token. The proxy accepts either a JSON array or `{ "services": [...] }` / `{ "data": [...] }`.
+The services directory and detail pages load published records from the CMS at `NEXT_PUBLIC_CMS_API_URL/services`. Each service should include `slug`, `title`, `summary`, `category`, `icon`, and `capabilities` (an array of strings). An optional `price` string is displayed on the card; cards without one show “Custom quote.” The `slug` is used by the service detail URL.
 
-Each service should include `slug`, `title`, `summary`, `category`, `icon`, and `capabilities` (an array of strings). An optional `price` string is displayed on the card; cards without one show “Custom quote.” The `slug` is used by the service detail URL. If the backend is unavailable or returns an invalid response, the site falls back to the bundled content. The endpoint is also available at `/api/services` for direct access.
+The same records are available through the client proxy at `/api/services`.
 
 ## Industries directory
 
-The searchable, filterable industries directory is backed by `src/lib/industries.js` and includes 89 sample sectors. Every sector has a generated `/industries/marketing-for-...` detail route with a sample growth playbook. The detail template labels the sample copy clearly so it can be replaced with verified industry data before launch.
+The searchable, filterable industries directory loads published records from the CMS at `NEXT_PUBLIC_CMS_API_URL/industries`. Each published industry slug supplies its `/industries/[slug]` detail route.

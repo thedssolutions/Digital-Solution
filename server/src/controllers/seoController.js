@@ -279,11 +279,7 @@ function cleanPath(path) {
 }
 
 function pagePathForContent(entry) {
-  if (entry.collection === "pages") return `/${entry.slug}`;
-  if (entry.collection === "about-pages") return `/about/${entry.slug}`;
-  if (entry.collection === "careers") return `/careers/${entry.slug}`;
-  if (entry.collection === "case-study") return `/case-study/${entry.slug}`;
-  return "";
+  return entry.collection === "pages" ? `/${entry.slug}` : "";
 }
 
 function blockedPath(path) {
@@ -292,7 +288,8 @@ function blockedPath(path) {
 
 async function revalidateNext() {
   const baseUrl = process.env.NEXT_REVALIDATE_URL?.replace(/\/+$/, "");
-  const secret = process.env.NEXT_REVALIDATE_SECRET;
+  const secret =
+    process.env.NEXT_REVALIDATE_SECRET || process.env.SEO_REVALIDATE_SECRET;
   if (!baseUrl || !secret) {
     return {
       ok: false,
@@ -387,7 +384,19 @@ export async function getSitemapData(_req, res) {
     Service.find({ published: true }).select("slug updatedAt").lean(),
     Industry.find({ published: true }).select("slug updatedAt").lean(),
     MarkdownContent.find({
-      collection: { $in: ["about-pages", "careers", "case-study", "pages"] },
+      collection: "pages",
+      slug: {
+        $nin: [
+          "-index",
+          "careers",
+          "case-study",
+          "elements",
+          "features",
+          "integrations",
+          "payment",
+          "term-and-condition",
+        ],
+      },
       published: true,
     }).select("collection slug updatedAt").lean(),
     getCurrentSettings(),
@@ -411,12 +420,6 @@ export async function getSitemapData(_req, res) {
   });
 
   const pages = new Map(catalog.map((entry) => [entry.path, entry]));
-  seoRecords.forEach((record) => {
-    if (!pages.has(record.path)) {
-      pages.set(record.path, { path: record.path, label: record.label || record.path });
-    }
-  });
-
   const urls = [...pages.values()]
     .filter(({ path }) => !blockedPath(path))
     .flatMap((page) => {
@@ -461,7 +464,8 @@ export async function listAdminSeoPages(req, res) {
     catalog.map((entry) => [entry.path, publicPageDefaults(entry)]),
   );
   legacyPages.forEach((legacy) => {
-    const previous = items.get(legacy.path) || publicPageDefaults(legacy);
+    const previous = items.get(legacy.path);
+    if (!previous) return;
     items.set(legacy.path, {
       ...previous,
       metaTitle: legacy.title || "",
@@ -473,7 +477,8 @@ export async function listAdminSeoPages(req, res) {
     });
   });
   records.forEach((record) => {
-    items.set(record.path, { ...publicPageDefaults(record), ...record });
+    if (items.has(record.path))
+      items.set(record.path, { ...items.get(record.path), ...record });
   });
   let results = [...items.values()].sort((left, right) =>
     left.path.localeCompare(right.path),
@@ -536,6 +541,11 @@ export async function createAdminSeoPage(req, res) {
     return res.status(400).json({
       error: parsed.error.issues[0]?.message || "Page SEO is invalid.",
     });
+  const catalog = await getLivePageCatalog();
+  if (!catalog.some((page) => page.path === parsed.data.path))
+    return res.status(400).json({
+      error: "SEO settings can only be saved for a live website route.",
+    });
   const values = {
     ...parsed.data,
     lastmod: parsed.data.lastmod ? new Date(parsed.data.lastmod) : null,
@@ -557,6 +567,11 @@ export async function updateAdminSeoPage(req, res) {
   if (!parsed.success)
     return res.status(400).json({
       error: parsed.error.issues[0]?.message || "Page SEO is invalid.",
+    });
+  const catalog = await getLivePageCatalog();
+  if (!catalog.some((page) => page.path === parsed.data.path))
+    return res.status(400).json({
+      error: "SEO settings can only be saved for a live website route.",
     });
   const values = {
     ...parsed.data,

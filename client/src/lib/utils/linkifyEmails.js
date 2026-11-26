@@ -1,51 +1,45 @@
+const emailPattern = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
+
+function linkifyText(text) {
+  if (!text.includes("@")) return text;
+  return text.replace(
+    emailPattern,
+    (email) => `<a href="mailto:${email}" class="mailto-link">${email}</a>`,
+  );
+}
+
 export function linkifyEmails(input) {
   if (!input || typeof input !== "string") return input;
 
   let result = "";
-  let i = 0;
+  let index = 0;
   let insideAnchor = false;
 
-  while (i < input.length) {
-    if (input[i] === "<") {
-      const closingBracketIndex = input.indexOf(">", i);
-      if (closingBracketIndex === -1) {
-        result += input.slice(i);
-        break;
-      }
-
-      const tag = input.slice(i, closingBracketIndex + 1);
-      const tagLower = tag.toLowerCase();
-
-      if (tagLower.startsWith("<a")) {
-        insideAnchor = true;
-      }
-      if (tagLower.startsWith("</a")) {
-        insideAnchor = false;
-      }
-
-      result += tag;
-      i = closingBracketIndex + 1;
-      continue;
+  while (index < input.length) {
+    const tagStart = input.indexOf("<", index);
+    if (tagStart === -1) {
+      const text = input.slice(index);
+      result += insideAnchor ? text : linkifyText(text);
+      break;
     }
 
-    if (insideAnchor) {
-      result += input[i];
-      i += 1;
-      continue;
+    if (tagStart > index) {
+      const text = input.slice(index, tagStart);
+      result += insideAnchor ? text : linkifyText(text);
     }
 
-    const match = input
-      .slice(i)
-      .match(/[A-Z0-9._%+\-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
-    if (match && match.index === 0) {
-      const email = match[0];
-      result += `<a href="mailto:${email}" class="mailto-link">${email}</a>`;
-      i += email.length;
-      continue;
+    const tagEnd = input.indexOf(">", tagStart);
+    if (tagEnd === -1) {
+      result += input.slice(tagStart);
+      break;
     }
 
-    result += input[i];
-    i += 1;
+    const tag = input.slice(tagStart, tagEnd + 1);
+    if (/^<a[\s/>]/i.test(tag)) insideAnchor = true;
+    else if (/^<\/a[\s>]/i.test(tag)) insideAnchor = false;
+
+    result += tag;
+    index = tagEnd + 1;
   }
 
   return result;

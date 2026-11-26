@@ -368,7 +368,7 @@ export default function AboutIntro() {
               )}
             </div>
 
-            <Link className="ai-trust" href="/our-portfolio">
+            <Link className="ai-trust" href="/portfolio">
               <span className="ai-av" aria-hidden="true">
                 <i style={{ background: "var(--ds-primary)" }}>A</i>
                 <i style={{ background: "var(--ds-violet)" }}>P</i>

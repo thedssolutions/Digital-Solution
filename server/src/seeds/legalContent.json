@@ -108,12 +108,6 @@
       "icon": "◉"
     },
     {
-      "title": "Terms and Conditions",
-      "description": "Review the general terms that apply to using this website and engaging our services.",
-      "href": "/term-and-condition",
-      "icon": "§"
-    },
-    {
       "title": "Cancellation and Refund Policy",
       "description": "Understand how cancellation and refund requests are handled for services.",
       "href": "/cancellation-and-refund-policy",

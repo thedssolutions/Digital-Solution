@@ -12,7 +12,8 @@ function isAuthorized(candidate, expected) {
 }
 
 export async function POST(request) {
-  const secret = process.env.SEO_REVALIDATE_SECRET;
+  const secret =
+    process.env.SEO_REVALIDATE_SECRET || process.env.NEXT_REVALIDATE_SECRET;
   if (!secret)
     return Response.json(
       { error: "Revalidation is not configured." },

@@ -12,14 +12,31 @@ export default function WebsiteUpdateManager({
   initialMode = "page",
 }) {
   const { request } = useAdminAuth();
-  const [selectedPath, setSelectedPath] = useState(() =>
-    headerPages.some((item) => item.path === initialPath) ? initialPath : "/",
-  );
+  const selectedPath =
+    initialPath === "all" || headerPages.some((item) => item.path === initialPath)
+      ? initialPath
+      : "/";
   const [mode, setMode] = useState(() =>
     initialMode === "items" ? "items" : "page",
   );
   const selected =
     headerPages.find((item) => item.path === selectedPath) || headerPages[0];
+
+  if (selectedPath === "all") {
+    return (
+      <div className="space-y-6">
+        <header>
+          <p className="text-sm font-semibold text-indigo-600">Website content</p>
+          <h1 className="mt-1 text-3xl font-bold">All website pages</h1>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-500">
+            Browse and edit the live client routes, including published
+            service, industry, blog, career, case study and location pages.
+          </p>
+        </header>
+        <PageManager section="all" />
+      </div>
+    );
+  }
 
   const hasCatalog = Boolean(selected.catalog);
   const catalogManager = ["servicesContent", "industriesContent"].includes(
@@ -84,7 +101,6 @@ export default function WebsiteUpdateManager({
           key={`${selected.section}-${selected.routePath || selected.path}`}
           section={selected.section}
           routePath={selected.routePath || selected.path}
-          routeLabel={selected.label}
           hideSEO
           hideList
         />

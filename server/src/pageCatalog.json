@@ -12,22 +12,6 @@
     "label": "About us"
   },
   {
-    "path": "/about/co-founder",
-    "label": "About: Co Founder"
-  },
-  {
-    "path": "/about/founder",
-    "label": "About: Founder"
-  },
-  {
-    "path": "/about/team",
-    "label": "About: Team"
-  },
-  {
-    "path": "/about/why-us",
-    "label": "About: Why Us"
-  },
-  {
     "path": "/app-development",
     "label": "App Development"
   },
@@ -72,38 +56,6 @@
     "label": "Cancellation And Refund Policy"
   },
   {
-    "path": "/careers",
-    "label": "Careers"
-  },
-  {
-    "path": "/careers/marketing-specialist",
-    "label": "Marketing Specialist"
-  },
-  {
-    "path": "/careers/senior-frontend-developer",
-    "label": "Senior Frontend Developer"
-  },
-  {
-    "path": "/careers/seo-product-manager",
-    "label": "Seo Product Manager"
-  },
-  {
-    "path": "/careers/ux-ui-designer",
-    "label": "Ux Ui Designer"
-  },
-  {
-    "path": "/case-study",
-    "label": "Case studies"
-  },
-  {
-    "path": "/case-study/kyber-security",
-    "label": "Kyber Security"
-  },
-  {
-    "path": "/case-study/technova",
-    "label": "Technova"
-  },
-  {
     "path": "/contact",
     "label": "Contact"
   },
@@ -122,10 +74,6 @@
   {
     "path": "/faqs",
     "label": "Faqs"
-  },
-  {
-    "path": "/features",
-    "label": "Features"
   },
   {
     "path": "/graphic-design",
@@ -496,24 +444,12 @@
     "label": "Influencer Marketing"
   },
   {
-    "path": "/integrations",
-    "label": "Integrations"
-  },
-  {
     "path": "/legal",
     "label": "Legal"
   },
   {
-    "path": "/our-portfolio",
-    "label": "Our portfolio"
-  },
-  {
     "path": "/paid-social-ads",
     "label": "Paid Social Ads"
-  },
-  {
-    "path": "/payment",
-    "label": "Payment"
   },
   {
     "path": "/portfolio",
@@ -610,10 +546,6 @@
   {
     "path": "/social-media-management",
     "label": "Social Media Management"
-  },
-  {
-    "path": "/term-and-condition",
-    "label": "Term And Condition"
   },
   {
     "path": "/tools",

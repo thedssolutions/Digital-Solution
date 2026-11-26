@@ -6,7 +6,23 @@ import { getPageMetadata } from "@/lib/pageMetadata";
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return (await getContentCollection("pages")).map(({ id }) => ({ slug: id }));
+  return (await getContentCollection("pages"))
+    .filter(
+      ({ id }) =>
+        ![
+          "-index",
+          "careers",
+          "case-study",
+          "elements",
+          "features",
+          "integrations",
+          "payment",
+          "term-and-condition",
+          "our-portfolio",
+          "portfolio",
+        ].includes(id),
+    )
+    .map(({ id }) => ({ slug: id }));
 }
 
 export async function generateMetadata({ params }) {

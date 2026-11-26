@@ -1,10 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 
 const navigation = [
+  {
+    href: "/website-update?path=all",
+    path: "all",
+    label: "All website pages",
+    icon: "▤",
+  },
   { href: "/home-content", path: "/", label: "Home", icon: "⌂" },
   { href: "/about-content", path: "/about-us", label: "About", icon: "◉" },
   { href: "/pricing-content", path: "/pricing", label: "Pricing", icon: "＄" },
@@ -27,9 +32,9 @@ const navigation = [
     icon: "§",
   },
   {
-    href: "/website-update?path=%2Four-portfolio&mode=items",
-    path: "/our-portfolio",
-    label: "Our Work",
+    href: "/website-update?path=%2Fportfolio&mode=items",
+    path: "/portfolio",
+    label: "Portfolio",
     icon: "▧",
   },
   {
@@ -49,11 +54,8 @@ const navigation = [
 
 export default function Sidebar({ onLogout }) {
   const pathname = usePathname();
-  const [selectedPage, setSelectedPage] = useState("");
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    setSelectedPage(params.get("path") || "");
-  }, [pathname]);
+  const searchParams = useSearchParams();
+  const selectedPage = searchParams.get("path") || "";
   return (
     <aside className="flex min-h-[calc(100vh-2.5rem)] flex-col rounded-2xl bg-[#11182f] p-4 text-white shadow-xl shadow-slate-900/10 md:sticky md:top-5">
       <div className="mb-6 rounded-xl bg-white p-2.5">

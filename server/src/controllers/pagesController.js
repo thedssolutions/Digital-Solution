@@ -34,28 +34,20 @@ const slugifyLocation = (name) =>
     .replace(/&/g, "and")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
-const contentPagePath = ({ collection, slug }) =>
-  collection === "pages"
-    ? `/${slug}`
-    : `/${collection === "about-pages" ? "about" : collection}/${slug}`;
+const contentPagePath = ({ slug }) => `/${slug}`;
 const staticPagePaths = new Set([
   "/",
   "/about",
   "/blog",
   "/blogs",
-  "/careers",
-  "/case-study",
   "/contact",
   "/contact-us",
   "/digital-marketing",
-  "/features",
   "/graphic-design",
   "/industries",
-  "/integrations",
   "/legal",
   "/locations",
-  "/our-portfolio",
-  "/payment",
+  "/portfolio",
   "/pricing",
   "/services",
   "/smm",
@@ -144,7 +136,8 @@ function cleanImageAlts(value) {
 
 async function revalidatePageContent() {
   const baseUrl = process.env.NEXT_REVALIDATE_URL?.replace(/\/+$/, "");
-  const secret = process.env.NEXT_REVALIDATE_SECRET;
+  const secret =
+    process.env.NEXT_REVALIDATE_SECRET || process.env.SEO_REVALIDATE_SECRET;
   if (!baseUrl || !secret)
     return {
       ok: false,
@@ -204,7 +197,19 @@ export async function getLivePageCatalog() {
       Industry.find({ published: true }).select("slug title").lean(),
       Service.find({ published: true }).select("slug title").lean(),
       MarkdownContent.find({
-        collection: { $in: ["about-pages", "careers", "case-study", "pages"] },
+        collection: "pages",
+        slug: {
+          $nin: [
+            "-index",
+            "careers",
+            "case-study",
+            "elements",
+            "features",
+            "integrations",
+            "payment",
+            "term-and-condition",
+          ],
+        },
         published: true,
       })
         .select("collection slug title data")
@@ -252,6 +257,11 @@ export async function savePage(req, res) {
   try {
     const body = req.body ?? {};
     const path = cleanPath(body.path);
+    const livePages = await getLivePageCatalog();
+    if (!livePages.some((page) => page.path === path))
+      return res.status(400).json({
+        error: "Page content can only be saved for a live website route.",
+      });
     if (!body.label || String(body.label).length > 160)
       return res
         .status(400)

@@ -15,6 +15,7 @@ const emptyScripts = {
   customFooterScripts: "",
 };
 let rendererWarningShown = false;
+let rendererUnauthorizedWarningShown = false;
 let rendererUnavailableWarningShown = false;
 let legacySeoWarningShown = false;
 
@@ -196,6 +197,15 @@ export const getSeoRenderSettings = cache(
         next: { revalidate: 300, tags: ["seo-settings"] },
         signal: AbortSignal.timeout(5000),
       });
+      if (response.status === 401) {
+        if (!rendererUnauthorizedWarningShown) {
+          console.warn(
+            "SEO renderer settings API returned 401; confirm SEO_RENDERER_SECRET matches between the client and CMS API. Custom SEO scripts are disabled.",
+          );
+          rendererUnauthorizedWarningShown = true;
+        }
+        return emptyScripts;
+      }
       if (response.status === 503) {
         if (!rendererUnavailableWarningShown) {
           console.error(

@@ -12,7 +12,7 @@ const routes = [
   "/blog",
   "/contact",
   "/pricing",
-  "/our-portfolio",
+  "/portfolio",
   "/industries",
   "/legal",
 ];

@@ -8,10 +8,9 @@ const routes = [
   "/blog",
   "/contact",
   "/pricing",
-  "/our-portfolio",
+  "/portfolio",
   "/industries",
   "/legal",
-  "/careers",
 ];
 
 const baseUrl = process.env.BASE_URL || "https://www.thedssolution.com";

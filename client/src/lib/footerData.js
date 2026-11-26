@@ -13,12 +13,11 @@ const toLocations = (names) =>
 export const footerNavigation = [
   { name: "Home", url: "/" },
   { name: "About Us", url: "/about-us" },
-  { name: "Our Work", url: "/our-portfolio" },
+  { name: "Portfolio", url: "/portfolio" },
   { name: "Industries", url: "/industries" },
   { name: "Blog Articles", url: "/blog" },
   { name: "Social Growth (SMM)", url: "/smm" },
   { name: "Contact Us", url: "/contact" },
-  { name: "💳 Pay Online (UPI / Bank)", url: "/payment" },
 ];
 
 export const footerServices = [
@@ -34,10 +33,9 @@ export const footerBottomLinks = [
   { name: "📄 HTML Sitemap", url: "/sitemap.xml" },
   { name: "Services", url: "/services" },
   { name: "Industries", url: "/industries" },
-  { name: "Case Studies", url: "/case-study" },
+  { name: "Portfolio", url: "/portfolio" },
   { name: "Blog", url: "/blog" },
   { name: "Legal & Compliance", url: "/legal" },
-  { name: "💳 Pay Online", url: "/payment" },
 ];
 
 export const domesticLocations = toLocations([

@@ -336,16 +336,19 @@
 /* Showcase cards */
 .showcase-card {
   position: relative;
+  display: flex;
   flex: none;
+  flex-direction: column;
   width: 15rem;
-  aspect-ratio: 4 / 5;
+  height: 22rem;
   overflow: hidden;
-  border-radius: 1rem;
+  border-radius: 1.25rem;
   border: 1px solid var(--color-border);
-  background: var(--color-light);
+  background: #fff;
+  color: #0f172a;
   cursor: zoom-in;
   padding: 0;
-  text-align: left;
+  text-align: center;
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
@@ -355,8 +358,10 @@
   box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.35);
 }
 .showcase-card img {
+  flex: 1;
+  min-height: 0;
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: cover;
   transition: transform 0.5s ease;
 }
@@ -364,19 +369,14 @@
   transform: scale(1.06);
 }
 .showcase-card-caption {
-  position: absolute;
-  inset: auto 0 0 0;
   display: flex;
   flex-direction: column;
-  gap: 0.125rem;
-  padding: 2.5rem 1rem 0.9rem;
-  color: var(--ds-on-accent);
-  background: linear-gradient(to top, rgb(0 0 0 / 0.65), transparent);
-  opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s ease;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.8rem 0.75rem;
+  color: #0f172a;
+  background: #fff;
 }
 .showcase-card:hover .showcase-card-caption,
 .showcase-card:focus-visible .showcase-card-caption {
@@ -384,20 +384,20 @@
   transform: none;
 }
 .showcase-card-industry {
-  font-size: 0.7rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.85;
+  line-height: 1.2;
 }
 .showcase-card-title {
-  font-size: 0.95rem;
-  font-weight: 700;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 500;
   line-height: 1.25;
 }
 @media (min-width: 1024px) {
   .showcase-card {
     width: 17rem;
+    height: 25rem;
   }
 }
 
@@ -409,18 +409,19 @@
   display: grid;
   place-items: center;
   padding: 1.5rem;
-  background: rgb(5 9 20 / 0.88);
+  background: rgb(15 23 42 / 0.96);
   backdrop-filter: blur(6px);
   cursor: zoom-out;
 }
 .showcase-lightbox figure {
-  max-width: min(92vw, 640px);
-  max-height: 92vh;
+  max-width: min(90vw, 640px);
+  max-height: 86vh;
   margin: 0;
   cursor: default;
 }
 .showcase-lightbox img {
-  max-height: 80vh;
+  display: block;
+  max-height: 82vh;
   width: auto;
   max-width: 100%;
   margin-inline: auto;
@@ -435,10 +436,27 @@
   position: absolute;
   top: 1rem;
   right: 1.25rem;
-  font-size: 2.5rem;
-  line-height: 1;
-  color: var(--ds-on-accent);
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.1);
+  padding: 0.5rem 1rem;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
   cursor: pointer;
+}
+.showcase-lightbox-close span {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.showcase-lightbox-close:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
 }
 
 /* Voices cards */

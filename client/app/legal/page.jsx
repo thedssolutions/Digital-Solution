@@ -24,7 +24,9 @@ export default async function LegalPage() {
   ) {
     throw new Error("The legal directory section is missing from the CMS.");
   }
-  const { policies } = directorySection.data;
+  const policies = directorySection.data.policies.filter(
+    (policy) => policy.href !== "/term-and-condition",
+  );
 
   return (
     <main className="legal-page">

@@ -25,11 +25,11 @@ export const headerPages = [
   },
   { label: "Legal", path: "/legal", icon: "§", section: "legal" },
   {
-    label: "Our Work",
-    path: "/our-portfolio",
+    label: "Portfolio",
+    path: "/portfolio",
     icon: "▧",
     section: "all",
-    routePath: "/our-portfolio",
+    routePath: "/portfolio",
     catalog: "portfolioContent",
   },
   {

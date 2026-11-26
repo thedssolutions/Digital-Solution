@@ -51,20 +51,20 @@ export function ShowcaseMarquee({ rows }) {
                 className="showcase-card"
                 key={`${item.id}-${i}`}
                 onClick={() => setActive(item)}
-                aria-label={`Enlarge ${item.title}`}
+                aria-label={`Preview ${item.industry} campaign artwork`}
               >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  draggable="false"
-                />
                 <span className="showcase-card-caption">
                   <span className="showcase-card-industry">
                     {item.industry}
                   </span>
                   <span className="showcase-card-title">{item.title}</span>
                 </span>
+                <img
+                  src={item.image}
+                  alt={`${item.industry} campaign artwork`}
+                  loading="lazy"
+                  draggable="false"
+                />
               </button>
             ))}
           </MarqueeRow>
@@ -76,7 +76,7 @@ export function ShowcaseMarquee({ rows }) {
           className="showcase-lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label={active.title}
+          aria-label={`${active.industry} campaign preview`}
           onClick={() => setActive(null)}
         >
           <button
@@ -85,13 +85,13 @@ export function ShowcaseMarquee({ rows }) {
             aria-label="Close"
             onClick={() => setActive(null)}
           >
-            ×
+            <span aria-hidden="true">×</span> Close
           </button>
           <figure onClick={(e) => e.stopPropagation()}>
-            <img src={active.image} alt={active.title} />
-            <figcaption>
-              <strong>{active.industry}</strong> — {active.title}
-            </figcaption>
+            <img
+              src={active.image}
+              alt={`${active.industry} campaign artwork`}
+            />
           </figure>
         </div>
       )}

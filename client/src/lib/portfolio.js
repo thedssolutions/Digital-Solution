@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { adsCampaigns } from "./adsCampaigns";
 
 export const getPortfolioProjects = cache(
   async function getPortfolioProjects() {
@@ -64,6 +65,32 @@ export async function getPortfolioShowcase(maxRows) {
             image: project.image,
             industry: project.title,
             title: project.summary,
+          })),
+    ),
+  };
+}
+
+export function getAdsCampaignShowcase(maxRows) {
+  const rowSize = 8;
+  const visibleCampaigns = Number.isInteger(maxRows)
+    ? adsCampaigns.slice(0, Math.max(0, maxRows) * rowSize)
+    : adsCampaigns;
+
+  return {
+    enable: true,
+    title: "Live Campaign Showcase",
+    description:
+      "Explore campaign artwork and creative concepts from the portfolio.",
+    rows: Array.from(
+      { length: Math.ceil(visibleCampaigns.length / rowSize) },
+      (_, index) =>
+        visibleCampaigns
+          .slice(index * rowSize, index * rowSize + rowSize)
+          .map((campaign) => ({
+            id: campaign.id,
+            image: campaign.image,
+            industry: campaign.name,
+            title: campaign.summary,
           })),
     ),
   };

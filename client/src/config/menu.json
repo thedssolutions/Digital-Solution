@@ -5,7 +5,7 @@
     { "name": "Services", "url": "/services" },
     { "name": "Industries", "url": "/industries" },
     { "name": "Legal", "url": "/legal" },
-    { "name": "Our Work", "url": "/our-portfolio"},
+    { "name": "Portfolio", "url": "/portfolio"},
     { "name": "Blog", "url": "/blog" },
     { "name": "SMM", "url": "/smm" },
     { "name": "Contact", "url": "/contact" }
@@ -23,16 +23,12 @@
       "url": "/about"
     },
     {
-      "name": "Our Work",
-      "url": "/case-study"
+      "name": "Portfolio",
+      "url": "/portfolio"
     },
     {
       "name": "Contact",
       "url": "/contact"
-    },
-    {
-      "name": "Portfolio",
-      "url": "/portfolio"
     },
     {
       "name": "FAQs",
@@ -85,10 +81,6 @@
     {
       "name": "Privacy Policy",
       "url": "/privacy-policy"
-    },
-    {
-      "name": "Terms and Conditions",
-      "url": "/term-and-condition"
     },
     {
       "name": "Cancellation and Refund Policy",

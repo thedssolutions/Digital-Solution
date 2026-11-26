@@ -96,7 +96,7 @@
       { "name": "Services", "url": "/services" },
       { "name": "Industries", "url": "/industries" },
       { "name": "Legal", "url": "/legal" },
-      { "name": "Our Work", "url": "/our-portfolio" },
+      { "name": "Portfolio", "url": "/portfolio" },
       { "name": "Blog", "url": "/blog" },
       { "name": "SMM", "url": "/smm" },
       { "name": "Contact", "url": "/contact" }
@@ -107,9 +107,8 @@
     "footer_primary": [
       { "name": "Home", "url": "/" },
       { "name": "About DS Solution", "url": "/about" },
-      { "name": "Our Work", "url": "/case-study" },
-      { "name": "Contact", "url": "/contact" },
       { "name": "Portfolio", "url": "/portfolio" },
+      { "name": "Contact", "url": "/contact" },
       { "name": "FAQs", "url": "/faqs" }
     ],
     "footer_resource": [
@@ -135,7 +134,6 @@
     ],
     "footer_legal": [
       { "name": "Privacy Policy", "url": "/privacy-policy" },
-      { "name": "Terms and Conditions", "url": "/term-and-condition" },
       {
         "name": "Cancellation and Refund Policy",
         "url": "/cancellation-and-refund-policy"

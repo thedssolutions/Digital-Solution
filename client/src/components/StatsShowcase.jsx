@@ -25,7 +25,7 @@ const STATS = [
     suffix: "%",
     ring: 1,
     title: "Client Trust & Transparency",
-    text: "Our work is built on clear communication, honest commitments, and long-term client relationships that drive sustainable business growth.",
+    text: "Our projects are built on clear communication, honest commitments, and long-term client relationships that drive sustainable business growth.",
     icon: "M12 4a8 8 0 1 0 8 8M12 8a4 4 0 1 0 4 4M12 12l7-7M16 5h3v3",
   },
   {

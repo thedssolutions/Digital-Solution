@@ -23,6 +23,39 @@ const linkClass =
   "text-text hover:text-primary text-[15px] transition-colors duration-200";
 const pillClass =
   "border-border bg-body text-text hover:border-primary hover:bg-primary inline-block rounded-full border px-2 py-1 text-[11px] transition-colors duration-200 footer-location-pill sm:px-3 sm:text-[13px]";
+const removedPagePaths = new Set([
+  "/careers",
+  "/elements",
+  "/features",
+  "/integrations",
+  "/payment",
+  "/term-and-condition",
+]);
+
+function visibleFooterLinks(links = []) {
+  const visible = [];
+  const seen = new Set();
+  for (const link of Array.isArray(links) ? links : []) {
+    let url = String(link?.url ?? "").replace(/\/+$/, "") || "/";
+    const isPortfolioLink = ["/case-study", "/our-portfolio", "/portfolio"].includes(
+      url,
+    );
+    if (url === "/case-study" || url === "/our-portfolio") url = "/portfolio";
+    if (
+      removedPagePaths.has(url) ||
+      url.startsWith("/case-study/") ||
+      seen.has(url)
+    )
+      continue;
+    seen.add(url);
+    visible.push({
+      ...link,
+      name: isPortfolioLink ? "Portfolio" : link.name,
+      url,
+    });
+  }
+  return visible;
+}
 
 function LinkList({ links }) {
   return (
@@ -57,9 +90,9 @@ function LocationPills({ items, prefix = "" }) {
 
 export default async function SiteFooter({ config, menu, social, locations }) {
   const footer = await getFooterSettings();
-  const footerNavigation = menu.footer_primary ?? [];
-  const footerServices = menu.footer_resource ?? [];
-  const footerBottomLinks = footer.legalLinks ?? [];
+  const footerNavigation = visibleFooterLinks(menu.footer_primary);
+  const footerServices = visibleFooterLinks(menu.footer_resource);
+  const footerBottomLinks = visibleFooterLinks(footer.legalLinks);
   const footerSocials = social.floating.filter((item) =>
     ["facebook", "instagram", "linkedin", "youtube"].includes(
       item.name.toLowerCase(),
@@ -218,15 +251,6 @@ export default async function SiteFooter({ config, menu, social, locations }) {
                   </a>
                 </li>
               )}
-              <li>
-                💳{" "}
-                <Link
-                  className="hover:text-primary transition-colors"
-                  href="/payment"
-                >
-                  Pay Online / Invoicing Details →
-                </Link>
-              </li>
               <li className="text-sm">{footer.hours}</li>
             </ul>
             <a
