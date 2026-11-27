@@ -348,7 +348,6 @@ export default function SiteHeader({ config, menu }) {
             <button
               className="btn btn-primary min-h-12 justify-center px-6 !text-white"
               type="submit"
-              onClick={() => setIsSearchOpen(false)}
             >
               Search
             </button>
