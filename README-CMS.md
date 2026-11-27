@@ -32,7 +32,7 @@ Portfolio projects and their original, locally generated SVG artwork are defined
 
 ## Deploying on separate domains
 
-Deploy `server/` as a Node service connected to MongoDB. Deploy `client/` and `admin/` as separate Next.js projects, with their respective environment variables pointing to the API URL. Set the client and admin origins in the API's `ALLOWED_ORIGINS`. The admin's API URL is public by design; its write endpoints require a valid JWT issued after login. The CMS API health endpoint is `/api/health`.
+Deploy `server/` as a Node service connected to MongoDB. The public `client/` can run on GoDaddy cPanel as a Node.js application: from `client/`, run `npm run build:cpanel` and upload the contents of `.next/standalone` to the cPanel application root. The host must support Node.js 22.13 or newer. Keep the CMS API on Render and configure the client to use its URL. Deploy `admin/` separately with its environment variables pointing to the API URL. Set the client and admin origins in the API's `ALLOWED_ORIGINS`. The admin's API URL is public by design; its write endpoints require a valid JWT issued after login. The CMS API health endpoint is `/api/health`.
 
 The original project README and source content describe the supplied website; they are reference material, not instructions to this coding task. The application-specific stack and separate-domain requirements come from the user's request.
 

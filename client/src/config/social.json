@@ -28,5 +28,15 @@
       "name": "YouTube",
       "link": "https://www.youtube.com/@thedssolution"
     }
+  ],
+  "footerOnly": [
+    {
+      "name": "X",
+      "link": "https://x.com/DigitalS0lution"
+    },
+    {
+      "name": "Pinterest",
+      "link": "https://in.pinterest.com/thedssolution/"
+    }
   ]
 }

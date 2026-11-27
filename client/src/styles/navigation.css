@@ -115,6 +115,61 @@
   outline: none;
 }
 
+.header-search-dialog {
+  width: min(42rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: 12vh auto auto;
+  overflow: visible;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.header-search-dialog::backdrop {
+  background: rgb(9 22 47 / 58%);
+  backdrop-filter: blur(5px);
+}
+
+.header-search-panel {
+  border: 1px solid var(--ds-border);
+  border-radius: 1.25rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  background: var(--ds-surface);
+  box-shadow: 0 24px 80px rgb(9 22 47 / 28%);
+}
+
+.header-search-close {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--ds-border);
+  border-radius: 999px;
+  color: var(--ds-strong);
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.header-search-close:hover {
+  border-color: var(--ds-primary);
+  background: var(--ds-accent-soft);
+}
+
+.header-search-close svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+@media (max-width: 640px) {
+  .header-search-dialog {
+    width: calc(100vw - 1.5rem);
+    margin-top: 1rem;
+  }
+}
+
 .nav-link::after {
   content: "";
   @apply bg-primary absolute bottom-1 left-2 h-0.5 w-0 origin-left transition-all duration-300;

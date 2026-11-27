@@ -4,9 +4,11 @@ import {
   FaFacebookF,
   FaInstagram,
   FaLinkedinIn,
+  FaPinterestP,
   FaWhatsapp,
   FaYoutube,
 } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 import defaultSocial from "@/config/social.json";
 import { getFooterSettings } from "@/lib/siteSettings";
 
@@ -15,6 +17,8 @@ const socialIcons = {
   instagram: FaInstagram,
   linkedin: FaLinkedinIn,
   youtube: FaYoutube,
+  x: FaXTwitter,
+  pinterest: FaPinterestP,
 };
 
 const headingClass =
@@ -94,10 +98,20 @@ export default async function SiteFooter({ config, menu, social, locations }) {
   const footerServices = visibleFooterLinks(menu.footer_resource);
   const footerBottomLinks = visibleFooterLinks(footer.legalLinks);
   const footerSocials = social.floating.filter((item) =>
-    ["facebook", "instagram", "linkedin", "youtube"].includes(
+    ["facebook", "instagram", "linkedin", "youtube", "x", "pinterest"].includes(
       item.name.toLowerCase(),
     ),
   );
+  for (const item of defaultSocial.footerOnly) {
+    if (
+      !footerSocials.some(
+        (socialItem) =>
+          socialItem.name.toLowerCase() === item.name.toLowerCase(),
+      )
+    ) {
+      footerSocials.push(item);
+    }
+  }
   const defaultYoutube = defaultSocial.floating.find(
     (item) => item.name.toLowerCase() === "youtube",
   );

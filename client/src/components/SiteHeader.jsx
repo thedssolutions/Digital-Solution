@@ -62,10 +62,14 @@ function ThemeToggle({ isDark, onToggle }) {
 export default function SiteHeader({ config, menu }) {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const menuButtonRef = useRef(null);
   const closeButtonRef = useRef(null);
+  const searchButtonRef = useRef(null);
+  const searchDialogRef = useRef(null);
+  const searchInputRef = useRef(null);
   const mainMenu = normalizeMainMenu(menu.main);
 
   useEffect(() => {
@@ -88,6 +92,7 @@ export default function SiteHeader({ config, menu }) {
 
   useEffect(() => {
     setIsMenuOpen(false);
+    setIsSearchOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -109,6 +114,44 @@ export default function SiteHeader({ config, menu }) {
       menuButtonRef.current?.focus();
     };
   }, [isMenuOpen]);
+
+  useEffect(() => {
+    const dialog = searchDialogRef.current;
+    if (!dialog) return;
+
+    if (isSearchOpen && !dialog.open) {
+      dialog.showModal();
+      searchInputRef.current?.focus();
+    } else if (!isSearchOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [isSearchOpen]);
+
+  useEffect(() => {
+    if (!isSearchOpen) return undefined;
+
+    function handleSearchKeyDown(event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setIsSearchOpen(false);
+      }
+    }
+
+    document.addEventListener("keydown", handleSearchKeyDown);
+    return () => document.removeEventListener("keydown", handleSearchKeyDown);
+  }, [isSearchOpen]);
+
+  useEffect(() => {
+    if (!isSearchOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      searchButtonRef.current?.focus();
+    };
+  }, [isSearchOpen]);
 
   const phoneLink = `tel:${config.params.footer_phone.replace(/[^\d+]/g, "")}`;
 
@@ -190,6 +233,29 @@ export default function SiteHeader({ config, menu }) {
         </ul>
 
         <div className="order-1 ml-auto flex items-center gap-3 lg:order-2 lg:ml-0">
+          <button
+            ref={searchButtonRef}
+            className="theme-toggle"
+            type="button"
+            aria-label="Search articles"
+            aria-haspopup="dialog"
+            aria-expanded={isSearchOpen}
+            aria-controls="header-search-dialog"
+            title="Search articles"
+            onClick={() => setIsSearchOpen(true)}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="10.8" cy="10.8" r="6.8" />
+              <path d="m16 16 4 4" />
+            </svg>
+          </button>
           <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
           {config.navigation_button.enable && (
             <a
@@ -224,6 +290,71 @@ export default function SiteHeader({ config, menu }) {
           </svg>
         </button>
       </nav>
+
+      <dialog
+        ref={searchDialogRef}
+        id="header-search-dialog"
+        className="header-search-dialog"
+        aria-labelledby="header-search-title"
+        onClose={() => setIsSearchOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setIsSearchOpen(false);
+        }}
+      >
+        <form action="/blog" method="get" role="search" className="header-search-panel">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <h2
+                id="header-search-title"
+                className="text-text-dark text-xl font-bold"
+              >
+                Search articles
+              </h2>
+              <p className="text-text-light mt-1 text-sm">
+                Search blog posts by title, topic, or keyword.
+              </p>
+            </div>
+            <button
+              className="header-search-close"
+              type="button"
+              aria-label="Close search"
+              onClick={() => setIsSearchOpen(false)}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
+          <label className="sr-only" htmlFor="header-search-input">
+            Search articles
+          </label>
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <input
+              ref={searchInputRef}
+              id="header-search-input"
+              className="text-text-dark placeholder:text-text-light min-h-12 min-w-0 flex-1 rounded-full border border-border bg-light px-5"
+              type="search"
+              name="search"
+              placeholder="Search articles, topics, or keywords..."
+              required
+            />
+            <button
+              className="btn btn-primary min-h-12 justify-center px-6 !text-white"
+              type="submit"
+              onClick={() => setIsSearchOpen(false)}
+            >
+              Search
+            </button>
+          </div>
+        </form>
+      </dialog>
 
       <button
         type="button"
