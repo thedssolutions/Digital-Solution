@@ -46,7 +46,7 @@ const SHOWCASE = [
     "Logistics Website",
     "T",
     "web",
-    "https://mnmovers.ca",
+    null,
     "/portfolio/website/MN%20Movers.png",
   ],
   [
@@ -55,7 +55,7 @@ const SHOWCASE = [
     "Exterior Design Website",
     "R",
     "web",
-    "https://raiexterior.ca",
+    null,
     "/portfolio/website/raiexterior.png",
   ],
   
@@ -66,7 +66,7 @@ const SHOWCASE = [
     "Digital Marketing Website",
     "F",
     "web",
-    "https://www.thedssolution.com",
+    null,
     "/portfolio/website/digitalsolution.png",
   ],
   [
@@ -75,7 +75,7 @@ const SHOWCASE = [
     "Water & Hydration Website",
     "W",
     "web",
-    "https://www.waterh.com",
+    null,
     "/portfolio/website/waterh.png",
   ],
   [
@@ -84,7 +84,7 @@ const SHOWCASE = [
     "Fine Jewellery Website",
     "J",
     "web",
-    "https://www.ourosjewels.com",
+    null,
     "/portfolio/website/ourosjewels.png",
   ],
   [
@@ -93,7 +93,7 @@ const SHOWCASE = [
     "Travel SEO & Growth",
     "T",
     "seo",
-    "https://airfaretravelinfo.com",
+    null,
     "/portfolio/seo/Airfare-travel.png",
   ],
   
@@ -103,7 +103,7 @@ const SHOWCASE = [
     "Technology SEO & Growth",
     "T",
     "seo",
-    "https://www.netsmartz.com/",
+    null,
     "/portfolio/seo/Netsmats.png",
   ],
   [
@@ -112,7 +112,7 @@ const SHOWCASE = [
     "Graphic Design SEO & Growth",
     "T",
     "seo",
-    "https://www.trinitygraphics.com/",
+    null,
     "/portfolio/seo/Trinity.png",
   ],
   [
@@ -121,7 +121,7 @@ const SHOWCASE = [
     "SEO & Growth",
     "T",
     "seo",
-    "https://greaterpublicstudio.com/",
+    null,
     "/portfolio/seo/GPS.png",
   ],
   [
@@ -130,7 +130,7 @@ const SHOWCASE = [
     "Healthcare SEO & Growth",
     "W",
     "seo",
-    "https://www.sanifyhealthcare.com/",
+    null,
     "/portfolio/seo/sanifyhealthcare.png",
   ],
   
@@ -140,7 +140,7 @@ const SHOWCASE = [
     "Wellness Website",
     "W",
     "web",
-    "https://www.debras.com.au",
+    null,
     "/portfolio/website/debras.png",
   ],
   
@@ -150,7 +150,7 @@ const SHOWCASE = [
     "Health & Wellness Website",
     "W",
     "web",
-    "https://healthyhippo.ca",
+    null,
     "/portfolio/website/healthyhippo.png",
   ],
   [
@@ -159,7 +159,7 @@ const SHOWCASE = [
     "Beauty & Wellness Website",
     "W",
     "web",
-    "https://myallurespa.com",
+    null,
     "/portfolio/website/myallurespa.png",
   ],
   [
@@ -168,7 +168,7 @@ const SHOWCASE = [
     "Personal Wellness Website",
     "W",
     "web",
-    "https://eroticgel.com",
+    null,
     "/portfolio/website/eroticgel.png",
   ],
   [
@@ -177,7 +177,7 @@ const SHOWCASE = [
     "Fitness & Apparel Website",
     "W",
     "web",
-    "https://selfmadeathletes.com",
+    null,
     "/portfolio/website/selfmadeathletes.png",
   ],
   [
@@ -186,7 +186,7 @@ const SHOWCASE = [
     "Yacht Services Website",
     "T",
     "web",
-    "https://yachtgurus.us",
+    null,
     "/portfolio/website/yachtgurus.png",
   ],
   [
@@ -195,7 +195,7 @@ const SHOWCASE = [
     "Automotive Website",
     "T",
     "web",
-    "https://www.carbonfactory.co.uk",
+    null,
     "/portfolio/website/carbonfactory.png",
   ],
   [
@@ -204,7 +204,7 @@ const SHOWCASE = [
     "Food & FMCG Website",
     "F",
     "web",
-    "https://www.bulkbeefjerky.com",
+    null,
     "/portfolio/website/bulkbeefjerky.png",
   ],
   [
@@ -213,7 +213,7 @@ const SHOWCASE = [
     "Personal Care Website",
     "W",
     "web",
-    "https://hellotushy.com",
+    null,
     "/portfolio/website/hellotushy.png",
   ],
   [
@@ -222,7 +222,7 @@ const SHOWCASE = [
     "Travel & Tourism Website",
     "T",
     "web",
-    "https://airfaretravelinfo.com",
+    null,
     "/portfolio/seo/Airfare-travel.png",
   ],
     [
@@ -231,7 +231,7 @@ const SHOWCASE = [
     "SEO & Growth",
     "T",
     "seo",
-    "https://www.thedssolution.com",
+    null,
     "/portfolio/seo/digitalsolution.png",
   ],
   ["a-01", "FitTrack", "Fitness Tracking App", "W", "app"],
@@ -245,17 +245,16 @@ const SHOWCASE = [
     "Local SEO & Ranking",
     "R",
     "seo",
-    "https://www.neo-homes.com",
+    null,
     "/portfolio/seo/neo-homes.png",
   ],
-].map(([id, name, summary, cat, type, url, image]) => ({
+].map(([id, name, summary, cat, type, , image]) => ({
   id,
   no: id.toUpperCase(),
   name,
   summary,
   cat,
   type,
-  url,
   image,
 }));
 
@@ -600,12 +599,9 @@ export default function PortfolioGallery() {
             {visible.map((project, index) => {
               if (project.type === "ads") {
                 return (
-                  <button
+                  <div
                     className={`${styles.card} ${styles.adsCard}`}
                     key={project.id}
-                    type="button"
-                    aria-label={`Preview ${project.name} ads`}
-                    onClick={() => openProject(project.id)}
                     style={{ "--i": index % 12 }}
                   >
                     <span className={styles.adsHeading}>
@@ -621,7 +617,7 @@ export default function PortfolioGallery() {
                         className={styles.adsImageContent}
                       />
                     </span>
-                  </button>
+                  </div>
                 );
               }
 
@@ -634,23 +630,8 @@ export default function PortfolioGallery() {
                         alt={`${project.name} ${project.type === "seo" ? "SEO results" : "website"} preview`}
                         fill
                         sizes="(max-width: 860px) 100vw, (max-width: 1060px) 90vw, 760px"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="object-cover"
                       />
-                    </div>
-                  ) : project.url ? (
-                    <div
-                      className="relative flex aspect-[3/2] w-full flex-col justify-between overflow-hidden rounded-2xl p-5 text-white"
-                      style={{
-                        background: `linear-gradient(135deg, ${COL[project.cat]}, #172033)`,
-                      }}
-                    >
-                      <span className="text-xs font-semibold tracking-[0.16em] text-white/75 uppercase">
-                        Website preview
-                      </span>
-                      <span className="text-2xl font-bold">{project.name}</span>
-                      <span className="text-xs text-white/75">
-                        {project.url.replace(/^https?:\/\//, "")}
-                      </span>
                     </div>
                   ) : (
                     <div
@@ -668,39 +649,23 @@ export default function PortfolioGallery() {
                       <div className={styles.nm}>{project.name}</div>
                       <div className={styles.tg}>{project.summary}</div>
                     </div>
-                    <span className={styles.arr}>→</span>
                   </div>
                 </>
               );
-              const className = `${styles.card} group`;
+              const className = styles.card;
               const style = {
                 "--i": index % 12,
                 "--c": COL[project.cat],
               };
 
-              return project.url ? (
-                <a
+              return (
+                <div
                   className={className}
-                  href={project.url}
                   key={project.id}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Visit ${project.name} website (opens in a new tab)`}
                   style={style}
                 >
                   {cardContent}
-                </a>
-              ) : (
-                <Link
-                  className={className}
-                  href={`#${project.id}`}
-                  key={project.id}
-                  scroll={false}
-                  style={style}
-                  onClick={() => openProject(project.id)}
-                >
-                  {cardContent}
-                </Link>
+                </div>
               );
             })}
           </div>

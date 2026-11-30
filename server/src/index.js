@@ -52,6 +52,11 @@ app.get("/api/health", (_req, res) =>
     ok: true,
     database:
       mongoose.connection.readyState === 1 ? "connected" : "disconnected",
+    cloudinary: Boolean(
+      process.env.CLOUDINARY_CLOUD_NAME &&
+        process.env.CLOUDINARY_API_KEY &&
+        process.env.CLOUDINARY_API_SECRET,
+    ),
   }),
 );
 app.use("/api/auth", authRoutes);
@@ -69,7 +74,11 @@ app.use("/api/contact-submissions", contactSubmissionRoutes);
 app.use("/api", seoRoutes);
 app.use((error, _req, res, _next) => {
   console.error(error.message);
-  res.status(500).json({ error: "Request failed." });
+  res.status(error.statusCode || error.status || 500).json({
+    error: error.message && error.statusCode < 500
+      ? error.message
+      : "Request failed.",
+  });
 });
 
 const port = Number(process.env.PORT ?? 4000);

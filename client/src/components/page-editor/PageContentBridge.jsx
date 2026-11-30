@@ -70,6 +70,7 @@ export default function PageContentBridge({
       new URLSearchParams(window.location.search).get("__page_editor") === "1";
     const contentOriginals = new Map();
     const trackedContentNodes = new Map();
+    const appliedContentEditKeys = new Set();
     const imageOriginals = new Map();
     let activeContentEdits = contentEdits;
     let activeImageAlts = imageAlts;
@@ -219,9 +220,15 @@ export default function PageContentBridge({
         const original = contentOriginals.get(key);
         const edit = editsByKey.get(key);
         if (!edit) {
-          if (node.innerHTML !== original.html) node.innerHTML = original.html;
+          if (
+            appliedContentEditKeys.delete(key) &&
+            node.innerHTML !== original.html
+          ) {
+            node.innerHTML = original.html;
+          }
           return;
         }
+        appliedContentEditKeys.add(key);
         if (edit.type === "link") {
           const text = edit.text ?? original.text;
           if (node.textContent !== text) node.textContent = text;

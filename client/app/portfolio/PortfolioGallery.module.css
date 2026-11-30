@@ -632,16 +632,7 @@
   color: #0f172a;
   font: inherit;
   text-align: center;
-  cursor: pointer;
-  transition:
-    transform 0.25s,
-    box-shadow 0.25s;
 }
-.adsCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 36px -24px rgba(15, 23, 42, 0.5);
-}
-.adsCard:focus-visible,
 .adsClose:focus-visible {
   outline: 3px solid var(--cy);
   outline-offset: 3px;
@@ -674,10 +665,6 @@
 }
 .adsImageContent {
   object-fit: cover;
-  transition: transform 0.35s;
-}
-.adsCard:hover .adsImageContent {
-  transform: scale(1.025);
 }
 @keyframes in {
   from {
@@ -699,9 +686,6 @@
   border-radius: 24px;
   padding: 20px;
   color: #fff;
-  transition:
-    transform 0.35s,
-    box-shadow 0.35s;
 }
 .tile::after {
   content: "";
@@ -712,13 +696,6 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.18);
-  transition: transform 0.6s;
-}
-.card:hover .tile {
-  box-shadow: 0 26px 50px -22px var(--c);
-}
-.card:hover .tile::after {
-  transform: scale(1.6) translate(-8%, -8%);
 }
 .no {
   position: relative;
@@ -735,10 +712,6 @@
   font-size: clamp(26px, 2.6vw, 32px);
   font-weight: 700;
   line-height: 1.05;
-  transition: transform 0.4s;
-}
-.card:hover .big {
-  transform: translateX(6px);
 }
 .meta {
   display: flex;
@@ -754,23 +727,6 @@
 .tg {
   font-size: 13px;
   color: var(--mut);
-}
-.arr {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--ln);
-  border-radius: 50%;
-  background: var(--pn);
-  transition: 0.3s;
-}
-.card:hover .arr {
-  transform: rotate(-45deg);
-  border-color: var(--or);
-  background: var(--or);
-  color: #fff;
 }
 .moreBtnWrap {
   text-align: center;

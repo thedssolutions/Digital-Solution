@@ -1,8 +1,6 @@
-import { randomUUID } from "node:crypto";
 import multer from "multer";
-import mongoose from "mongoose";
+import { v2 as cloudinary } from "cloudinary";
 
-const bucketName = "pageImages";
 const maximumImageSize = 8 * 1024 * 1024;
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -69,9 +67,23 @@ function getImageType(buffer) {
   return null;
 }
 
-function getBucket() {
-  if (!mongoose.connection.db) throw new Error("Image storage is not available.");
-  return new mongoose.mongo.GridFSBucket(mongoose.connection.db, { bucketName });
+function requireCloudinary() {
+  const { CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET } =
+    process.env;
+  if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_API_KEY || !CLOUDINARY_API_SECRET) {
+    throw Object.assign(
+      new Error(
+        "Cloudinary is not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET.",
+      ),
+      { statusCode: 503 },
+    );
+  }
+  cloudinary.config({
+    cloud_name: CLOUDINARY_CLOUD_NAME,
+    api_key: CLOUDINARY_API_KEY,
+    api_secret: CLOUDINARY_API_SECRET,
+    secure: true,
+  });
 }
 
 export async function uploadPageImage(req, res) {
@@ -86,50 +98,21 @@ export async function uploadPageImage(req, res) {
           "The selected file is not a supported JPG, PNG, GIF, or WebP image.",
       });
 
-  const filename = `${randomUUID()}.${imageType.extension}`;
-  const stream = getBucket().openUploadStream(filename, {
-    metadata: { contentType: imageType.contentType },
-  });
-  await new Promise((resolve, reject) => {
-    stream.once("error", reject);
-    stream.once("finish", resolve);
+  requireCloudinary();
+  const uploaded = await new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      {
+        folder: "digital-solution/page-images",
+        resource_type: "image",
+        format: imageType.extension === "jpg" ? "jpg" : imageType.extension,
+        overwrite: false,
+      },
+      (error, result) => {
+        if (error) reject(error);
+        else resolve(result);
+      },
+    );
     stream.end(req.file.buffer);
   });
-  return res.status(201).json({
-    url: `/api/pages/media/${stream.id.toString()}`,
-  });
-}
-
-export async function getPageImage(req, res) {
-  if (!/^[a-f\d]{24}$/i.test(req.params.id))
-    return res.status(404).json({ error: "Image not found." });
-  const id = new mongoose.mongo.ObjectId(req.params.id);
-  const database = mongoose.connection.db;
-  const file = await database
-    .collection(`${bucketName}.files`)
-    .findOne({ _id: id });
-  if (!file) return res.status(404).json({ error: "Image not found." });
-
-  const allowedTypes = new Set([
-    "image/jpeg",
-    "image/png",
-    "image/gif",
-    "image/webp",
-  ]);
-  const mediaType = file.metadata?.contentType;
-  const contentType = allowedTypes.has(mediaType)
-    ? mediaType
-    : "application/octet-stream";
-  res.set({
-    "Content-Type": contentType,
-    "Content-Length": String(file.length),
-    "Cache-Control": "public, max-age=31536000, immutable",
-    "X-Content-Type-Options": "nosniff",
-  });
-  const stream = getBucket().openDownloadStream(id);
-  stream.once("error", (error) => {
-    if (!res.headersSent) res.status(404).json({ error: "Image not found." });
-    else res.destroy(error);
-  });
-  stream.pipe(res);
+  return res.status(201).json({ url: uploaded.secure_url });
 }

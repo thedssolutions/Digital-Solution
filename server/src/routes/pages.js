@@ -8,7 +8,6 @@ import {
 import { requireAdmin } from "../middleware/auth.js";
 import rateLimit from "express-rate-limit";
 import {
-  getPageImage,
   parsePageImageUpload,
   uploadPageImage,
 } from "../controllers/pageMediaController.js";
@@ -22,7 +21,6 @@ const imageUploadLimit = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
 });
-router.get("/media/:id", wrap(getPageImage));
 router.post(
   "/admin/images",
   requireAdmin,
