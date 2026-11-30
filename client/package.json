@@ -14,6 +14,7 @@
   "scripts": {
     "dev": "concurrently \"node scripts/themeGenerator.js --watch\" \"next dev\"",
     "build": "node scripts/themeGenerator.js && next build",
+    "build:cloudflare": "npm run build",
     "build:cpanel": "npm run build && node scripts/prepareCpanel.mjs",
     "start": "next start",
     "check": "tsc --noEmit",
