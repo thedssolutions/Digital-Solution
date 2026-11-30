@@ -462,6 +462,37 @@ export async function migrateLegacyContent() {
       `Imported ${markdownEntries.length} Markdown content records into the CMS.`,
     );
 
+  const migratedPrivacyPolicy = await runOnce(
+    "privacy-policy-content-v1",
+    async () => {
+      const entry = markdownEntries.find(
+        (item) =>
+          item.collection === "pages" && item.slug === "privacy-policy",
+      );
+      if (!entry) throw new Error("The Privacy Policy seed is missing.");
+
+      const data = parse(entry.frontmatter) || {};
+      await MarkdownContent.updateOne(
+        { collection: entry.collection, slug: entry.slug },
+        {
+          $set: {
+            title: String(data.title || data.meta_title || entry.slug).slice(
+              0,
+              300,
+            ),
+            data,
+            body: entry.body,
+            published: data.draft !== true,
+            order: markdownEntries.indexOf(entry),
+          },
+        },
+        { upsert: true },
+      );
+    },
+  );
+  if (migratedPrivacyPolicy)
+    console.log("Replaced the Privacy Policy placeholder content.");
+
   const migratedFaqSection = await runOnce("faq-section-v1", async () => {
     const entry = markdownEntries.find(
       (item) => item.collection === "sections" && item.slug === "faq",

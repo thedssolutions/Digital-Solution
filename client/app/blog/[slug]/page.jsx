@@ -22,17 +22,18 @@ function formatDate(value) {
 
 function getArticleHeadings(body) {
   const usedIds = new Set();
-  const markdownHeadings = [...body.matchAll(/^##\s+(.+)$/gm)].map(
+  const markdownHeadings = [...body.matchAll(/^#{1,2}\s+(.+)$/gm)].map(
     ([, title]) => title,
   );
   const rawHeadings =
     markdownHeadings.length > 0
       ? markdownHeadings
-      : [...body.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].map(([, title]) =>
-          title
-            .replace(/<[^>]*>/g, "")
-            .replace(/&amp;/gi, "&")
-            .trim(),
+      : [...body.matchAll(/<h([12])\b[^>]*>([\s\S]*?)<\/h\1>/gi)].map(
+          ([, , title]) =>
+            title
+              .replace(/<[^>]*>/g, "")
+              .replace(/&amp;/gi, "&")
+              .trim(),
         );
 
   return rawHeadings.map((rawTitle) => {
@@ -167,19 +168,21 @@ export default async function BlogArticle({ params }) {
   const parsedBody = articleBody.startsWith("<")
     ? articleBody
     : String(marked.parse(articleBody));
-  const articleHtml = formatImportedFaqs(parsedBody).replace(
-    /<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi,
-    (_headingHtml, attributes, contents) => {
-      const heading = headings[headingIndex];
-      headingIndex += 1;
-      if (!heading) return `<h2${attributes}>${contents}</h2>`;
-      const cleanAttributes = attributes.replace(
-        /\s+id\s*=\s*(["']).*?\1/i,
-        "",
-      );
-      return `<h2${cleanAttributes} id="${heading.id}">${contents}</h2>`;
-    },
-  );
+  const articleHtml = formatImportedFaqs(parsedBody)
+    .replace(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/gi, "<h2$1>$2</h2>")
+    .replace(
+      /<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi,
+      (_headingHtml, attributes, contents) => {
+        const heading = headings[headingIndex];
+        headingIndex += 1;
+        if (!heading) return `<h2${attributes}>${contents}</h2>`;
+        const cleanAttributes = attributes.replace(
+          /\s+id\s*=\s*(["']).*?\1/i,
+          "",
+        );
+        return `<h2${cleanAttributes} id="${heading.id}">${contents}</h2>`;
+      },
+    );
   const articleTags = [
     ...(post.data.tags ?? []),
     ...(post.data.categories ?? []),
